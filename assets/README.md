@@ -33,19 +33,33 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 
 ## Entities
 
-None built yet; each radio gets a section here (parts, faces, changes from the download) when its entity is made. See Russian Radio Suite's `assets/README.md` for examples.
+| File | What it is | Parts | Faces | Size W×D×H (m) |
+| --- | --- | --- | --- | --- |
+| `prc119f.blend` | AN/PRC-119F (RT-1523E), no antenna | 21 | 38,128 | 0.135 × 0.258 × 0.083 |
 
-What the downloads hold (checked in Blender on 2026-12-05; all three scaled at import, so the sizes still have to be set from the real radios):
+### AN/PRC-119F
+
+Imported through Blender's Sketchfab integration. The download is at real size in centimetres (13.5 × 25.8 × 8.3 cm; the L3Harris datasheet gives 5.3 × 10.15 × 3.4 in), so only the unit changed. Textures written out as PNG with the radio as prefix (`prc119f_main`, the download's `RT-1527`).
+
+| Part | What it is | Faces |
+| --- | --- | --- |
+| `body` | the case and front panel | 35,977 |
+| `display` | the display glass, two faces cut out of the body for the radio window | 2 |
+| `knob_fctn` | function switch (FCTN) | 119 |
+| `key_01` to `key_16` | the keypad keys | 94 each |
+| `battery_cover`, `side_button` | a side plate and a button on the side | 302 / 224 |
+
+Changes from the download: turned 180° so the panel faces +Y, centred on its footprint; FBX hierarchy and empties removed.
+
+What the other downloads hold (checked in Blender on 2026-12-05):
 
 | Download | Triangles | Parts | Textures |
 | --- | --- | --- | --- |
-| RT-1523 | 38,128 (35,979 in the body) | 20: body, function knob, 17 keys, a side plate | one set, 4096²: base colour, metallic/roughness, normal |
 | Falcon II | 9,540 | 86: body, handles (a curve), every key, knobs, connectors, display | one set, 4096²: base colour, metallic/roughness, normal, emissive; display 2048×1024 |
 | PRC-2080 | 10,728 | 19: body, the four keys as one mesh, knob, screws, display glass | three sets, 4096²: base colour, metallic/roughness, normal; the glass untextured |
 
 Notes:
 
-- RT-1523: the ASIP receiver-transmitter (RT-1523E/F), whose battery sits inside, so there is no battery box to add; `Battery001` is a plate on the side. The material and body are named "RT-1527" in the download.
 - Falcon II: the display texture is a blurred blue patch up close (the dialog draws its own LCD). The Harris logo is on the keypad panel.
 - PRC-2080: the four keys (SEC, HOP, CHAN up/down) are one mesh and need splitting by loose parts for the radio window.
 

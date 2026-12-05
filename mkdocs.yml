@@ -78,4 +78,5 @@ markdown_extensions:
 # TEMPLATE: add one page per addon or feature
 nav:
   - Home: index.md
+  - AN/PRC-119F: prc119f.md
   - Research: research.md

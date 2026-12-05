@@ -39,6 +39,7 @@ BLENDER = os.environ.get("BLENDER", r"C:\Program Files\Blender Foundation\Blende
 # texture size for sets that cover a small part. The source can instead be a procedural colour
 # ("#(argb,...)"), for source materials without textures: no PAA, the colour is the face texture.
 TEXTURE_SETS = {
+    "wrs_prc119f": ("prc119f", "prc119f_main"),
 }
 # Textures are at most this size (the 4096 sources would make the mod much bigger for detail
 # nobody sees on a radio)
@@ -98,7 +99,35 @@ VOLUME_ANGLES = [(4 - i) * 30 for i in range(6)]
 # One entry per model, filled in as the radios' assets are imported. The comments above describe
 # the keys; Russian Radio Suite's build_models.py has complete examples (a handheld with a keypad
 # window, manpacks with knob windows and stations), M3TR Radio Suite's a battery and an antenna.
+# AN/PRC-119F (RT-1523E): the function switch (FCTN) is the power switch (wrs_powerSwitch),
+# frame 0 at Z/OFF and 1-5 at SQ ON; the download has it near REM. The 16 keys are one object each.
+PRC119F_OBJECTS = ("body", "display", "knob_fctn", "key_", "battery_cover", "side_button")
+
 MODELS = {
+    # 3.5 kg with its built-in battery (L3Harris RT-1523 datasheet)
+    "prc119f": {
+        "component": "prc119f",
+        "materials": {"prc119f_main": "wrs_prc119f"},
+        "mass": 3.5,
+        "parts": [["prc119f", [0, 0, 0], 0, list(PRC119F_OBJECTS)]],
+        "gui": {
+            "parts": [["prc119f", [0, 0, 0], 0, list(PRC119F_OBJECTS)]],
+            # Straight at the front panel; the switch turns about the panel's normal (+Y)
+            "view": [0, 1, 0.05],
+            "knob_axis": [0, 1, 0],
+            "light": [0.2, 1, 0.5],
+            "knobs": {
+                "volume": {"objects": ["knob_fctn"], "angles": [-49] + [110] * 5},
+            },
+            # Rows as on the panel: CMSC 1, RCU 2, SYNC 3, FREQ / DATA 4, GPS 5, SA 6, ERF OFST /
+            # CHG 7, CID 8, LOUT 9, TIME / MENU CLR, LOAD 0, STO, BATT CALL
+            "keys": {
+                "key_": [["1", "2", "3", "freq"], ["4", "5", "6", "erf"], ["7", "8", "9", "time"],
+                         ["menu", "0", "sto", "batt"]],
+            },
+            "buttons": {"display": ["display"]},
+        },
+    },
 }
 
 STEPS = ("textures", "model", "icon", "gui")

@@ -1,0 +1,47 @@
+class CfgAcreComponents {
+    class ACRE_BaseAntenna;
+    class EGVAR(common,radioBase);
+
+    // Values from the real radio where ACRE2 has a parameter for them (docs/research.md):
+    // 30-87.975 MHz, 5 W.
+    class RADIO_CLASS: EGVAR(common,radioBase) {
+        name = CSTRING(DisplayName);
+        isPackRadio = 1;
+        isDeployable = 0;
+
+        // Receiver: no published figures, so those of ACRE2's AN/PRC-117F (a VHF manpack of the
+        // same army and generation)
+        sinadRating = -118;
+        sensitivityMin = -118;
+        sensitivityMax = -50;
+
+        connectors[] = {
+            {"Antenna", CONNECTOR_TNC},
+            {"Audio/Data", CONNECTOR_U_283}
+        };
+        // ACRE2's 1.23 m VHF whip, the AN/PRC-117F's; the real radio's whips are of that size
+        defaultComponents[] = {
+            {0, "ACRE_123CM_VHF_TNC"}
+        };
+
+        wrs_dialog = QGVAR(RadioDialog);
+        wrs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
+        wrs_transmitPower = 5000;
+        wrs_frequencyMin = 30;
+        wrs_frequencyMax = 87.975;
+        // The function switch (FCTN) is the volume knob's control: off or on (SQ ON). The ASIP
+        // sets its volume in the menu; here it stays at ACRE2's default, like the manpacks'
+        // power switches in Russian Radio Suite
+        wrs_powerSwitch = 1;
+        wrs_enterKey = "STO";
+    };
+
+    // ACRE2's ground spike antenna (VHF30108, with or without mast) takes the radio, as it takes
+    // ACRE2's AN/PRC-117F: both are TNC like its antenna connector
+    class ACRE_243CM_VHF_TNC: ACRE_BaseAntenna {
+        compatibleRadios[] += {QUOTE(RADIO_CLASS)};
+    };
+    class ACRE_643CM_VHF_TNC: ACRE_BaseAntenna {
+        compatibleRadios[] += {QUOTE(RADIO_CLASS)};
+    };
+};

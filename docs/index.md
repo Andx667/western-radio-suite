@@ -10,7 +10,7 @@
 
 ## Features
 
-- AN/PRC-119F (SINCGARS, RT-1523E) manpack, 30-87.975 MHz, 5 W, with its keypad and function switch in the radio window
+- [AN/PRC-119F](prc119f.md) (SINCGARS, RT-1523E) manpack, 30-87.975 MHz, 5 W, with its keypad and function switch in the radio window
 - AN/PRC-150(C) (Harris Falcon II, RF-5800H-MP) manpack, VHF part only (20-60 MHz, 10 W)
 - Barrett PRC-2080+ handheld, 30.2-87.775 MHz, 5 W, with its channel keys, volume knob and display in the radio window
 - Radio menu: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), antenna and link status

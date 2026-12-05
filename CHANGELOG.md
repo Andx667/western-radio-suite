@@ -12,3 +12,7 @@ rename "[Unreleased]" below to "[X.Y.Z] - YYYY-MM-DD" matching that
 version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
+
+### Added
+
+* AN/PRC-119F - Add the AN/PRC-119F SINCGARS manpack as an ACRE2 radio (30-87.975 MHz, 5 W, radio window with its 16 keys, function switch and display, ground spike antenna) by Andx

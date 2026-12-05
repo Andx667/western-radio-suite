@@ -1,0 +1,67 @@
+# AN/PRC-119F
+
+The US Army's SINCGARS VHF manpack (30-87.975 MHz, 5 W), here its ASIP receiver-transmitter RT-1523E, working as an ACRE2 radio. ACRE2's own radios don't include it.
+
+## Using the radio
+
+The AN/PRC-119F works like the ACRE2 manpacks: carry it in your backpack, select it with the ACRE2 radio keys and talk with your PTT key. Open it with ACRE2's *Open radio* key.
+
+In the radio window:
+
+| Control | Click |
+| --- | --- |
+| Function switch (FCTN) | Switch the radio on (SQ ON) or off (OFF) |
+| MENU CLR | Open the menu, then step to the next menu page and back to the home screen; while digits are typed, delete the last one |
+| FREQ | Open the frequency page |
+| STO | Store: confirm a typed channel, frequency or tone, or switch headset and loudspeaker |
+| Number keys (1-9, LOAD 0) | Type digits on the menu pages |
+| ERF OFST, TIME, BATT CALL | Nothing (their functions aren't in ACRE2) |
+
+The volume isn't set in the window: like the real ASIP's menu setting, it stays at ACRE2's default.
+
+The home screen shows, under the labels printed above the display, the transmit power (PWR), the mode (always SC, single channel), the channel (CHAN) and COMSEC (always PT, plain text), and below them the frequency and RX or TX. MENU opens the menu and steps through its pages: CHANNEL (type a channel, STO), FREQUENCY (type a frequency as five digits, e.g. 45500 for 45.500 MHz, STO), TONE (CTCSS tone), AUDIO (headset or loudspeaker), ANTENNA and LINK (transmit power and signal strength).
+
+Like ACRE2's AN/PRC-117F, the radio connects to ACRE2's [ground spike antenna](https://acre2.idi-systems.com/wiki/user/ground-spike-antenna) (VHF30108, with or without its mast): place the antenna, then ACE3 interaction on it > connect your radio. It then transmits and receives from the antenna, higher up and with its gain; the ANTENNA page shows it.
+
+## Channels and sides
+
+The radio has 8 FM channels per preset, 0.25 MHz apart, shared by all Western Radio Suite radios: `default` 36.000-37.750 MHz, `default2` 38.500-40.250, `default3` 41.000-42.750, `default4` 43.500-45.250. All of them lie in every radio's band in the mod.
+
+ACRE2 itself has no radios for a particular side: all sides use the same radios and are kept apart by giving them different presets. Its `acre_api_fnc_setupMission` does that for ACRE2's own radios only (east `default2`, west `default3`, independent `default4`). To do the same for the AN/PRC-119F, call this on every client before the radios are handed out, for example in `initPlayerLocal.sqf`:
+
+```sqf
+private _preset = switch (side group player) do {
+    case east: {"default2"};
+    case west: {"default3"};
+    case independent: {"default4"};
+    default {"default"};
+};
+["ACRE_WRS_PRC119F", _preset] call acre_api_fnc_setPreset;
+```
+
+The presets have no CTCSS tone. ACRE2's own radios send and require 250.3 Hz by default, so to talk to them, set that tone on the TONE page and the same frequency on both radios.
+
+## The real radio and the game
+
+| Real radio | In the game |
+| --- | --- |
+| 30-87.975 MHz in 25 kHz steps | Frequencies 30-87.975 MHz on the FREQUENCY page |
+| 1 mW, 100 mW or 5 W; 50 W with the vehicle amplifier | Always 5 W |
+| Single channel or frequency hopping (SC, FH, FH-M) | Single channel only |
+| COMSEC (embedded encryption) | No encryption |
+| Built-in battery | No battery: it never runs empty |
+| Function switch: Z/OFF, STBY, TST, LD, SQ ON, SQ OFF, RXMT, REM | OFF and SQ ON |
+| Volume, power, mode and channel in the menu | Channel and frequency in the menu, power and volume fixed |
+
+The receiver's sensitivity isn't published; it uses the values of ACRE2's AN/PRC-117F. Specs and sources: [Research](research.md).
+
+## Classnames
+
+| Item | Classname | Use |
+| --- | --- | --- |
+| AN/PRC-119F | `ACRE_WRS_PRC119F` | Inventory item (backpack), e.g. `player addItemToBackpack "ACRE_WRS_PRC119F"` |
+| AN/PRC-119F (on the ground) | `wrs_prc119f_item` | Eden and Zeus: *Equipment > Inventory Items*. The radio lying on the ground, to be picked up. |
+
+## Model
+
+Based on [RT-1523 Military Radio](https://sketchfab.com/3d-models/rt-1523-military-radio-1e54994c204445448bf5c51d17bab285) by skyline5gtr, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
