@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="wrs">
+    <Package name="prc150">
+        <Key ID="STR_wrs_prc150_DescriptionShort">
+            <English>HF/VHF manpack radio (VHF part only)</English>
+            <German>KW/UKW-Tornisterfunkgerät (nur UKW-Teil)</German>
+        </Key>
+        <Key ID="STR_wrs_prc150_DisplayName">
+            <English>AN/PRC-150(C)</English>
+            <German>AN/PRC-150(C)</German>
+        </Key>
+    </Package>
+</Project>

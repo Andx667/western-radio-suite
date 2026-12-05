@@ -40,6 +40,8 @@ BLENDER = os.environ.get("BLENDER", r"C:\Program Files\Blender Foundation\Blende
 # ("#(argb,...)"), for source materials without textures: no PAA, the colour is the face texture.
 TEXTURE_SETS = {
     "wrs_prc119f": ("prc119f", "prc119f_main"),
+    "wrs_prc150": ("prc150", "prc150_main"),
+    "wrs_prc150_screen": ("prc150", "prc150_screen", 1024),
 }
 # Textures are at most this size (the 4096 sources would make the mod much bigger for detail
 # nobody sees on a radio)
@@ -103,6 +105,12 @@ VOLUME_ANGLES = [(4 - i) * 30 for i in range(6)]
 # frame 0 at Z/OFF and 1-5 at SQ ON; the download has it near REM. The 16 keys are one object each.
 PRC119F_OBJECTS = ("body", "display", "knob_fctn", "key_", "battery_cover", "side_button")
 
+# AN/PRC-150(C) (RF-5800H-MP): the function switch is a power switch of its own ("power" knob,
+# frame 0 at OFF, 1 at PT, as modelled); the two rockers either side of the keypad are the volume
+# (left) and channel (right, PRESET) buttons; the other 14 keys are one object, one key per group
+# of loose parts. The handles are left out of the radio window, which would be twice as wide.
+PRC150_PANEL = ["body", "display", "key_pad", "knob_fctn", "rocker_volume", "rocker_preset", "detail_"]
+
 MODELS = {
     # 3.5 kg with its built-in battery (L3Harris RT-1523 datasheet)
     "prc119f": {
@@ -126,6 +134,29 @@ MODELS = {
                          ["menu", "0", "sto", "batt"]],
             },
             "buttons": {"display": ["display"]},
+        },
+    },
+    # 4.7 kg without batteries (PRC-150 operation manual)
+    "prc150": {
+        "component": "prc150",
+        "materials": {"prc150_main": "wrs_prc150", "prc150_screen": "wrs_prc150_screen"},
+        "mass": 4.7,
+        "parts": [["prc150", [0, 0, 0], 0, [*PRC150_PANEL, "handles"]]],
+        "gui": {
+            "parts": [["prc150", [0, 0, 0], 0, PRC150_PANEL]],
+            "size": [2048, 512],
+            "view": [0, 1, 0.05],
+            "knob_axis": [0, 1, 0],
+            "light": [0.2, 1, 0.5],
+            "knobs": {
+                "power": {"objects": ["knob_fctn"], "angles": [50, 0]},
+            },
+            # Rows as on the keypad: 0, 1 CALL, 2 LT, 3 MODE, left, right / 4 SQ, 5 ZERO, 6 up, CLR /
+            # 7 OPT, 8, 9 down, ENT
+            "keys": {
+                "key_pad": [["0", "1", "2", "3", "left", "right"], ["4", "5", "6", "clr"], ["7", "8", "9", "ent"]],
+            },
+            "buttons": {"display": ["display"], "volume": ["rocker_volume"], "channel": ["rocker_preset"]},
         },
     },
 }

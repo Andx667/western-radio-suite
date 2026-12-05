@@ -36,6 +36,7 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | File | What it is | Parts | Faces | Size W×D×H (m) |
 | --- | --- | --- | --- | --- |
 | `prc119f.blend` | AN/PRC-119F (RT-1523E), no antenna | 21 | 38,128 | 0.135 × 0.258 × 0.083 |
+| `prc150.blend` | AN/PRC-150(C) (RF-5800H-MP), no antenna, lying on its back | 88 | 9,540 | 0.405 × 0.359 × 0.090 |
 
 ### AN/PRC-119F
 
@@ -50,6 +51,20 @@ Imported through Blender's Sketchfab integration. The download is at real size i
 | `battery_cover`, `side_button` | a side plate and a button on the side | 302 / 224 |
 
 Changes from the download: turned 180° so the panel faces +Y, centred on its footprint; FBX hierarchy and empties removed.
+
+### AN/PRC-150(C)
+
+Imported through Blender's Sketchfab integration and scaled to the real radio's size. The radio lies on its back so that its control panel (on the real radio's top end) faces +Y; the width includes the handles. Textures written out as PNG with the radio as prefix: `prc150_main` (with an emissive map, unused) and `prc150_screen`.
+
+| Part | What it is | Faces |
+| --- | --- | --- |
+| `body` | the case and battery box | 2,484 |
+| `display` | the display glass (screen material) | 10 |
+| `key_pad` | the 14 keypad keys, one loose part group per key | 1,288 |
+| `rocker_volume`, `rocker_preset` | the volume and PRESET rockers either side of the keypad | 108 each |
+| `knob_fctn` | function switch | 110 |
+| `handles` | the carrying handles (left out of the radio window) | 1,720 |
+| `detail_01` to `detail_81` | connectors, screws and other small parts | 3,712 |
 
 What the other downloads hold (checked in Blender on 2026-12-05):
 

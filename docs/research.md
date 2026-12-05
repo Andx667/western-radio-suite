@@ -9,7 +9,7 @@ What the real radios can do, as the basis for their ACRE2 values. Where the mod 
 | Band | 30-87.975 MHz, 25 kHz steps (2,320 channels) | same |
 | Transmit power | 1 mW, 100 mW, 5 W; 50 W with the vehicle amplifier | 5 W |
 | Weight | 3.4 kg (7.6 lb) with its built-in battery (ASIP) | |
-| Controls | ASIP: one function switch (FCTN: OFF, STBY, TST, LD, SQ ON, RXMT, REM, ...); channel, volume, mode, COMSEC and power are in the menu, shown on the display (PWR, MODE, CHAN, CMSC) and set with the keypad | function switch on/off, keypad for the menu |
+| Controls | ASIP: one function switch (FCTN: OFF, STBY, TST, LD, SQ ON, RXMT, REM, ...); channel, volume, mode, COMSEC and power are in the menu, shown on the display (PWR, MODE, CHAN, CMSC) and set with the keypad | function switch on/off (OFF, PT), volume and PRESET rockers, keypad for the menu |
 | Not in ACRE2 | frequency hopping (FH), COMSEC | left out |
 
 Sources: [L3Harris RT-1523 datasheet](https://l3harris.com/sites/default/files/2020-07/cs_tc_datasheet_rt-1523_data_sheet.pdf), [FAS: SINCGARS characteristics](https://man.fas.org/dod-101/sys/ac/equip/docs/A2C2S_Tutorial_RevA1a/tsld017.htm), [TM 11-5820-890-10-8 (RT-1523E)](https://idoc.pub/documents/tm-11-5820-890-10-8-rt-1523-8x4e2yo3d843), [SINCGARS pocket guide TM 11-5820-890-10-7](https://radionerds.com/images/d/d7/TM_11-5820-890-10-7.PDF).
@@ -18,12 +18,12 @@ Sources: [L3Harris RT-1523 datasheet](https://l3harris.com/sites/default/files/2
 
 | | Real radio | In the mod |
 | --- | --- | --- |
-| Band | HF 1.6-29.9999 MHz (SSB, skywave); VHF 20-59.9999 MHz FM | VHF only: 20-60 MHz |
+| Band | HF 1.6-29.9999 MHz (SSB, skywave); VHF 20-59.9999 MHz FM | VHF only: 20-59.975 MHz |
 | Transmit power | HF 1, 5 or 20 W; VHF up to 10 W | 10 W |
 | Presets | 200 preset channels, 75 system presets | the mod's shared channel plan |
 | Weight | 4.7 kg without batteries | |
 | Size | 26.7 × 8.9 × 33.5 cm (10.5 × 3.5 × 13.2 in) with battery case | |
-| Controls | keypad and display unit, function switch (OFF, PT, CT, CC, RV, ...), connectors | function switch on/off, keypad for the menu |
+| Controls | keypad and display unit, function switch (OFF, PT, CT, CC, RV, ...), connectors | function switch on/off (OFF, PT), volume and PRESET rockers, keypad for the menu |
 
 **Why no HF:** HF reaches beyond line of sight by bouncing off the ionosphere (skywave). ACRE2 doesn't simulate that: an HF frequency would only reach as far as its ground signal over the terrain, worked out by a model and antennas made for VHF, so it would behave in a way neither real nor predictable. The VHF FM part works as ACRE2's own radios do and shares nets with them. Widening the band later is possible without breaking missions; narrowing it after release would not be.
 

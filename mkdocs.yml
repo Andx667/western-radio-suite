@@ -79,4 +79,5 @@ markdown_extensions:
 nav:
   - Home: index.md
   - AN/PRC-119F: prc119f.md
+  - AN/PRC-150(C): prc150.md
   - Research: research.md
