@@ -97,7 +97,7 @@ Notes:
 
 ## Promo images
 
-`python tools/promo/build_promo.py [shot ...]` renders the Workshop preview and gallery, the README banner (`img/*.jpg`), the launcher picture (`img/picture_co.paa`) and the logo (`img/icon_ca.paa`, also `docs/icon.png` for the docs site) with Cycles, from the same entities as the models: the radios on a dark table (shots to be set up for this mod's radios). `tools/promo/shots.json` holds the scene layout, lights and one camera per shot; shots with a `title` get the mod name drawn on (Bahnschrift). `scene.py` is M3TR Radio Suite's, unchanged. The images are renders, not in-game footage, and the Workshop description says so. Re-run it after model changes that show in the shots.
+`python tools/promo/build_promo.py [shot ...]` renders the Workshop preview and gallery, the README banner (`img/*.jpg`), the launcher picture (`img/picture_co.paa`) and the logo (`img/icon_ca.paa`, also `docs/icon.png` for the docs site) with Cycles, from the same entities as the models: the three radios standing on a dark table, panels up: the AN/PRC-150(C) behind, the AN/PRC-119F and PRC-2080+ in front, close-ups of each panel from behind the radio so the lettering reads the right way up, and the PRC-2080+ alone for the logo. `tools/promo/shots.json` holds the scene layout, lights and one camera per shot; shots with a `title` get the mod name drawn on (Bahnschrift). `scene.py` is M3TR Radio Suite's, unchanged. The images are renders, not in-game footage, and the Workshop description says so. Re-run it after model changes that show in the shots.
 
 ## Candidates not used
 

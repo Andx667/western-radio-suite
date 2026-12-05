@@ -16,5 +16,4 @@ All three radios are built (`prc119f`, `prc150`, `prc2080`).
 ## Mod
 
 - [ ] Decide whether the manpacks get placeable stations with a rack (Russian Radio Suite's R-107/R-105D have them; `common` still holds the rack and station bases)
-- [ ] Promo images: `tools/promo/build_promo.py` items and `shots.json`, `img/`, `docs/icon.png`
 - [ ] GitHub repo, branch protection and labels (SETUP.md), Workshop item and ID

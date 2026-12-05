@@ -29,8 +29,10 @@ FONT = r"C:\Windows\Fonts\bahnschrift.ttf"
 TITLE, SUBTITLE = "WESTERN RADIO SUITE", "AN/PRC-119F, AN/PRC-150(C) and PRC-2080+ for ACRE2"
 
 # Scene items -> parts, taken from the model specs
-# TODO: the radios once they are built (shots.json still has Russian Radio Suite's layout)
 ITEMS = {
+    "prc119f": bm.MODELS["prc119f"]["parts"],
+    "prc150": bm.MODELS["prc150"]["parts"],
+    "prc2080": bm.MODELS["prc2080"]["parts"],
 }
 
 
