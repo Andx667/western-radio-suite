@@ -9,8 +9,8 @@ What the real radios can do, as the basis for their ACRE2 values. Where the mod 
 | Band | 30-87.975 MHz, 25 kHz steps (2,320 channels) | same |
 | Transmit power | 1 mW, 100 mW, 5 W; 50 W with the vehicle amplifier | 5 W |
 | Weight | 3.4 kg (7.6 lb) with its built-in battery (ASIP) | |
-| Controls | ASIP: one function switch (FCTN: OFF, STBY, TST, LD, SQ ON, RXMT, REM, ...); channel, volume, mode, COMSEC and power are in the menu, shown on the display (PWR, MODE, CHAN, CMSC) and set with the keypad | function switch on/off (OFF, PT), volume and PRESET rockers, keypad for the menu |
-| Not in ACRE2 | frequency hopping (FH), COMSEC | left out (SEC and HOP work the menu) |
+| Controls | ASIP: one function switch (FCTN: OFF, STBY, TST, LD, SQ ON, RXMT, REM, ...); channel, volume, mode, COMSEC and power are in the menu, shown on the display (PWR, MODE, CHAN, CMSC) and set with the keypad | function switch on/off (OFF, SQ ON); channel, frequency, tone and volume in the menu, set with the keypad |
+| Not in ACRE2 | frequency hopping (FH), COMSEC | left out |
 
 Sources: [L3Harris RT-1523 datasheet](https://l3harris.com/sites/default/files/2020-07/cs_tc_datasheet_rt-1523_data_sheet.pdf), [FAS: SINCGARS characteristics](https://man.fas.org/dod-101/sys/ac/equip/docs/A2C2S_Tutorial_RevA1a/tsld017.htm), [TM 11-5820-890-10-8 (RT-1523E)](https://idoc.pub/documents/tm-11-5820-890-10-8-rt-1523-8x4e2yo3d843), [SINCGARS pocket guide TM 11-5820-890-10-7](https://radionerds.com/images/d/d7/TM_11-5820-890-10-7.PDF).
 
