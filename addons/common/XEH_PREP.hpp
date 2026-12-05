@@ -44,6 +44,7 @@ PREP(menuHome);
 PREP(menuKey);
 PREP(menuLink);
 PREP(menuTone);
+PREP(menuVolume);
 PREP(onKey);
 PREP(getRadioConfig);
 PREP(registerPresets);

@@ -29,10 +29,10 @@ class CfgAcreComponents {
         wrs_transmitPower = 5000;
         wrs_frequencyMin = 30;
         wrs_frequencyMax = 87.975;
-        // The function switch (FCTN) is the volume knob's control: off or on (SQ ON). The ASIP
-        // sets its volume in the menu; here it stays at ACRE2's default, like the manpacks'
-        // power switches in Russian Radio Suite
+        // The function switch (FCTN) is the volume knob's control: off or on (SQ ON). The volume
+        // is set on the menu's VOLUME page, as on the ASIP
         wrs_powerSwitch = 1;
+        wrs_menuPages[] = {"home", "channel", "frequency", "tone", "volume", "audio", "antenna", "link"};
         wrs_enterKey = "STO";
     };
 

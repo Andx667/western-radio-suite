@@ -16,7 +16,8 @@ class CfgAcreComponents {
     //                          the radio on or off, the volume stays as it is
     //   wrs_enterKey        - the name of its enter key, for the menu pages' hints
     //   wrs_menuPages[]     - its menu pages in order, "home" first (see XEH_preInit), for
-    //                          radios whose keys can't use every page
+    //                          radios whose keys can't use every page; "volume" (not in the
+    //                          default) for radios without a volume control of their own
     class GVAR(radioBase): GVAR(radioBase0) {
         isAcre = 1;
         wrs_isRadio = 1;

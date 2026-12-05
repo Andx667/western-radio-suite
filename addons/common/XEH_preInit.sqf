@@ -25,6 +25,7 @@ if (hasInterface) then {
         ["channel", FUNC(menuChannel)],
         ["frequency", FUNC(menuFrequency)],
         ["tone", FUNC(menuTone)],
+        ["volume", FUNC(menuVolume)],
         ["audio", FUNC(menuAudio)],
         ["antenna", FUNC(menuAntenna)],
         ["link", FUNC(menuLink)]

@@ -17,9 +17,9 @@ In the radio window:
 | Number keys (1-9, LOAD 0) | Type digits on the menu pages |
 | ERF OFST, TIME, BATT CALL | Nothing (their functions aren't in ACRE2) |
 
-The volume isn't set in the window: like the real ASIP's menu setting, it stays at ACRE2's default.
+Like on the real ASIP, the volume is set in the menu: on the VOLUME page, type a level from 1 to 5 and press STO.
 
-The home screen shows, under the labels printed above the display, the transmit power (PWR), the mode (always SC, single channel), the channel (CHAN) and COMSEC (always PT, plain text), and below them the frequency and RX or TX. MENU opens the menu and steps through its pages: CHANNEL (type a channel, STO), FREQUENCY (type a frequency as five digits in 25 kHz steps, e.g. 45500 for 45.500 MHz, STO), TONE (CTCSS tone), AUDIO (headset or loudspeaker), ANTENNA and LINK (transmit power and signal strength).
+The home screen shows, under the labels printed above the display, the transmit power (PWR), the mode (always SC, single channel), the channel (CHAN) and COMSEC (always PT, plain text), and below them the frequency and RX or TX. MENU opens the menu and steps through its pages: CHANNEL (type a channel, STO), FREQUENCY (type a frequency as five digits in 25 kHz steps, e.g. 45500 for 45.500 MHz, STO), TONE (CTCSS tone), VOLUME (type a level 1-5, STO), AUDIO (headset or loudspeaker), ANTENNA and LINK (transmit power and signal strength).
 
 Like ACRE2's AN/PRC-117F, the radio connects to ACRE2's [ground spike antenna](https://acre2.idi-systems.com/wiki/user/ground-spike-antenna) (VHF30108, with or without its mast): place the antenna, then ACE3 interaction on it > connect your radio. It then transmits and receives from the antenna, higher up and with its gain; the ANTENNA page shows it.
 
@@ -51,7 +51,7 @@ The presets have no CTCSS tone. ACRE2's own radios send and require 250.3 Hz by 
 | COMSEC (embedded encryption) | No encryption |
 | Built-in battery | No battery: it never runs empty |
 | Function switch: Z/OFF, STBY, TST, LD, SQ ON, SQ OFF, RXMT, REM | OFF and SQ ON |
-| Volume, power, mode and channel in the menu | Channel and frequency in the menu, power and volume fixed |
+| Volume, power, mode and channel in the menu | Channel, frequency and volume in the menu, power fixed |
 
 The receiver's sensitivity isn't published; it uses the values of ACRE2's AN/PRC-117F. Specs and sources: [Research](research.md).
 

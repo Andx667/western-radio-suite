@@ -7,7 +7,7 @@ The AN/PRC-119F manpack (SINCGARS, RT-1523E ASIP), built on `wrs_common` (see it
 - `ACRE_WRS_PRC119F` (`CfgWeapons`, `ACRE_BaseRadio`) with its 512 ID classes, and the ACRE2 component of the same name in `CfgAcreComponents.hpp`. A pack radio (`isPackRadio`), backpack only (`allowedSlots[] = {901}`), mass as ACRE2's AN/PRC-117F. `wrs_prc119f_item` is its ground holder for Eden and Zeus.
 - Values from the real radio (`docs/research.md`): band 30-87.975 MHz, 5 W. Receiver figures aren't published; it has the AN/PRC-117F's.
 - Its antenna is ACRE2's own `ACRE_123CM_VHF_TNC` (the AN/PRC-117F's whip) on connector 0, fixed; ACRE2's ground spike antennas take the radio.
-- The function switch (FCTN) only switches the radio on and off (`wrs_powerSwitch`; knob pictures 0 at Z/OFF, 1-5 at SQ ON). The real ASIP sets its volume in the menu; here it keeps ACRE2's default.
+- The function switch (FCTN) only switches the radio on and off (`wrs_powerSwitch`; knob pictures 0 at Z/OFF, 1-5 at SQ ON). Like on the real ASIP, the volume is set in the menu: the VOLUME page (common's `fnc_menuVolume`, added through `wrs_menuPages[]`), levels 1-5.
 
 ## Radio window
 
