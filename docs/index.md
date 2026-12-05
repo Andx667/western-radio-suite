@@ -1,0 +1,22 @@
+# Western Radio Suite
+
+**Western Radio Suite** (WRS) adds western military radios to ACRE2 that ACRE2 doesn't have: the AN/PRC-119F SINCGARS and AN/PRC-150(C) Falcon II manpacks and the Barrett PRC-2080+ handheld. It works with ACRE2's own features and doesn't add new ones.
+
+!!! warning "Work in progress"
+    The radios are being ported. Each gets its own page here once it is in the mod.
+
+!!! info "Requirements"
+    Western Radio Suite requires [CBA_A3](https://github.com/CBATeam/CBA_A3/releases/latest) and [ACRE2](https://github.com/IDI-Systems/acre2/releases/latest). [ACE3](https://github.com/acemod/ACE3) is optional: ACRE2 uses it for the ground spike antenna's interaction.
+
+## Features
+
+- AN/PRC-119F (SINCGARS, RT-1523E) manpack, 30-87.975 MHz, 5 W, with its keypad and function switch in the radio window
+- AN/PRC-150(C) (Harris Falcon II, RF-5800H-MP) manpack, VHF part only (20-60 MHz, 10 W)
+- Barrett PRC-2080+ handheld, 30.2-87.775 MHz, 5 W, with its channel keys, volume knob and display in the radio window
+- Radio menu: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), antenna and link status
+- Four presets on separate frequencies, so missions can give each side its own, as ACRE2 does for its radios
+- All radios connect to ACRE2's ground spike antenna
+
+## Why the AN/PRC-150(C) has no HF
+
+The real AN/PRC-150(C) is an HF radio (1.6-30 MHz) with a VHF FM part (20-60 MHz). HF reaches far because its signal bounces off the ionosphere (skywave). ACRE2 doesn't simulate that: an HF frequency would only reach as far as its ground signal over the terrain, and ACRE2's antennas are made for VHF. So the radio covers only its VHF part, where ACRE2 works as it does for its own radios, and it can share nets with the other radios here and ACRE2's.

@@ -1,0 +1,20 @@
+/* Colours from the radios and the docs pictures: olive drab from the radio bodies for the
+   header (white text on it at 8:1), and a blue near the pictures' label headings for links,
+   darker in light mode so text links stay readable (5:1 on white), lighter in dark mode. Dark
+   mode leans olive, like the dark promo renders. */
+:root {
+  --md-primary-fg-color: #4B5228;
+  --md-primary-fg-color--light: #6E7640;
+  --md-primary-fg-color--dark: #353A1C;
+}
+
+[data-md-color-scheme="default"] {
+  --md-accent-fg-color: #145E87;
+  --md-typeset-a-color: #1A75A8;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 70;
+  --md-accent-fg-color: #7FC4EA;
+  --md-typeset-a-color: #58B6E4;
+}

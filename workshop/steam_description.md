@@ -1,0 +1,40 @@
+# Western Radio Suite
+
+**Western Radio Suite** (WRS) adds western military radios to ACRE2 that ACRE2 doesn't have: the AN/PRC-119F SINCGARS and AN/PRC-150(C) Falcon II manpacks and the Barrett PRC-2080+ handheld. It works with ACRE2's own features and doesn't add new ones.
+
+# Requirements
+
+- [CBA_A3](https://github.com/CBATeam/CBA_A3)
+- [ACRE2](https://github.com/IDI-Systems/acre2)
+- Optional: [ACE3](https://github.com/acemod/ACE3), which ACRE2 uses for the ground spike antenna's interaction
+
+# Features
+
+- AN/PRC-119F (SINCGARS, RT-1523E) manpack, 30-87.975 MHz, 5 W, with its keypad and function switch in the radio window
+- AN/PRC-150(C) (Harris Falcon II, RF-5800H-MP) manpack, VHF part only (20-60 MHz, 10 W): ACRE2 has no HF skywave, so the HF band is left out
+- Barrett PRC-2080+ handheld, 30.2-87.775 MHz, 5 W, with its channel keys, volume knob and display in the radio window
+- Radio menu: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), antenna and link status
+- Four presets on separate frequencies, so missions can give each side its own, as ACRE2 does for its radios
+- All radios connect to ACRE2's ground spike antenna
+
+How to use the radios and set up missions: [Documentation](https://andx667.github.io/western-radio-suite/)
+
+*The preview and gallery images are renders of the mod's model, not in-game footage.*
+
+# Credits
+
+AN/PRC-119F model: [RT-1523 Military Radio](https://sketchfab.com/3d-models/rt-1523-military-radio-1e54994c204445448bf5c51d17bab285) by skyline5gtr, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+AN/PRC-150(C) model: [Harris Falcon 2 Military Radio](https://sketchfab.com/3d-models/harris-falcon-2-military-radio-b460053272df4bd7803174069680fc24) by Arbuzz747, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+PRC-2080+ model: [radio pcr-2080](https://sketchfab.com/3d-models/radio-pcr-2080-2db2e5a513f74ce2b0f15b278b7543b5) by VFX Stevenz, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+# Source & Issues
+
+Fully open-source. Bug reports, feature requests, and contributions are all welcome.
+
+[GitHub Repository](https://github.com/Andx667/western-radio-suite)
+[Report an Issue](https://github.com/Andx667/western-radio-suite/issues)
+[Discord](https://discord.gg/ag4v6kxYAa)
+
+Licensed under the [GNU General Public License v3.0](https://github.com/Andx667/western-radio-suite/blob/main/LICENSE).

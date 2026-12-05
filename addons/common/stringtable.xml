@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="wrs">
+    <Package name="common">
+        <Key ID="STR_wrs_common_ChannelDescription">
+            <English>Channel %1</English>
+            <Russian>Канал %1</Russian>
+            <German>Kanal %1</German>
+        </Key>
+    </Package>
+</Project>

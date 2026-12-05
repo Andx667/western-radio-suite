@@ -1,0 +1,14 @@
+name			= "Western Radio Suite v0.0.0";	// Name of your mod
+author			= "Andx";					// Affects Arma 3 Launcher, when the mod are loaded as local
+logo			= "img\icon_ca.paa";			// Logo displayed in the main menu
+logoOver		= "img\icon_ca.paa";			// When the mouse is over, in the main menu
+tooltip			= "Western Radio Suite";
+tooltipOwned	= "Western Radio Suite";			// Tool tip displayed when the mouse is left over, in the main menu
+picture			= "img\picture_co.paa";			// Picture displayed from the expansions menu. Optimal size is 2048x1024
+actionName		= "GitHub";
+action			= "https://github.com/Andx667/western-radio-suite";	// Website URL, that can be accessed from the expansions menu
+overview		= "Western radios for ACRE2: the AN/PRC-119F SINCGARS and AN/PRC-150(C) manpacks and the Barrett PRC-2080+ handheld.";	// Supports structured text
+hideName		= 0;						// Hide the extension name
+hidePicture		= 0;						// Hide the extension menu
+dlcColor[]		= { 0.23, 0.39, 0.30, 1 };	// Color used for DLC stripes and backgrounds (RGBA)
+logoSmall		= "img\icon_ca.paa";			// Display in creative lists, next to the entities added by the mod

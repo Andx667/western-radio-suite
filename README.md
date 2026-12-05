@@ -1,0 +1,52 @@
+# Western Radio Suite
+
+<p align="center">
+    <img src="./img/banner.jpg" alt="Western Radio Suite">
+</p>
+
+<p align="center">
+    <a href="https://github.com/Andx667/western-radio-suite/issues">
+        <img src="https://img.shields.io/github/issues-raw/Andx667/western-radio-suite.svg?style=flat-square&label=Issues" alt="Western Radio Suite Issues">
+    </a>
+    <a href="https://github.com/Andx667/western-radio-suite/blob/main/LICENSE">
+        <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="Western Radio Suite License">
+    </a>
+    <br>
+    <img src="https://img.shields.io/github/actions/workflow/status/Andx667/western-radio-suite/check.yml?style=flat-square&label=Check" alt="Check">
+    <img src="https://img.shields.io/github/actions/workflow/status/Andx667/western-radio-suite/validate.yml?style=flat-square&label=Validate" alt="Validate">
+</p>
+
+__Requires__ [CBA_A3](https://github.com/CBATeam/CBA_A3) and [ACRE2](https://github.com/IDI-Systems/acre2). [ACE3](https://github.com/acemod/ACE3) is optional: ACRE2 uses it for the ground spike antenna's interaction.
+
+__Western Radio Suite__ (WRS) adds western military radios to ACRE2 that ACRE2 doesn't have: the AN/PRC-119F SINCGARS and AN/PRC-150(C) Falcon II manpacks and the Barrett PRC-2080+ handheld. It works with ACRE2's own features and doesn't add new ones.
+
+__Work in progress:__ the radios are being ported; see [TODO.md](./TODO.md).
+
+The project is entirely __open-source__ and any contributions are welcome.
+
+Documentation: <https://andx667.github.io/western-radio-suite/>
+Discord: <https://discord.gg/ag4v6kxYAa>
+
+## Features
+
+- AN/PRC-119F (SINCGARS, RT-1523E) manpack, 30-87.975 MHz, 5 W, with its keypad and function switch in the radio window
+- AN/PRC-150(C) (Harris Falcon II, RF-5800H-MP) manpack, VHF part only (20-60 MHz, 10 W): ACRE2 has no HF skywave, so the HF band is left out
+- Barrett PRC-2080+ handheld, 30.2-87.775 MHz, 5 W, with its channel keys, volume knob and display in the radio window
+- Radio menu: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), antenna and link status
+- Four presets on separate frequencies, so missions can give each side its own, as ACRE2 does for its radios
+- All radios connect to ACRE2's ground spike antenna
+
+## Contributing
+
+For new contributors, see the [Contributing Setup & Guidelines](./.github/CONTRIBUTING.md). The models are built from the Blender sources in `assets/` with `tools/build_models.py`, the promo images with `tools/promo/build_promo.py` (see [assets/README.md](./assets/README.md)).
+
+## Credits
+
+- AN/PRC-119F: [RT-1523 Military Radio](https://sketchfab.com/3d-models/rt-1523-military-radio-1e54994c204445448bf5c51d17bab285) by skyline5gtr, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- AN/PRC-150(C): [Harris Falcon 2 Military Radio](https://sketchfab.com/3d-models/harris-falcon-2-military-radio-b460053272df4bd7803174069680fc24) by Arbuzz747, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- PRC-2080+: [radio pcr-2080](https://sketchfab.com/3d-models/radio-pcr-2080-2db2e5a513f74ce2b0f15b278b7543b5) by VFX Stevenz, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- The shared radio code and model pipeline come from [Russian Radio Suite](https://github.com/Andx667/russian-radio-suite), itself based on [M3TR Radio Suite](https://github.com/Andx667/m3tr-radio-suite)
+
+## License
+
+Western Radio Suite is licensed under the [GNU General Public License v3.0](./LICENSE), like ACRE2. The models and textures are based on assets licensed CC BY 4.0, see [Credits](#credits).
