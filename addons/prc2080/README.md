@@ -14,7 +14,7 @@ The Barrett PRC-2080+ VHF handheld, built on `wrs_common` (see its README, *Addi
 `RscRadioDialog.hpp`, laid out from the generated `gui_layout.hpp`. The top panel is about twice as wide as deep, so the dialog uses its own 2:1 box instead of common's square `BOX_*`: background, the volume knob picture under its button, the key area over the four keys and the LCD (the `display` region) with a green backlight while the radio is on.
 
 - Home page: channel, power and mode (PT), then the frequency and RX/TX.
-- Keys (`wrs_keyActions`): CHAN up and down step the channel on the home page and turn the menu pages. The real radio's menus are on its keypad handset; here SEC (encryption) and HOP (frequency hopping), which ACRE2 doesn't have, stand in for menu and enter. Without number keys, channel and frequency can't be typed.
+- Keys (`wrs_keyActions`): CHAN up and down step the channel on the home page and turn the menu pages. The real radio's menus are on its keypad handset; here SEC (encryption) and HOP (frequency hopping), which ACRE2 doesn't have, stand in for menu and enter. Without number keys, its menu has only the AUDIO, ANTENNA and LINK pages (`wrs_menuPages[]`): channel, frequency and tone come from the preset.
 
 ## Model
 

@@ -44,8 +44,8 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
     // CHAN up and down step the channel on the home page and turn the menu pages. SEC and HOP
     // (encryption and frequency hopping, which ACRE2 doesn't have) stand in for the handset's
     // menu and enter keys: SEC opens the menu and steps through its pages, HOP sets (e.g. headset
-    // or loudspeaker). With no number keys, channel and frequency can't be typed. See common's
-    // menuKey.
+    // or loudspeaker). With no number keys, the menu has only the AUDIO, ANTENNA and LINK pages
+    // (wrs_menuPages). See common's menuKey.
     wrs_keyActions[] = {
         {"sec", "menu", ""}, {"up", "up", ""},
         {"hop", "enter", ""}, {"down", "down", ""}

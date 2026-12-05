@@ -31,6 +31,8 @@ class CfgAcreComponents {
         // The knob on the top panel: volume, all the way down is off
         wrs_volumeIsPower = 1;
         wrs_enterKey = "HOP";
+        // No number keys (they are on the handset): only the pages that don't need typing
+        wrs_menuPages[] = {"home", "audio", "antenna", "link"};
     };
 
     // ACRE2's ground spike antenna (VHF30108, with or without mast) takes the radio, like ACRE2's
