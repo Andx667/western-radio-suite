@@ -35,5 +35,5 @@ createHashMapFromArray [
     ["title", "AUDIO"],
     ["line1", ["HEADSET", "SPEAKER"] select _speaker],
     ["line2", ""],
-    ["hint", ["ENT = SPEAKER", "ENT = HEADSET"] select _speaker]
+    ["hint", format [["%1 = SPEAKER", "%1 = HEADSET"] select _speaker, getText (([_radioId] call FUNC(getRadioConfig)) >> "wrs_enterKey")]]
 ]

@@ -2,7 +2,7 @@
 /*
  * Author: Andx
  * FREQ page of the radio menu: type the current channel's new frequency as six digits (MHz with
- * three decimals, e.g. 045500 for 45.500) and confirm with ENT. It must lie in the radio's band
+ * three decimals, e.g. 45500 for 45.500: every radio of the mod is below 100 MHz) and confirm with ENT. It must lie in the radio's band
  * (wrs_frequencyMin/Max). The change is the radio's "frequencies" state, synced to every machine
  * and applied to the channel's data by applyChannelSettings, for TX and RX alike. Clear deletes the
  * last digit, and with nothing typed goes back home. See menuHome for the events.
@@ -31,7 +31,7 @@ private _channel = [_radioId, "getCurrentChannel"] call acre_sys_data_fnc_dataEv
 
 if (_event == "key") exitWith {
     if (_digit != "") exitWith {
-        if (count GVAR(menuInput) < 6) then {GVAR(menuInput) = GVAR(menuInput) + _digit};
+        if (count GVAR(menuInput) < 5) then {GVAR(menuInput) = GVAR(menuInput) + _digit};
         true
     };
     switch (_action) do {
@@ -42,8 +42,8 @@ if (_event == "key") exitWith {
         };
         case "enter": {
             if (GVAR(menuInput) == "") exitWith {false};
-            if (count GVAR(menuInput) < 6) exitWith {
-                GVAR(menuMessage) = "6 DIGITS";
+            if (count GVAR(menuInput) < 5) exitWith {
+                GVAR(menuMessage) = "5 DIGITS";
                 true
             };
             private _frequency = parseNumber GVAR(menuInput) / 1000;
@@ -63,12 +63,12 @@ if (_event == "key") exitWith {
     };
 };
 
-// Typed digits fill ###.### from the left
-private _typed = GVAR(menuInput) + ("______" select [0, 6 - count GVAR(menuInput)]);
+// Typed digits fill ##.### from the left
+private _typed = GVAR(menuInput) + ("_____" select [0, 5 - count GVAR(menuInput)]);
 private _frequency = ([_radioId, "getCurrentChannelData"] call acre_sys_data_fnc_dataEvent) getVariable ["frequencyRX", 0];
 createHashMapFromArray [
     ["title", "FREQUENCY"],
-    ["line1", [_frequency toFixed 3, format ["%1.%2", _typed select [0, 3], _typed select [3, 3]]] select (GVAR(menuInput) != "")],
+    ["line1", [_frequency toFixed 3, format ["%1.%2", _typed select [0, 2], _typed select [2, 3]]] select (GVAR(menuInput) != "")],
     ["line2", format ["CH%1%2 %3-%4 MHz", ["", "0"] select (_channel < 9), _channel + 1, _min, _max]],
-    ["hint", "ENT = SET"]
+    ["hint", format ["%1 = SET", getText (_config >> "wrs_enterKey")]]
 ]

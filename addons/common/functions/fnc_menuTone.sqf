@@ -73,5 +73,5 @@ createHashMapFromArray [
         format ["%1.%2", _typed select [0, 3], _typed select [3, 1]]
     ] select (GVAR(menuInput) != "")],
     ["line2", format ["CH%1%2 CTCSS TX+RX", ["", "0"] select (_channel < 9), _channel + 1]],
-    ["hint", "0 = OFF  ENT = SET"]
+    ["hint", format ["0 = OFF  %1 = SET", getText (([_radioId] call FUNC(getRadioConfig)) >> "wrs_enterKey")]]
 ]
