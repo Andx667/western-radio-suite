@@ -42,6 +42,9 @@ TEXTURE_SETS = {
     "wrs_prc119f": ("prc119f", "prc119f_main"),
     "wrs_prc150": ("prc150", "prc150_main"),
     "wrs_prc150_screen": ("prc150", "prc150_screen", 1024),
+    "wrs_prc2080_body": ("prc2080", "prc2080_body"),
+    "wrs_prc2080_panel": ("prc2080", "prc2080_panel"),
+    "wrs_prc2080_metal": ("prc2080", "prc2080_metal", 1024),
 }
 # Textures are at most this size (the 4096 sources would make the mod much bigger for detail
 # nobody sees on a radio)
@@ -111,6 +114,11 @@ PRC119F_OBJECTS = ("body", "display", "knob_fctn", "key_", "battery_cover", "sid
 # of loose parts. The handles are left out of the radio window, which would be twice as wide.
 PRC150_PANEL = ["body", "display", "key_pad", "knob_fctn", "rocker_volume", "rocker_preset", "detail_"]
 
+# PRC-2080+: the volume knob is also the power switch (wrs_volumeIsPower), frame 0 off; the four
+# keys are one object, one key per loose part. The radio window shows the top panel only;
+# "antenna" (antenna connector and its base) and "connector" (audio) are fixed.
+PRC2080_PANEL = ["body", "display", "key_pad", "knob_volume", "antenna", "connector", "screws"]
+
 MODELS = {
     # 3.5 kg with its built-in battery (L3Harris RT-1523 datasheet)
     "prc119f": {
@@ -157,6 +165,29 @@ MODELS = {
                 "key_pad": [["0", "1", "2", "3", "left", "right"], ["4", "5", "6", "clr"], ["7", "8", "9", "ent"]],
             },
             "buttons": {"display": ["display"], "volume": ["rocker_volume"], "channel": ["rocker_preset"]},
+        },
+    },
+    # 1.3 kg with battery (Barrett PRC-2080+ datasheet)
+    "prc2080": {
+        "component": "prc2080",
+        "materials": {"prc2080_body": "wrs_prc2080_body", "prc2080_panel": "wrs_prc2080_panel",
+                      "prc2080_metal": "wrs_prc2080_metal"},
+        "mass": 1.3,
+        "parts": [["prc2080", [0, 0, 0], 0, [*PRC2080_PANEL, "battery", "clip"]]],
+        "gui": {
+            "parts": [["prc2080", [0, 0, 0], 0, PRC2080_PANEL]],
+            "size": [1024, 512],
+            "view": [0, 1, 0.05],
+            "knob_axis": [0, 1, 0],
+            "light": [0.2, 1, 0.5],
+            "knobs": {
+                "volume": {"objects": ["knob_volume"], "angles": VOLUME_ANGLES},
+            },
+            # Rows as on the panel: SEC, CHAN up / HOP, CHAN down
+            "keys": {
+                "key_pad": [["sec", "up"], ["hop", "down"]],
+            },
+            "buttons": {"display": ["display"]},
         },
     },
 }

@@ -17,3 +17,4 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 * AN/PRC-119F - Add the AN/PRC-119F SINCGARS manpack as an ACRE2 radio (30-87.975 MHz, 5 W, radio window with its 16 keys, function switch and display, ground spike antenna) by Andx
 * AN/PRC-150(C) - Add the AN/PRC-150(C) Falcon II manpack as an ACRE2 radio, VHF part only (20-60 MHz, 10 W, radio window with its keypad, volume and preset rockers, function switch and display, ground spike antenna) by Andx
+* PRC-2080+ - Add the Barrett PRC-2080+ VHF handheld as an ACRE2 radio (30.2-87.775 MHz, 5 W, radio window with its volume knob, channel keys and display, ground spike antenna) by Andx

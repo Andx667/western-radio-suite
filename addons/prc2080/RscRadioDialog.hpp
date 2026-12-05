@@ -1,0 +1,120 @@
+#include "gui_layout.hpp"
+
+class RscPicture;
+class EGVAR(common,LcdText);
+class EGVAR(common,KeyArea);
+class EGVAR(common,KeyPressed);
+class EGVAR(common,Knob);
+class EGVAR(common,RadioDialog);
+
+// The top panel is about twice as wide as deep, so the picture box isn't common's square BOX:
+// 85 % of the screen height, or less where twice that wouldn't fit the screen width.
+// pixelW / pixelH keeps the ratio on every aspect ratio.
+#define WIDE_BOX_H ((0.85 * safeZoneH) min (0.95 * safeZoneW * pixelH / pixelW / 2))
+#define WIDE_BOX_W (WIDE_BOX_H * 2 * pixelW / pixelH)
+#define WIDE_BOX_X (0.5 - WIDE_BOX_W / 2)
+#define WIDE_BOX_Y (0.5 - WIDE_BOX_H / 2)
+
+// Positions come from gui_layout.hpp (fractions of the picture box, see common's
+// script_radio.hpp). The region names are written out: the preprocessor doesn't expand
+// pasted macro names.
+#define LCD_BOX_X WIDE_BOX_X
+#define LCD_BOX_Y WIDE_BOX_Y
+#define LCD_BOX_W WIDE_BOX_W
+#define LCD_BOX_H WIDE_BOX_H
+#define LCD_DISPLAY_X GUI_DISPLAY_X
+#define LCD_DISPLAY_Y GUI_DISPLAY_Y
+#define LCD_DISPLAY_H GUI_DISPLAY_H
+#define LCD_DISPLAY_W GUI_DISPLAY_W
+
+// A control over a region of the picture
+#define REGION(name) \
+    x = QUOTE(WIDE_BOX_X + GUI_##name##_X * WIDE_BOX_W); \
+    y = QUOTE(WIDE_BOX_Y + GUI_##name##_Y * WIDE_BOX_H); \
+    w = QUOTE(GUI_##name##_W * WIDE_BOX_W); \
+    h = QUOTE(GUI_##name##_H * WIDE_BOX_H)
+
+// Backlit LCD: dark text on green
+class GVAR(LcdText): EGVAR(common,LcdText) {
+    colorText[] = {0.05, 0.08, 0.1, 1};
+};
+
+class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
+    wrs_keys[] = GUI_KEYS;
+    // CHAN up and down step the channel on the home page and turn the menu pages. SEC and HOP
+    // (encryption and frequency hopping, which ACRE2 doesn't have) stand in for the handset's
+    // menu and enter keys: SEC opens the menu and steps through its pages, HOP sets (e.g. headset
+    // or loudspeaker). With no number keys, channel and frequency can't be typed. See common's
+    // menuKey.
+    wrs_keyActions[] = {
+        {"sec", "menu", ""}, {"up", "up", ""},
+        {"hop", "enter", ""}, {"down", "down", ""}
+    };
+    class controlsBackground {
+        class Radio: RscPicture {
+            idc = -1;
+            text = QPATHTOF(data\ui\wrs_prc2080_gui_ca.paa);
+            x = QUOTE(WIDE_BOX_X);
+            y = QUOTE(WIDE_BOX_Y);
+            w = QUOTE(WIDE_BOX_W);
+            h = QUOTE(WIDE_BOX_H);
+        };
+    };
+
+    class controls {
+        // The display while the radio is on, one per layout (renderGui shows a control only on
+        // its own wrs_page)
+        class Screen: GVAR(LcdText) {
+            colorBackground[] = {0.5, 0.66, 0.5, 1};
+            LCD_POS(0,0,1,1);
+        };
+        class MenuScreen: Screen {wrs_page = "menu";};
+
+        // Home page, two lines: channel, power and mode (always plain text: ACRE2 has no
+        // encryption), then the frequency and receive/transmit
+        class LcdChannel: GVAR(LcdText) {LCD_POS(0.04,0.08,0.3,0.4); wrs_field = "channel2";};
+        class LcdPower: GVAR(LcdText) {LCD_POS(0.36,0.08,0.3,0.4); style = 2; wrs_field = "power";};
+        class LcdComsec: GVAR(LcdText) {LCD_POS(0.68,0.08,0.28,0.4); style = 1; text = "PT";};
+        class LcdFrequency: GVAR(LcdText) {LCD_POS(0.04,0.52,0.64,0.4); wrs_field = "frequency";};
+        class LcdRxTx: GVAR(LcdText) {LCD_POS(0.68,0.52,0.28,0.4); style = 1; wrs_field = "rxtx";};
+
+        // Menu pages: title and page number, two lines and a hint
+        class MenuTitle: GVAR(LcdText) {LCD_POS(0.04,0.02,0.66,0.24); wrs_page = "menu"; wrs_field = "title";};
+        class MenuNumber: MenuTitle {LCD_POS(0.7,0.02,0.26,0.24); style = 1; wrs_field = "number";};
+        class MenuLine1: MenuTitle {LCD_POS(0.04,0.26,0.92,0.24); wrs_field = "line1";};
+        class MenuLine2: MenuTitle {LCD_POS(0.04,0.5,0.92,0.24); wrs_field = "line2";};
+        class MenuHint: MenuTitle {LCD_POS(0.04,0.74,0.92,0.24); wrs_field = "hint";};
+
+        // Keys: the shade under the invisible key area over the keypad
+        class KeyPressed: EGVAR(common,KeyPressed) {};
+        class Keys: EGVAR(common,KeyArea) {
+            REGION(KEYPAD);
+        };
+
+        // Volume knob, off at zero: picture (set by renderGui) under its invisible button
+        class VolumePicture: RscPicture {
+            idc = IDC_VOLUME_PICTURE;
+            text = QPATHTOF(data\ui\knobs\volume_4_ca.paa);
+            REGION(VOLUME);
+        };
+        class VolumeKnob: EGVAR(common,Knob) {
+            idc = IDC_VOLUME;
+            REGION(VOLUME);
+            onMouseButtonUp = QUOTE([ARR_2('volume',_this select 1)] call EFUNC(common,onKnob));
+        };
+    };
+};
+
+#undef REGION
+#undef WIDE_BOX_X
+#undef WIDE_BOX_Y
+#undef WIDE_BOX_W
+#undef WIDE_BOX_H
+#undef LCD_BOX_X
+#undef LCD_BOX_Y
+#undef LCD_BOX_W
+#undef LCD_BOX_H
+#undef LCD_DISPLAY_X
+#undef LCD_DISPLAY_Y
+#undef LCD_DISPLAY_W
+#undef LCD_DISPLAY_H

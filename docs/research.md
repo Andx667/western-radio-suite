@@ -10,7 +10,7 @@ What the real radios can do, as the basis for their ACRE2 values. Where the mod 
 | Transmit power | 1 mW, 100 mW, 5 W; 50 W with the vehicle amplifier | 5 W |
 | Weight | 3.4 kg (7.6 lb) with its built-in battery (ASIP) | |
 | Controls | ASIP: one function switch (FCTN: OFF, STBY, TST, LD, SQ ON, RXMT, REM, ...); channel, volume, mode, COMSEC and power are in the menu, shown on the display (PWR, MODE, CHAN, CMSC) and set with the keypad | function switch on/off (OFF, PT), volume and PRESET rockers, keypad for the menu |
-| Not in ACRE2 | frequency hopping (FH), COMSEC | left out |
+| Not in ACRE2 | frequency hopping (FH), COMSEC | left out (SEC and HOP work the menu) |
 
 Sources: [L3Harris RT-1523 datasheet](https://l3harris.com/sites/default/files/2020-07/cs_tc_datasheet_rt-1523_data_sheet.pdf), [FAS: SINCGARS characteristics](https://man.fas.org/dod-101/sys/ac/equip/docs/A2C2S_Tutorial_RevA1a/tsld017.htm), [TM 11-5820-890-10-8 (RT-1523E)](https://idoc.pub/documents/tm-11-5820-890-10-8-rt-1523-8x4e2yo3d843), [SINCGARS pocket guide TM 11-5820-890-10-7](https://radionerds.com/images/d/d7/TM_11-5820-890-10-7.PDF).
 
@@ -38,7 +38,7 @@ Sources: [AN/PRC-150 on Wikipedia](https://en.wikipedia.org/wiki/AN/PRC-150), [P
 | Channels | 10 | the mod's shared channel plan (8) |
 | Weight | 1.3 kg with battery | |
 | Size | about 110 × 55 × 248 mm with battery (sources differ by a few mm) | |
-| Controls | power/volume knob, LCD, SEC, HOP, CHAN up and down; programming and advanced menus through the keypad handset | volume knob (off at zero), CHAN keys; the menu needs keys the front panel doesn't have (see TODO.md) |
-| Not in ACRE2 | frequency hopping (HOP), encryption (SEC), selective calling | left out |
+| Controls | power/volume knob, LCD, SEC, HOP, CHAN up and down; programming and advanced menus through the keypad handset | volume knob (off at zero), CHAN keys; SEC and HOP stand in for menu and enter, nothing can be typed |
+| Not in ACRE2 | frequency hopping (HOP), encryption (SEC), selective calling | left out (SEC and HOP work the menu) |
 
 Sources: [Barrett PRC-2080+ datasheet](https://www.motorolasolutions.com/content/dam/msi/acquisitions/barrett/barrett-prc-2080-plus-tactical-vhf-datasheet-english.pdf), [Army Recognition](https://www.armyrecognition.com/military-products/army/weapons/field-equipment/barrett-prc-2080-tactical-vhf-radio-system-technical-data-sheet-specifications-pictures-video), [Barrett brochure (HSC)](https://www.hscsystem.com/wp-content/uploads/2025/03/PRC-2080_Tactical_VHF_Brochure_English_compressed.pdf).

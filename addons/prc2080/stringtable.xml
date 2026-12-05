@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="wrs">
+    <Package name="prc2080">
+        <Key ID="STR_wrs_prc2080_DescriptionShort">
+            <English>VHF handheld radio</English>
+            <German>UKW-Handfunkgerät</German>
+        </Key>
+        <Key ID="STR_wrs_prc2080_DisplayName">
+            <English>PRC-2080+</English>
+            <German>PRC-2080+</German>
+        </Key>
+    </Package>
+</Project>

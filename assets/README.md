@@ -36,6 +36,7 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | File | What it is | Parts | Faces | Size W×D×H (m) |
 | --- | --- | --- | --- | --- |
 | `prc119f.blend` | AN/PRC-119F (RT-1523E), no antenna | 21 | 38,128 | 0.135 × 0.258 × 0.083 |
+| `prc2080.blend` | PRC-2080+ handheld with battery, no antenna, lying on its back | 10 | 10,726 | 0.094 × 0.248 × 0.054 |
 | `prc150.blend` | AN/PRC-150(C) (RF-5800H-MP), no antenna, lying on its back | 88 | 9,540 | 0.405 × 0.359 × 0.090 |
 
 ### AN/PRC-119F
@@ -66,6 +67,22 @@ Imported through Blender's Sketchfab integration and scaled to the real radio's 
 | `handles` | the carrying handles (left out of the radio window) | 1,720 |
 | `detail_01` to `detail_81` | connectors, screws and other small parts | 3,712 |
 
+### PRC-2080+
+
+Imported through Blender's Sketchfab integration and scaled to the real radio's length with battery (248 mm); the download is a little narrower than the datasheet (94 against about 110 mm). Turned so the top panel faces +Y, the radio lying on its back. The display glass (an untextured plane in front of the display) is left out. Textures written out as PNG with the radio as prefix: `prc2080_body`, `prc2080_panel` and `prc2080_metal` (the download's `Material01`, `Material02` and `MetalMat`).
+
+| Part | What it is | Faces |
+| --- | --- | --- |
+| `body` | the case, the top panel plate and the frames around display and keys | 3,949 |
+| `battery` | the battery | 648 |
+| `clip` | the battery latch | 1,822 |
+| `display` | the display, two faces | 2 |
+| `key_pad` | the four keys (SEC, HOP, CHAN up/down), one loose part per key | 264 |
+| `knob_volume` | volume knob | 245 |
+| `antenna`, `antenna_base` | the antenna connector and its base | 820 / 320 |
+| `connector` | the audio connector | 1,600 |
+| `screws` | the panel and battery screws | 1,056 |
+
 What the other downloads hold (checked in Blender on 2026-12-05):
 
 | Download | Triangles | Parts | Textures |
@@ -76,7 +93,7 @@ What the other downloads hold (checked in Blender on 2026-12-05):
 Notes:
 
 - Falcon II: the display texture is a blurred blue patch up close (the dialog draws its own LCD). The Harris logo is on the keypad panel.
-- PRC-2080: the four keys (SEC, HOP, CHAN up/down) are one mesh and need splitting by loose parts for the radio window.
+- PRC-2080: the four keys (SEC, HOP, CHAN up/down) are one mesh; the radio window finds them by loose parts.
 
 ## Promo images
 
