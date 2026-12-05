@@ -13,7 +13,7 @@
  * None
  *
  * Example:
- * ["acre_wrs_r159_id_1", "initializeComponent", ["ACRE_WRS_R159", "default"], _radioData] call wrs_common_fnc_initializeRadio
+ * ["acre_wrs_prc119f_id_1", "initializeComponent", ["ACRE_WRS_PRC119F", "default"], _radioData] call wrs_common_fnc_initializeRadio
  *
  * Public: No
  */

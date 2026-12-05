@@ -13,7 +13,7 @@
  * Whether the radio transmits <BOOL>
  *
  * Example:
- * ["acre_wrs_r159_id_1", "handlePTTDown", nil, _radioData] call wrs_common_fnc_handlePTTDown
+ * ["acre_wrs_prc119f_id_1", "handlePTTDown", nil, _radioData] call wrs_common_fnc_handlePTTDown
  *
  * Public: No
  */

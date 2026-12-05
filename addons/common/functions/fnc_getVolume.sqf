@@ -13,7 +13,7 @@
  * Gain 0-1 <NUMBER>
  *
  * Example:
- * ["acre_wrs_r159_id_1", "getVolume", nil, _radioData] call wrs_common_fnc_getVolume
+ * ["acre_wrs_prc119f_id_1", "getVolume", nil, _radioData] call wrs_common_fnc_getVolume
  *
  * Public: No
  */

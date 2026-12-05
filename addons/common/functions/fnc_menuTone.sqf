@@ -2,11 +2,10 @@
 /*
  * Author: Andx
  * TONE page of the radio menu: type the current channel's CTCSS tone as four digits (Hz with one
- * decimal, e.g. 2503 for 250.3) or 0 for off, and confirm with ENT. Only the standard tones
- * (CTCSS_TONES) are accepted. The tone is both sent and required to hear a transmission. Like the
- * frequency it is synced radio state ("tones", [channel index, Hz] pairs), applied to the channel's
- * data by applyChannelSettings. Clear deletes the last digit, and with nothing typed goes back home.
- * See menuHome for the events.
+ * decimal, e.g. 2503 for 250.3) or 0 for off, and confirm with the enter key. Only the standard
+ * tones (CTCSS_TONES) are accepted. The tone is both sent and required to hear a transmission. Like
+ * the frequency it is synced radio state ("tones", [channel index, Hz] pairs), applied to the
+ * channel's data by applyChannelSettings. Clear deletes the last digit. See menuHome for the events.
  *
  * Arguments:
  * 0: Event, "render" or "key" <STRING>

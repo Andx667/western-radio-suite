@@ -17,8 +17,9 @@ GVAR(radioClasses) = (configProperties [configFile >> "CfgAcreComponents", "isCl
 if (hasInterface) then {
     GVAR(currentRadioId) = "";
     GVAR(lcdControls) = [];
-    // Radio menu pages, see fnc_menuHome; the order is the order of the pages on the radio
-    GVAR(menuOrder) = ["home", "channel", "frequency", "tone", "audio", "antenna", "link"];
+    // Radio menu pages, see fnc_menuHome. GVAR(menuOrder), the open radio's pages in order, comes
+    // from its wrs_menuPages[] (openGui).
+    GVAR(menuOrder) = [];
     GVAR(menuPages) = createHashMapFromArray [
         ["home", FUNC(menuHome)],
         ["channel", FUNC(menuChannel)],

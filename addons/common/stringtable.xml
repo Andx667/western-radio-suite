@@ -6,5 +6,10 @@
             <Russian>Канал %1</Russian>
             <German>Kanal %1</German>
         </Key>
+        <Key ID="STR_wrs_common_RadioOn">
+            <English>Radio on</English>
+            <Russian>Радиостанция включена</Russian>
+            <German>Funkgerät an</German>
+        </Key>
     </Package>
 </Project>

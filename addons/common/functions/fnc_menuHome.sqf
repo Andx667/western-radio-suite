@@ -44,7 +44,7 @@ createHashMapFromArray [
     ["frequency", (_channelData getVariable ["frequencyRX", 0]) toFixed 3],
     ["modulation", "FM"],
     ["rxtx", ["RX", "TX"] select _transmitting],
-    // The radio's number from its ACRE2 ID ("acre_wrs_r159_id_3" -> "03")
+    // The radio's number from its ACRE2 ID ("acre_wrs_prc119f_id_3" -> "03")
     ["own", (["", "0"] select (count ((_radioId splitString "_") select -1) < 2)) + ((_radioId splitString "_") select -1)],
     ["signal", ["NO", "RX"] select _receiving],
     ["signalLevel", parseNumber _receiving],

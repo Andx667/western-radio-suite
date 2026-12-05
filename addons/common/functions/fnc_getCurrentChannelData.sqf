@@ -13,7 +13,7 @@
  * Channel data <HASH>
  *
  * Example:
- * ["acre_wrs_r159_id_1", "getCurrentChannelData", nil, _radioData] call wrs_common_fnc_getCurrentChannelData
+ * ["acre_wrs_prc119f_id_1", "getCurrentChannelData", nil, _radioData] call wrs_common_fnc_getCurrentChannelData
  *
  * Public: No
  */

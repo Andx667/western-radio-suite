@@ -13,7 +13,7 @@
  * Signal data <ARRAY>
  *
  * Example:
- * ["acre_wrs_r159_id_1", "handleSignalData", nil, _radioData] call wrs_common_fnc_handleSignalData
+ * ["acre_wrs_prc119f_id_1", "handleSignalData", nil, _radioData] call wrs_common_fnc_handleSignalData
  *
  * Public: No
  */

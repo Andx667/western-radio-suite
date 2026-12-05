@@ -8,11 +8,11 @@
  * page), "home" leaves the menu and a page's name opens that page (the AN/PRC-119F's FREQ key).
  * A page change clears the input. A key with both an action and a digit (e.g. arrows that are also
  * digits) only types once something is typed, so it still turns the pages of a page that takes
- * digits. "menu" while something is typed deletes the last digit instead ("clear"), for a key that
- * is both MENU and CLR.
+ * digits. "menuClear" is "menu", or "clear" while something is typed, for a key that is both MENU
+ * and CLR (the AN/PRC-119F's).
  *
  * Arguments:
- * 0: Action, e.g. "menu", "enter", "clear", "up" or "" <STRING>
+ * 0: Action, e.g. "menu", "menuClear", "enter", "clear", "up" or "" <STRING>
  * 1: Digit the key types, or "" <STRING>
  *
  * Return Value:
@@ -28,7 +28,7 @@ params ["_action", "_digit"];
 
 GVAR(menuMessage) = "";
 if (_action != "" && {_digit != ""} && {GVAR(menuInput) == ""}) then {_digit = ""};
-if (_action == "menu" && {GVAR(menuInput) != ""}) then {_action = "clear"};
+if (_action == "menuClear") then {_action = ["menu", "clear"] select (GVAR(menuInput) != "")};
 if (["key", _action, _digit] call (GVAR(menuPages) get GVAR(menuPage))) exitWith {};
 
 private _pages = GVAR(menuOrder) - ["home"];

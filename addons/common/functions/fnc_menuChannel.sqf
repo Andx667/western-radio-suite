@@ -1,8 +1,8 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * CHAN page of the radio menu: type a channel number and confirm with ENT to change to it. Clear
- * deletes the last digit, and with nothing typed goes back home. See menuHome for the events.
+ * CHAN page of the radio menu: type a channel number and confirm with the enter key to change to
+ * it. Clear deletes the last digit. See menuHome for the events.
  *
  * Arguments:
  * 0: Event, "render" or "key" <STRING>

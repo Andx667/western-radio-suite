@@ -62,6 +62,7 @@ if (_on) then {
 
 // ACRE2's own tooltip texts, so they read (and translate) like on its radios
 (_display displayCtrl IDC_CHANNEL) ctrlSetTooltip format ["%1: %2", localize "STR_ACRE_sys_radio_ui_CurrentChannel", _channel + 1];
+(_display displayCtrl IDC_POWER) ctrlSetTooltip localize (["STR_ACRE_sys_radio_ui_Radiooff", LSTRING(RadioOn)] select _on);
 (_display displayCtrl IDC_VOLUME) ctrlSetTooltip format ["%1: %2%3", localize "STR_ACRE_sys_radio_ui_CurrentVolume", round (_volume * 100), "%"];
 // Knob pictures, one per position (tools/build_models.py gui step); displayCtrl returns null for
 // knobs a radio doesn't have.

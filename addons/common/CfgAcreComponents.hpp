@@ -15,6 +15,8 @@ class CfgAcreComponents {
     //   wrs_powerSwitch     - 1 if the volume knob is a power switch instead: a click switches
     //                          the radio on or off, the volume stays as it is
     //   wrs_enterKey        - the name of its enter key, for the menu pages' hints
+    //   wrs_menuPages[]     - its menu pages in order, "home" first (see XEH_preInit), for
+    //                          radios whose keys can't use every page
     class GVAR(radioBase): GVAR(radioBase0) {
         isAcre = 1;
         wrs_isRadio = 1;
@@ -25,6 +27,7 @@ class CfgAcreComponents {
         wrs_volumeIsPower = 0;
         wrs_powerSwitch = 0;
         wrs_enterKey = "ENT";
+        wrs_menuPages[] = {"home", "channel", "frequency", "tone", "audio", "antenna", "link"};
         wrs_knobImages = "";
 
         class InterfaceClasses {

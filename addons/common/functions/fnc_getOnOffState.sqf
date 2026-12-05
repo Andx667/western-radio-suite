@@ -13,7 +13,7 @@
  * 1 if on, 0 if off <NUMBER>
  *
  * Example:
- * ["acre_wrs_r159_id_1", "getOnOffState", nil, _radioData] call wrs_common_fnc_getOnOffState
+ * ["acre_wrs_prc119f_id_1", "getOnOffState", nil, _radioData] call wrs_common_fnc_getOnOffState
  *
  * Public: No
  */

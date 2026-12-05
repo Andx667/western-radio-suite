@@ -11,7 +11,7 @@
  * None
  *
  * Example:
- * ["acre_wrs_r159_id_1", true] call wrs_common_fnc_setReceiving
+ * ["acre_wrs_prc119f_id_1", true] call wrs_common_fnc_setReceiving
  *
  * Public: No
  */

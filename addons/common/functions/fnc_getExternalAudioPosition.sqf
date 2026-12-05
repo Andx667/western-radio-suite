@@ -13,7 +13,7 @@
  * Position ASL <ARRAY>
  *
  * Example:
- * ["acre_wrs_r159_id_1", "getExternalAudioPosition", nil, _radioData] call wrs_common_fnc_getExternalAudioPosition
+ * ["acre_wrs_prc119f_id_1", "getExternalAudioPosition", nil, _radioData] call wrs_common_fnc_getExternalAudioPosition
  *
  * Public: No
  */

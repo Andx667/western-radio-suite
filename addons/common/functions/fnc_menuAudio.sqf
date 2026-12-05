@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * AUDIO page of the radio menu: ENT switches between headset and loudspeaker. The choice is synced
+ * AUDIO page of the radio menu: the enter key switches between headset and loudspeaker. The choice is synced
  * radio state ("speaker", read by isExternalAudio), so every machine and JIP play the radio the
  * same way. See menuHome for the events.
  *

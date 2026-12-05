@@ -1,9 +1,9 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Registers the four ACRE2 presets of a radio: the shared channel plan (16 VHF FM channels per
- * preset, see script_component.hpp), each preset on separate frequencies so modules can give
- * each side its own preset.
+ * Registers the four ACRE2 presets of a radio: the shared channel plan (CHANNEL_COUNT VHF FM
+ * channels per preset, see script_component.hpp), each preset on separate frequencies so modules
+ * can give each side its own preset.
  *
  * Arguments:
  * 0: Radio class <STRING>
@@ -13,7 +13,7 @@
  * None
  *
  * Example:
- * ["ACRE_WRS_R159", 5000] call wrs_common_fnc_registerPresets
+ * ["ACRE_WRS_PRC119F", 5000] call wrs_common_fnc_registerPresets
  *
  * Public: No
  */

@@ -13,7 +13,7 @@
  * Whether the dialog opened <BOOL>
  *
  * Example:
- * ["acre_wrs_r159_id_1", "openGui", nil, _radioData] call wrs_common_fnc_openGui
+ * ["acre_wrs_prc119f_id_1", "openGui", nil, _radioData] call wrs_common_fnc_openGui
  *
  * Public: No
  */
@@ -26,6 +26,7 @@ private _guiConfig = [_radioId] call FUNC(getRadioConfig);
 
 GVAR(currentRadioId) = _radioId;
 GVAR(currentGuiConfig) = _guiConfig;
+GVAR(menuOrder) = getArray (_guiConfig >> "wrs_menuPages");
 GVAR(menuPage) = "home";
 GVAR(menuInput) = "";
 GVAR(menuMessage) = "";

@@ -11,7 +11,7 @@
  * Radio component config <CONFIG>
  *
  * Example:
- * ["acre_wrs_r159_id_1"] call wrs_common_fnc_getRadioConfig
+ * ["acre_wrs_prc119f_id_1"] call wrs_common_fnc_getRadioConfig
  *
  * Public: No
  */

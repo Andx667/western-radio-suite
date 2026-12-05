@@ -34,7 +34,7 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         {"1", "", "1"}, {"2", "", "2"}, {"3", "", "3"}, {"freq", "frequency", ""},
         {"4", "", "4"}, {"5", "", "5"}, {"6", "", "6"}, {"erf", "", ""},
         {"7", "", "7"}, {"8", "", "8"}, {"9", "", "9"}, {"time", "", ""},
-        {"menu", "menu", ""}, {"0", "", "0"}, {"sto", "enter", ""}, {"batt", "", ""}
+        {"menu", "menuClear", ""}, {"0", "", "0"}, {"sto", "enter", ""}, {"batt", "", ""}
     };
     class controlsBackground {
         class Radio: RscPicture {

@@ -14,7 +14,7 @@ The AN/PRC-119F manpack (SINCGARS, RT-1523E ASIP), built on `wrs_common` (see it
 `RscRadioDialog.hpp`, laid out from the generated `gui_layout.hpp`: background, the FCTN picture under its button, the key area over the 16 keys, and the LCD (the `display` region, the display glass split off the body in the entity) with a grey-green backlight while the radio is on.
 
 - Home page: power, mode (SC), channel and COMSEC (PT) under the labels printed above the display, then the frequency and RX/TX.
-- Keys (`wrs_keyActions`): the number keys type; MENU steps through the menu pages and back home, and is CLR while something is typed; FREQ opens the frequency page; STO is enter. These need the `menu` and page-name actions of common's `fnc_menuKey`. ERF OFST, TIME and BATT CALL do nothing.
+- Keys (`wrs_keyActions`): the number keys type; MENU steps through the menu pages and back home, and is CLR while something is typed; FREQ opens the frequency page; STO is enter. These need the `menuClear` and page-name actions of common's `fnc_menuKey`. ERF OFST, TIME and BATT CALL do nothing.
 
 ## Model
 
