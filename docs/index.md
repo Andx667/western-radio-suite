@@ -11,7 +11,7 @@
 ## Features
 
 - [AN/PRC-119F](prc119f.md) (SINCGARS, RT-1523E) manpack, 30-87.975 MHz, 5 W, with its keypad and function switch in the radio window
-- [AN/PRC-150(C)](prc150.md) (Harris Falcon II, RF-5800H-MP) manpack, VHF part only (20-60 MHz, 10 W), with its keypad, rockers and function switch in the radio window
+- [AN/PRC-150(C)](prc150.md) (Harris Falcon II, RF-5800H-MP) manpack, VHF part only (30-60 MHz, 10 W), with its keypad, rockers and function switch in the radio window
 - [Barrett PRC-2080+](prc2080.md) handheld, 30.2-87.775 MHz, 5 W, with its channel keys, volume knob and display in the radio window
 - Radio menu: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), antenna and link status
 - Four presets on separate frequencies, so missions can give each side its own, as ACRE2 does for its radios
@@ -19,4 +19,4 @@
 
 ## Why the AN/PRC-150(C) has no HF
 
-The real AN/PRC-150(C) is an HF radio (1.6-30 MHz) with a VHF FM part (20-60 MHz). HF reaches far because its signal bounces off the ionosphere (skywave). ACRE2 doesn't simulate that: an HF frequency would only reach as far as its ground signal over the terrain, and ACRE2's antennas are made for VHF. So the radio covers only its VHF part, where ACRE2 works as it does for its own radios, and it can share nets with the other radios here and ACRE2's.
+The real AN/PRC-150(C) is an HF radio (1.6-30 MHz) with a VHF FM part (20-60 MHz). HF reaches far because its signal bounces off the ionosphere (skywave). ACRE2 doesn't simulate that: an HF frequency would only reach as far as its ground signal over the terrain, and ACRE2's antennas are made for VHF. So the radio covers only its VHF part, where ACRE2 works as it does for its own radios, and it can share nets with the other radios here and ACRE2's. Its VHF part starts at 20 MHz on the real radio and at 30 MHz here: ACRE2's antennas have no gain data below 30 MHz, so a signal there reaches nobody.

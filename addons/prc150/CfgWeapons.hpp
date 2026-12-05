@@ -15,7 +15,7 @@ class CfgWeapons {
         // ACE3 arsenal stats, shown by ACRE2's ace_interact: band in Hz (as in
         // CfgAcreComponents.hpp), power in mW, range as text like ACRE2's own radios (between
         // its 5 W AN/PRC-152 and 20 W AN/PRC-117F)
-        acre_arsenalStats_frequencyMin = 20e6;
+        acre_arsenalStats_frequencyMin = 30e6;
         acre_arsenalStats_frequencyMax = 59.975e6;
         acre_arsenalStats_transmitPower = 10000;
         acre_arsenalStats_effectiveRange = "10-15km (5-10km)";

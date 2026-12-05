@@ -18,7 +18,7 @@ Sources: [L3Harris RT-1523 datasheet](https://l3harris.com/sites/default/files/2
 
 | | Real radio | In the mod |
 | --- | --- | --- |
-| Band | HF 1.6-29.9999 MHz (SSB, skywave); VHF 20-59.9999 MHz FM | VHF only: 20-59.975 MHz |
+| Band | HF 1.6-29.9999 MHz (SSB, skywave); VHF 20-59.9999 MHz FM | VHF only, from 30 MHz: 30-59.975 MHz (ACRE2's antennas have no gain data below 30 MHz, so a signal there reaches nobody) |
 | Transmit power | HF 1, 5 or 20 W; VHF up to 10 W | 10 W |
 | Presets | 200 preset channels, 75 system presets | the mod's shared channel plan |
 | Weight | 4.7 kg without batteries | |

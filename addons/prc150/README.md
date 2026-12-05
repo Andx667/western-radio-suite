@@ -5,7 +5,7 @@ The AN/PRC-150(C) Falcon II manpack, limited to its VHF part, built on `wrs_comm
 ## Radio
 
 - `ACRE_WRS_PRC150` (`CfgWeapons`, `ACRE_BaseRadio`) with its 512 ID classes, and the ACRE2 component of the same name in `CfgAcreComponents.hpp`. A pack radio (`isPackRadio`), backpack only (`allowedSlots[] = {901}`), mass as ACRE2's AN/PRC-117F. `wrs_prc150_item` is its ground holder for Eden and Zeus.
-- Values from the real radio's VHF FM part (`docs/research.md`): band 20-59.975 MHz, 10 W. The HF part (1.6-30 MHz) is left out: ACRE2 has no skywave, so HF would only be a worse VHF. Receiver figures aren't published; it has the AN/PRC-117F's.
+- Values from the real radio's VHF FM part (`docs/research.md`): band 30-59.975 MHz, 10 W: the real part starts at 20 MHz, but ACRE2's antennas have no gain data below 30 MHz, so a signal there reaches nobody (the extension's antenna gain is -1000 dB there). The HF part (1.6-30 MHz) is left out: ACRE2 has no skywave, so HF would only be a worse VHF. Receiver figures aren't published; it has the AN/PRC-117F's.
 - Its antenna is ACRE2's own `ACRE_123CM_VHF_TNC` (the AN/PRC-117F's whip) on connector 0, fixed; ACRE2's ground spike antennas take the radio.
 - The function switch (FCTN) switches the radio on and off (common's `power` knob, pictures 0 at OFF, 1 at PT); the volume rocker sets the volume, the preset rocker steps the channel.
 

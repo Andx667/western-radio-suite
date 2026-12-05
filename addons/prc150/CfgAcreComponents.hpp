@@ -3,7 +3,9 @@ class CfgAcreComponents {
     class EGVAR(common,radioBase);
 
     // Values from the real radio where ACRE2 has a parameter for them (docs/research.md): its VHF
-    // FM part, 20-60 MHz at 10 W. The HF part (1.6-30 MHz) is left out: ACRE2 has no skywave.
+    // FM part (20-60 MHz) at 10 W, from 30 MHz: ACRE2's antenna gain files (sys_antenna's binary
+    // folder) all start at 30 MHz and its extension gives -1000 dB below, so nothing lower is
+    // heard. The HF part (1.6-30 MHz) is left out for that reason and because ACRE2 has no skywave.
     class RADIO_CLASS: EGVAR(common,radioBase) {
         name = CSTRING(DisplayName);
         isPackRadio = 1;
@@ -26,7 +28,7 @@ class CfgAcreComponents {
         wrs_dialog = QGVAR(RadioDialog);
         wrs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
         wrs_transmitPower = 10000;
-        wrs_frequencyMin = 20;
+        wrs_frequencyMin = 30;
         wrs_frequencyMax = 59.975;
     };
 

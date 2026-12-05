@@ -101,7 +101,8 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
             REGION(POWER);
             onMouseButtonUp = QUOTE([ARR_2('power',_this select 1)] call EFUNC(common,onKnob));
         };
-        // Volume and preset rockers: left click up, right click down
+        // Volume and preset rockers: left click up, right click down. They lie inside the keypad's
+        // region (gui_layout.hpp), so they must come after Keys to be on top of it
         class VolumeKnob: EGVAR(common,Knob) {
             idc = IDC_VOLUME;
             REGION(VOLUME);
