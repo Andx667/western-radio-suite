@@ -73,6 +73,7 @@ if (_knobImages != "") then {
         (_display displayCtrl _idc) ctrlSetText format [_knobImages, _knob, _position];
     } forEach [
         [IDC_CHANNEL_PICTURE, "channel", _channel],
-        [IDC_VOLUME_PICTURE, "volume", _volumePosition]
+        [IDC_VOLUME_PICTURE, "volume", _volumePosition],
+        [IDC_POWER_PICTURE, "power", parseNumber _on]
     ];
 };

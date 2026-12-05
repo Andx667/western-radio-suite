@@ -4,9 +4,11 @@
  * Turns a knob on the radio dialog: left click turns it up, right click down. On radios with
  * wrs_volumeIsPower, volume all the way down switches the radio off. On radios with
  * wrs_powerSwitch, the volume knob is a power switch: any click switches the radio on or off.
+ * "power" is a power switch of its own (radios that also have a volume control): any click
+ * switches the radio on or off.
  *
  * Arguments:
- * 0: Knob, "channel" or "volume" <STRING>
+ * 0: Knob, "channel", "volume" or "power" <STRING>
  * 1: Mouse button <NUMBER>
  *
  * Return Value:
@@ -42,6 +44,11 @@ switch (_knob) do {
             ["setOnOffState", parseNumber (_new > VOLUME_STEP / 2)] call acre_sys_data_fnc_guiDataEvent;
         };
         ["Acre_GenericClick", [0, 0, 0], [0, 0, 0], _new ^ 3, false] call acre_sys_sounds_fnc_playSound;
+    };
+    case "power": {
+        private _on = [_radioId, "getOnOffState"] call acre_sys_data_fnc_dataEvent;
+        ["setOnOffState", 1 - _on] call acre_sys_data_fnc_guiDataEvent;
+        ["Acre_GenericClick", [0, 0, 0], [0, 0, 0], 1, false] call acre_sys_sounds_fnc_playSound;
     };
     case "channel": {
         private _channel = [_radioId, "getCurrentChannel"] call acre_sys_data_fnc_dataEvent;

@@ -35,7 +35,7 @@ This addon is a copy of Russian Radio Suite's `rusr_common` (version 1.0.1), ren
 
 ### Radio window
 
-`fnc_openGui` opens the radio's `wrs_dialog`; `fnc_renderGui` fills the LCD, turns the knobs and sets the tooltips; `fnc_onKnob` handles `channel` and `volume` clicks (left click up, right click down). While the window is open, a PFH runs `renderGui` every 0.25 s (`LCD_REFRESH_INTERVAL`), so reception and transmission show live; it removes itself when the window closes.
+`fnc_openGui` opens the radio's `wrs_dialog`; `fnc_renderGui` fills the LCD, turns the knobs and sets the tooltips; `fnc_onKnob` handles `channel` and `volume` clicks (left click up, right click down) and `power`, a power switch of its own for radios that also have a volume control (any click switches on or off; pictures 0 off, 1 on). While the window is open, a PFH runs `renderGui` every 0.25 s (`LCD_REFRESH_INTERVAL`), so reception and transmission show live; it removes itself when the window closes.
 
 **LCD.** The build takes the fixed reading baked into the texture off the window picture, and the dialog draws its own, laid out like the original's home screen (common's controls use Arma's `LCD14` segment font; a radio with a colour screen overrides font and colours). Controls with `wrs_lcd = 1` are hidden while the radio is off and shown only on their layout (`wrs_page`, `home` or `menu`). A control with an `wrs_field` shows that field of the current menu page: text controls through `wrs_format`, bars (`LcdBar`) as 0-1, segments (`wrs_segment = n`) while the value is at least n. Controls without a field are the radio's fixed markings. `renderGui` collects the LCD controls once per window.
 

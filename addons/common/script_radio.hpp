@@ -16,9 +16,12 @@
 #define IDD_RADIO 17300
 #define IDC_CHANNEL 201
 #define IDC_VOLUME 202
+// A power switch of its own, for radios that also have a volume control (AN/PRC-150(C))
+#define IDC_POWER 203
 // Knob pictures, drawn under the buttons above
 #define IDC_CHANNEL_PICTURE 301
 #define IDC_VOLUME_PICTURE 302
+#define IDC_POWER_PICTURE 303
 // Invisible button over the keypad that finds the clicked key (wrs_keys[] of the dialog), and
 // the shade that briefly darkens a pressed key
 #define IDC_KEYS 204
