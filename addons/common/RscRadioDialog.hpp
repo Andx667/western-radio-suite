@@ -73,6 +73,8 @@ class GVAR(RadioDialog) {
     wrs_keys[] = {};
     // {key, menu action, digit it types}, see menuKey
     wrs_keyActions[] = {};
+    // {knob, idc} of rockers inside the key area, see onKey
+    wrs_rockers[] = {};
     onLoad = QUOTE(_this call FUNC(renderGui));
     onUnload = "['closeGui'] call acre_sys_data_fnc_guiInteractEvent";
 };
