@@ -37,11 +37,17 @@ private _channelData = [_radioId, "getCurrentChannelData"] call acre_sys_data_fn
 private _power = _channelData getVariable ["power", 0];
 private _receiving = [_radioId, "receiving", false] call acre_sys_data_fnc_getScratchData;
 private _transmitting = [_radioId, "PTTDown", false] call acre_sys_data_fnc_getScratchData;
+// For a moment after a volume change, the frequency field shows the level instead (onKnob)
+private _frequency = if (diag_tickTime < GVAR(volumeShownUntil)) then {
+    format ["VOL %1", round (([_radioId, "getState", "volume"] call acre_sys_data_fnc_dataEvent) / VOLUME_STEP)]
+} else {
+    (_channelData getVariable ["frequencyRX", 0]) toFixed 3
+};
 
 createHashMapFromArray [
     ["channel", str (_channel + 1)],
     ["channel2", (["", "0"] select (_channel < 9)) + str (_channel + 1)],
-    ["frequency", (_channelData getVariable ["frequencyRX", 0]) toFixed 3],
+    ["frequency", _frequency],
     ["modulation", "FM"],
     ["rxtx", ["RX", "TX"] select _transmitting],
     // The radio's number from its ACRE2 ID ("acre_wrs_prc119f_id_3" -> "03")
