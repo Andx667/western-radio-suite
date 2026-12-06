@@ -64,11 +64,11 @@ RADIOS = {
         "knobs": [("power", "power_1")],
         "labels": [
             ["left", "display", "Display", "Home screen and menu pages", [0.336, 0.418]],
-            ["left", "volume", "Volume rocker", "Left click up, right click down", "volume"],
+            ["left", "volume", "Volume rocker", "Top half up, bottom half down", "volume"],
             ["left", 1.08, "Number keys", "Digits on the menu pages", "key:8"],
             ["right", -0.08, "◄  ►", "► menu, next page; ◄ home", "key:right"],
             ["right", "power", "Function switch", "Click: on (PT) or off (OFF)", "power"],
-            ["right", 1.0, "PRESET rocker", "Left click next channel,\nright click previous", "channel"],
+            ["right", 1.0, "PRESET rocker", "Top half next channel,\nbottom half previous", "channel"],
             ["right", 1.2, "CLR and ENT", "CLR deletes a digit,\nENT confirms input", "key:ent"],
         ],
     },
