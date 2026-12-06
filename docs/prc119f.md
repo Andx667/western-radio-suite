@@ -8,6 +8,9 @@ The AN/PRC-119F works like the ACRE2 manpacks: carry it in your backpack, select
 
 In the radio window:
 
+![The AN/PRC-119F radio window with its controls](images/prc119f_controls.png#only-light)
+![The AN/PRC-119F radio window with its controls](images/prc119f_controls_dark.png#only-dark)
+
 | Control | Click |
 | --- | --- |
 | Function switch (FCTN) | Switch the radio on (SQ ON) or off (OFF) |

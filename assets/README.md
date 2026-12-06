@@ -112,6 +112,10 @@ Notes:
 
 `python tools/promo/build_promo.py [shot ...]` renders the Workshop preview and gallery, the README banner (`img/*.jpg`), the launcher picture (`img/picture_co.paa`) and the logo (`img/icon_ca.paa`, also `docs/icon.png` for the docs site) with Cycles, from the same entities as the models: the three radios standing on a dark table, panels up: the AN/PRC-150(C) behind, the AN/PRC-119F and PRC-2080+ in front, the PRC-2080+'s keypad handset lying next to it, close-ups of each panel from behind the radio so the lettering reads the right way up, and the PRC-2080+ alone for the logo. `tools/promo/shots.json` holds the scene layout, lights and one camera per shot; shots with a `title` get the mod name drawn on (Bahnschrift). `scene.py` is M3TR Radio Suite's, unchanged. The images are renders, not in-game footage, and the Workshop description says so. Re-run it after model changes that show in the shots.
 
+## Docs pictures
+
+`python tools/build_docs_pictures.py [radio ...]` draws the labelled radio windows for the docs into `docs/images/<radio>_controls.png` and `<radio>_controls_dark.png` (transparent, in the colours of the docs' light and dark theme from `docs/stylesheets/extra.css`; the pages show one each with `#only-light` / `#only-dark`): the window picture with its knob picture at rest and the display's home screen in Arma's `LCD14` font and the dialog's colours (the font is unpacked from the game's `uifonts_f_data.pbo`; set `ARMA3` to the game folder), with a blue heading and a short text at the side and a thin line to each control. The lines' ends come from the generated `gui_layout.hpp`; the labels and where their lines turn are set by hand in the script's `RADIOS`. Re-run it after the `gui` step of `build_models.py`. The script is M3TR Radio Suite's, adapted to this mod's dialogs.
+
 ## Candidates not used
 
 - **Military Radio** (curichenkow): Simon Fuchs' tutorial model ("Military Radio – Modeling & Texturing Complete Edition"), republished; its labels are made up and the tutorial's redistribution terms are unclear.
