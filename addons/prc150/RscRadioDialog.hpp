@@ -50,8 +50,6 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         {"4", "", "4"}, {"5", "", "5"}, {"6", "", "6"}, {"clr", "clear", ""},
         {"7", "", "7"}, {"8", "", "8"}, {"9", "", "9"}, {"ent", "enter", ""}
     };
-    // The rockers lie inside the keypad's region; onKey passes their clicks on
-    wrs_rockers[] = {{"volume", IDC_VOLUME}, {"channel", IDC_CHANNEL}};
     class controlsBackground {
         class Radio: RscPicture {
             idc = -1;
@@ -87,7 +85,7 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         class MenuLine2: MenuTitle {LCD_POS(0.04,0.5,0.92,0.24); wrs_field = "line2";};
         class MenuHint: MenuTitle {LCD_POS(0.04,0.74,0.92,0.24); wrs_field = "hint";};
 
-        // Keys: the shade under the invisible key area over the keypad
+        // Keys: the shade, and the keypad region createKeys puts a button over each key in
         class KeyPressed: EGVAR(common,KeyPressed) {};
         class Keys: EGVAR(common,KeyArea) {
             REGION(GUI_KEYPAD_X,GUI_KEYPAD_Y,GUI_KEYPAD_W,GUI_KEYPAD_H);
@@ -105,8 +103,7 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
             onMouseButtonUp = QUOTE([ARR_2('power',_this select 1)] call EFUNC(common,onKnob));
         };
         // Volume and preset rockers: top half up, bottom half down (onRocker). They lie inside the
-        // keypad's region (gui_layout.hpp): they come after Keys to be on top of it, and
-        // wrs_rockers[] passes them the clicks Keys takes while it has focus
+        // keypad's region (gui_layout.hpp), between its keys
         class VolumeKnob: EGVAR(common,Knob) {
             idc = IDC_VOLUME;
             REGION(GUI_VOLUME_X,GUI_VOLUME_Y,GUI_VOLUME_W,GUI_VOLUME_H);

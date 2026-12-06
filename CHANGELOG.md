@@ -17,6 +17,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 * Compat - Add connecting all radios to the SATCOM antennas of "[AZM-9GU] Satcom for ACRE2" and "CTB ACRE UHF SATCOM Antenna" (#5) by Andx
 
+### Fixed
+
+* AN/PRC-150(C) - Fix the rocker tooltips only showing after the radio was switched off and on (#13) by Andx
+
 ## [0.1.0] - 2026-12-06
 
 ### Added
