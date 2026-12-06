@@ -32,7 +32,7 @@ Discord: <https://discord.gg/ag4v6kxYAa>
 - Barrett PRC-2080+ handheld, 30.2-87.775 MHz, 5 W, with its channel keys, volume knob and display in the radio window
 - Radio menu: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), antenna and link status
 - Four presets on separate frequencies, so missions can give each side its own, as ACRE2 does for its radios
-- All radios connect to ACRE2's ground spike antenna
+- All radios connect to ACRE2's ground spike antenna and the SATCOM antennas of [AZM-9GU] Satcom for ACRE2 and CTB ACRE UHF SATCOM Antenna
 - AN/PRC-119F and AN/PRC-150(C) radio stations to place in Eden or Zeus: the radio standing on the ground, used from outside through ACE3's interaction menu like ACRE2's vehicle racks
 
 ## Contributing

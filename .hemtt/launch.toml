@@ -6,3 +6,11 @@ workshop = [
     "1779063631", # Zeus Enhanced, for testing: place props, spawn and remote control
     "3499977893", # Advanced Developer Tools, for testing: debug console and config viewer
 ]
+
+# The SATCOM antennas with compatibility addons (compat_azm_satcom, compat_ctb_satcom)
+[satcom]
+extends = "default"
+workshop = [
+    "3670774478", # [AZM-9GU] Satcom for ACRE2
+    "3733192126", # CTB ACRE UHF SATCOM Antenna
+]

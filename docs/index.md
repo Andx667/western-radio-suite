@@ -15,8 +15,19 @@
 - [Barrett PRC-2080+](prc2080.md) handheld, 30.2-87.775 MHz, 5 W, with its channel keys, volume knob and display in the radio window
 - Radio menu: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), antenna and link status
 - Four presets on separate frequencies, so missions can give each side its own, as ACRE2 does for its radios
-- All radios connect to ACRE2's ground spike antenna
+- All radios connect to ACRE2's ground spike antenna and the [SATCOM antennas of other mods](#satcom-antennas-from-other-mods)
 - AN/PRC-119F and AN/PRC-150(C) radio stations to place in Eden or Zeus: the radio standing on the ground, used from outside through ACE3's interaction menu like ACRE2's vehicle racks
+
+## SATCOM antennas from other mods
+
+The radios also connect to these mods' antennas, which work like ACRE2's ground spike antenna: place the antenna, then ACE3 interaction on it > connect your radio. Nothing to set up: the compatibility is loaded only when the mod is.
+
+| Mod | Antenna |
+|---|---|
+| [[AZM-9GU] Satcom for ACRE2](https://steamcommunity.com/sharedfiles/filedetails/?id=3670774478) | [AZM-9GU] SatCom ACRE |
+| [CTB ACRE UHF SATCOM Antenna](https://steamcommunity.com/sharedfiles/filedetails/?id=3733192126) | CTB Portable UHF SATCOM Antenna |
+
+How far a radio reaches on them is set by those mods.
 
 ## Why the AN/PRC-150(C) has no HF
 
