@@ -102,17 +102,17 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
             REGION(GUI_POWER_X,GUI_POWER_Y,GUI_POWER_W,GUI_POWER_H);
             onMouseButtonUp = QUOTE([ARR_2('power',_this select 1)] call EFUNC(common,onKnob));
         };
-        // Volume and preset rockers: left click up, right click down. They lie inside the keypad's
-        // region (gui_layout.hpp), so they must come after Keys to be on top of it
+        // Volume and preset rockers: top half up, bottom half down (onRocker). They lie inside the
+        // keypad's region (gui_layout.hpp), so they must come after Keys to be on top of it
         class VolumeKnob: EGVAR(common,Knob) {
             idc = IDC_VOLUME;
             REGION(GUI_VOLUME_X,GUI_VOLUME_Y,GUI_VOLUME_W,GUI_VOLUME_H);
-            onMouseButtonUp = QUOTE([ARR_2('volume',_this select 1)] call EFUNC(common,onKnob));
+            onMouseButtonUp = QUOTE((['volume'] + _this) call EFUNC(common,onRocker));
         };
         class ChannelKnob: EGVAR(common,Knob) {
             idc = IDC_CHANNEL;
             REGION(GUI_CHANNEL_X,GUI_CHANNEL_Y,GUI_CHANNEL_W,GUI_CHANNEL_H);
-            onMouseButtonUp = QUOTE([ARR_2('channel',_this select 1)] call EFUNC(common,onKnob));
+            onMouseButtonUp = QUOTE((['channel'] + _this) call EFUNC(common,onRocker));
         };
     };
 };
