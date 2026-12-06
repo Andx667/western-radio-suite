@@ -51,3 +51,4 @@ PREP(registerPresets);
 PREP(setReceiving);
 PREP(renderGui);
 PREP(onKnob);
+PREP(onRocker);
