@@ -30,9 +30,7 @@ params ["_action", "_digit"];
 if (_action in ["volumeUp", "volumeDown"]) exitWith {
     // The keys stop at the lowest step: where zero is off, the keys couldn't switch the radio
     // back on (they do nothing while it is off), so only the knob switches it off
-    private _volume = [GVAR(currentRadioId), "getState", "volume"] call acre_sys_data_fnc_dataEvent;
-    if (_action == "volumeDown" && {round (_volume / VOLUME_STEP) <= 1}) exitWith {};
-    ["volume", parseNumber (_action == "volumeDown")] call FUNC(onKnob);
+    ["volume", parseNumber (_action == "volumeDown"), VOLUME_STEP] call FUNC(onKnob);
 };
 
 GVAR(menuMessage) = "";

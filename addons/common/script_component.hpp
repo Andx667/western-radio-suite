@@ -22,3 +22,5 @@
 
 // Volume knob step; five steps from off to full
 #define VOLUME_STEP 0.2
+// Seconds the home screen shows the volume level (VOL 1-5) after a change
+#define VOLUME_SHOWN_TIME 2

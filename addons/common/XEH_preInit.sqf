@@ -33,6 +33,8 @@ if (hasInterface) then {
     GVAR(menuPage) = "home";
     GVAR(menuInput) = "";
     GVAR(menuMessage) = "";
+    // Until when (diag_tickTime) the home screen shows the volume level, see menuHome
+    GVAR(volumeShownUntil) = 0;
 };
 
 ADDON = true;
