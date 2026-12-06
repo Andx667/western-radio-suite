@@ -20,8 +20,6 @@ __Requires__ [CBA_A3](https://github.com/CBATeam/CBA_A3) and [ACRE2](https://git
 
 __Western Radio Suite__ (WRS) adds western military radios to ACRE2 that ACRE2 doesn't have: the AN/PRC-119F SINCGARS and AN/PRC-150(C) Falcon II manpacks and the Barrett PRC-2080+ handheld. It works with ACRE2's own features and doesn't add new ones.
 
-__Work in progress:__ the radios are being ported; see [TODO.md](./TODO.md).
-
 The project is entirely __open-source__ and any contributions are welcome.
 
 Documentation: <https://andx667.github.io/western-radio-suite/>
