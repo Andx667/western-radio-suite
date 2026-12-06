@@ -33,6 +33,7 @@ ITEMS = {
     "prc119f": bm.MODELS["prc119f"]["parts"],
     "prc150": bm.MODELS["prc150"]["parts"],
     "prc2080": bm.MODELS["prc2080"]["parts"],
+    "prc2080_handset": [["prc2080_handset", [0, 0, 0], 0]],
 }
 
 
