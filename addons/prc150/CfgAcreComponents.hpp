@@ -1,6 +1,7 @@
 class CfgAcreComponents {
     class ACRE_BaseAntenna;
     class EGVAR(common,radioBase);
+    class EGVAR(common,rackBase);
 
     // Values from the real radio where ACRE2 has a parameter for them (docs/research.md): its VHF
     // FM part (20-60 MHz) at 10 W, from 30 MHz: ACRE2's antenna gain files (sys_antenna's binary
@@ -18,7 +19,8 @@ class CfgAcreComponents {
 
         connectors[] = {
             {"Antenna", CONNECTOR_TNC},
-            {"Audio/Data", CONNECTOR_U_283}
+            {"Audio/Data", CONNECTOR_U_283},
+            {"Vehicle", CONNECTOR_WRS_RACK}
         };
         // ACRE2's 1.23 m Harris VHF whip, the AN/PRC-117F's
         defaultComponents[] = {
@@ -30,6 +32,19 @@ class CfgAcreComponents {
         wrs_transmitPower = 10000;
         wrs_frequencyMin = 30;
         wrs_frequencyMax = 59.975;
+    };
+
+    // The rack of its station, also for vehicles. The mounted radio keeps its own whip, as ACRE2's
+    // radios do in its racks: ACRE2 attaches a rack's antennas only from the vehicle's AcreRacks
+    // entry or acre_api_fnc_addRackToVehicle's components, not from defaultComponents[] here, and
+    // finds a mounted radio's antenna through the rack
+    class RACK_CLASS: EGVAR(common,rackBase) {
+        name = CSTRING(Rack_DisplayName);
+        connectors[] = {
+            {"Antenna", CONNECTOR_TNC},
+            {"Radio", CONNECTOR_WRS_RACK}
+        };
+        wrs_radios[] = {QUOTE(RADIO_CLASS)};
     };
 
     // ACRE2's ground spike antenna (VHF30108, with or without mast) takes the radio, as it takes

@@ -23,6 +23,38 @@ The home screen shows, under the labels printed above the display, the transmit 
 
 Like ACRE2's AN/PRC-117F, the radio connects to ACRE2's [ground spike antenna](https://acre2.idi-systems.com/wiki/user/ground-spike-antenna) (VHF30108, with or without its mast): place the antenna, then ACE3 interaction on it > connect your radio. It then transmits and receives from the antenna, higher up and with its gain; the ANTENNA page shows it.
 
+## Radio station
+
+*AN/PRC-119F Radio Station* (Eden: *Things > Electronics*, also in Zeus) is the radio standing upright on the ground, panel up. Players use it from outside with ACE3's interaction menu, standing next to it (within 2 m): *Interactions > Racks > AN/PRC-119F (AN/PRC-119F Rack)* > *Use radio*, then it works like a carried radio (open it, PTT) as long as they stay within 10 m. The radio stays in the station; it can't be taken out. The radio uses its own whip, as ACRE2's radios do in ACRE2's racks.
+
+The station needs ACE3: ACRE2's racks are used only through ACE3's interaction menu. The station's radio takes the preset of the first player in the mission, as ACRE2's vehicle racks do (`acre_api_fnc_setVehicleRacksPreset` sets one for a station, as for a vehicle).
+
+## Rack in a vehicle
+
+The station's rack, `ACRE_WRS_PRC119F_RACK` ("AN/PRC-119F Rack"), also works in vehicles, like ACRE2's own racks. ACRE2's racks (VRC-103 and the others) don't take the AN/PRC-119F: each accepts only its own ACRE2 radio. This mod adds the rack to no vehicle; missions and vehicle mods do. Using a rack needs ACE3's interaction menu.
+
+Add it with ACRE2's `acre_api_fnc_addRackToVehicle`, on the server, for example in `initServer.sqf`. Without a mounted radio and with the radio removable, players mount their own AN/PRC-119F from their inventory through ACE3's interaction menu (*Racks*) and take it back out:
+
+```sqf
+[_vehicle, [
+    "ACRE_WRS_PRC119F_RACK",    // rack
+    "Dash",                     // name in the Racks menu: "Dash (AN/PRC-119F Rack)"
+    "119F",                     // short name, at most 5 characters
+    true,                       // radio removable
+    ["inside"],                 // who can use it
+    [],                         // positions that can't
+    "",                         // mounted radio: none, players bring their own ("ACRE_WRS_PRC119F" to mount one)
+    [],                         // components
+    []                          // intercoms
+], true, {true}] call acre_api_fnc_addRackToVehicle;
+```
+
+The third argument sets the vehicle's racks up now: ACRE2 otherwise does that only when someone gets in, and refuses racks before. The fourth picks the player who sets the rack up (`{true}`: any); without it ACRE2 logs a warning in the RPT for vehicles without a rack preset. The setup takes a moment: to add a second rack to the same vehicle, wait for `acre_api_fnc_areVehicleRacksInitialized` instead of forcing it again.
+
+In a vehicle's config, the same goes in its `AcreRacks` class (`componentName = "ACRE_WRS_PRC119F_RACK"`, `mountedRadio = ""`, `isRadioRemovable = 1`; see [ACRE2's vehicle rack documentation](https://acre2.idi-systems.com/wiki/frameworks/vehicle-racks)), with `"wrs_prc119f"` in your `requiredAddons[]`.
+
+A mounted radio keeps its own whip and power, as ACRE2's radios do in ACRE2's racks.
+
 ## Channels and sides
 
 The radio has 8 FM channels per preset, 0.25 MHz apart, shared by all Western Radio Suite radios: `default` 36.000-37.750 MHz, `default2` 38.500-40.250, `default3` 41.000-42.750, `default4` 43.500-45.250. All of them lie in every radio's band in the mod.
@@ -61,6 +93,8 @@ The receiver's sensitivity isn't published; it uses the values of ACRE2's AN/PRC
 | --- | --- | --- |
 | AN/PRC-119F | `ACRE_WRS_PRC119F` | Inventory item (backpack), e.g. `player addItemToBackpack "ACRE_WRS_PRC119F"` |
 | AN/PRC-119F (on the ground) | `wrs_prc119f_item` | Eden and Zeus: *Equipment > Inventory Items*. The radio lying on the ground, to be picked up. |
+| AN/PRC-119F Radio Station | `wrs_prc119f_station` | Eden and Zeus: *Things > Electronics*. The station with its radio mounted. |
+| AN/PRC-119F rack | `ACRE_WRS_PRC119F_RACK` | ACRE2 rack component holding an AN/PRC-119F, for vehicle configs (`AcreRacks`) and `acre_api_fnc_addRackToVehicle` |
 
 ## Model
 

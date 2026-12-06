@@ -8,3 +8,5 @@
 // starts with "ACRE" (sys_core getGear, sys_server masterIdTracker), so the radio can't use
 // the wrs_ prefix.
 #define RADIO_CLASS ACRE_WRS_PRC150
+// Its station's rack (an ACRE2 component and vehicle, so ACRE_ like the radio)
+#define RACK_CLASS ACRE_WRS_PRC150_RACK
