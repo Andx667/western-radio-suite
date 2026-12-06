@@ -45,6 +45,7 @@ PREP(menuKey);
 PREP(menuLink);
 PREP(menuTone);
 PREP(menuVolume);
+PREP(createKeys);
 PREP(onKey);
 PREP(getRadioConfig);
 PREP(registerPresets);

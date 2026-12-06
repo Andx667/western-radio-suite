@@ -94,7 +94,7 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         class MenuLine2: MenuTitle {LCD_POS(0.04,0.5,0.92,0.24); wrs_field = "line2";};
         class MenuHint: MenuTitle {LCD_POS(0.04,0.74,0.92,0.24); wrs_field = "hint";};
 
-        // Keys: the shade under the invisible key area over the keypad
+        // Keys: the shade, and the keypad region createKeys puts a button over each key in
         class KeyPressed: EGVAR(common,KeyPressed) {};
         class Keys: EGVAR(common,KeyArea) {
             REGION(GUI_KEYPAD_X,GUI_KEYPAD_Y,GUI_KEYPAD_W,GUI_KEYPAD_H);

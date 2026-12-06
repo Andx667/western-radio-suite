@@ -49,11 +49,15 @@ class GVAR(Knob): RscButton {
     shadow = 0;
 };
 
-// Covers the keypad (never a knob, whose button it would hide); onKey finds the key under the mouse
-class GVAR(KeyArea): GVAR(Knob) {
+// Marks the keypad region only: createKeys puts one invisible button (Key) over each key in it.
+// A text control can't take focus, so it never takes a knob's clicks, even one inside it.
+class GVAR(KeyArea): RscText {
     idc = IDC_KEYS;
+    text = "";
+    colorBackground[] = {0, 0, 0, 0};
+};
+class GVAR(Key): GVAR(Knob) {
     colorBackgroundActive[] = {0, 0, 0, 0};
-    onMouseButtonUp = QUOTE(_this call FUNC(onKey));
 };
 // Darkens a key while it is pressed (moved there and faded by onKey)
 class GVAR(KeyPressed): RscText {
@@ -73,8 +77,6 @@ class GVAR(RadioDialog) {
     wrs_keys[] = {};
     // {key, menu action, digit it types}, see menuKey
     wrs_keyActions[] = {};
-    // {knob, idc} of rockers inside the key area, see onKey
-    wrs_rockers[] = {};
-    onLoad = QUOTE(_this call FUNC(renderGui));
+    onLoad = QUOTE(_this call FUNC(createKeys); _this call FUNC(renderGui));
     onUnload = "['closeGui'] call acre_sys_data_fnc_guiInteractEvent";
 };
