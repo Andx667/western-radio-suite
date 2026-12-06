@@ -27,7 +27,7 @@ private _antenna = (getArray (([_radioId] call FUNC(getRadioConfig)) >> "default
 private _lines = if (!isNil "_groundSpike" && {_groundSpike select 0}) then {
     ["EXTERNAL", "GROUND SPIKE"]
 } else {
-    ["FITTED", toUpper getText (configFile >> "CfgAcreComponents" >> _antenna >> "name")]
+    ["FITTED", toUpper getText (configFile >> "CfgAcreComponents" >> _antenna >> "shortName")]
 };
 
 createHashMapFromArray [
