@@ -11,10 +11,10 @@ The Barrett PRC-2080+ VHF handheld, built on `wrs_common` (see its README, *Addi
 
 ## Radio window
 
-`RscRadioDialog.hpp`, laid out from the generated `gui_layout.hpp`. The top panel is about twice as wide as deep, so the dialog uses its own 2:1 box instead of common's square `BOX_*`: background, the volume knob picture under its button, the key area over the four keys and the LCD (the `display` region) with a green backlight while the radio is on.
+`RscRadioDialog.hpp`, laid out from the generated `gui_layout.hpp`. The picture is the top panel with the keypad section of the handset (`assets/entities/prc2080_handset.blend`) to its right: about twice as wide as high, so the dialog uses its own 2:1 box instead of common's square `BOX_*`. Background, the volume knob picture under its button, the key area over the panel's four keys and the handset's 22, and the LCD (the `display` region) with a green backlight while the radio is on. Only the keypad section is shown: the whole handset (232 mm) would shrink the panel to a quarter of the window.
 
 - Home page: channel, power and mode (PT), then the frequency and RX/TX.
-- Keys (`wrs_keyActions`): CHAN up and down step the channel on the home page and turn the menu pages. The real radio's menus are on its keypad handset; here SEC (encryption) and HOP (frequency hopping), which ACRE2 doesn't have, stand in for menu and enter. Without number keys, its menu has only the AUDIO, ANTENNA and LINK pages (`wrs_menuPages[]`): channel, frequency and tone come from the preset.
+- Keys (`wrs_keyActions`): the real radio's menus are on its keypad handset. FUNCTION is the menu key, the number keys type, CLR clears and # sets (`wrs_enterKey`: the handset has no enter key). The handset's arrows and the panel's CHAN keys step the channel on the home page and turn the menu pages; the volume keys (`volumeUp`/`volumeDown`, see common's menuKey) turn the volume and stop at the lowest step. SEC and HOP (encryption, frequency hopping), LOCK, SELCALL and * do nothing. The menu has common's default pages. The handset keys that share a label with a panel key are named apart (`hsec`, `hhop`, `hup`, `hdown`).
 
 ## Model
 

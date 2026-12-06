@@ -38,7 +38,7 @@ Sources: [AN/PRC-150 on Wikipedia](https://en.wikipedia.org/wiki/AN/PRC-150), [P
 | Channels | 10 | the mod's shared channel plan (8) |
 | Weight | 1.3 kg with battery | |
 | Size | about 110 × 55 × 248 mm with battery (sources differ by a few mm) | |
-| Controls | power/volume knob, LCD, SEC, HOP, CHAN up and down; programming and advanced menus through the keypad handset | volume knob (off at zero), CHAN keys; SEC and HOP stand in for menu and enter, nothing can be typed |
-| Not in ACRE2 | frequency hopping (HOP), encryption (SEC), selective calling | left out (SEC and HOP work the menu) |
+| Controls | power/volume knob, LCD, SEC, HOP, CHAN up and down; programming and advanced menus through the keypad handset | volume knob (off at zero), CHAN keys; the handset's keypad next to the panel in the radio window: FUNCTION for the menu, number keys, CLR, # to set (no enter key), arrows, volume keys |
+| Not in ACRE2 | frequency hopping (HOP), encryption (SEC), selective calling | left out (SEC, HOP, LOCK and SELCALL do nothing) |
 
 Sources: [Barrett PRC-2080+ datasheet](https://www.motorolasolutions.com/content/dam/msi/acquisitions/barrett/barrett-prc-2080-plus-tactical-vhf-datasheet-english.pdf), [Army Recognition](https://www.armyrecognition.com/military-products/army/weapons/field-equipment/barrett-prc-2080-tactical-vhf-radio-system-technical-data-sheet-specifications-pictures-video), [Barrett brochure (HSC)](https://www.hscsystem.com/wp-content/uploads/2025/03/PRC-2080_Tactical_VHF_Brochure_English_compressed.pdf).

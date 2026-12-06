@@ -118,6 +118,10 @@ PRC150_PANEL = ["body", "display", "key_pad", "knob_fctn", "rocker_volume", "roc
 # keys are one object, one key per loose part. The radio window shows the top panel only;
 # "antenna" (antenna connector and its base) and "connector" (audio) are fixed.
 PRC2080_PANEL = ["body", "display", "key_pad", "knob_volume", "antenna", "connector", "screws"]
+# The keypad handset (modelled for the mod, radio window only): its keypad section stands right of
+# the top panel, keys facing the camera like the panel, centred on the panel's height. The whole
+# handset (232 mm) would shrink the panel to a quarter of the window.
+PRC2080_HANDSET = ["prc2080_handset", [-0.0805, 0.11, -0.103], 0, ["body_shaft", "keypad_mat", "handset_keys", "ptt"]]
 
 MODELS = {
     # 3.5 kg with its built-in battery (L3Harris RT-1523 datasheet)
@@ -175,7 +179,7 @@ MODELS = {
         "mass": 1.3,
         "parts": [["prc2080", [0, 0, 0], 0, [*PRC2080_PANEL, "battery", "clip"]]],
         "gui": {
-            "parts": [["prc2080", [0, 0, 0], 0, PRC2080_PANEL]],
+            "parts": [["prc2080", [0, 0, 0], 0, PRC2080_PANEL], PRC2080_HANDSET],
             "size": [1024, 512],
             "view": [0, 1, 0.05],
             "knob_axis": [0, 1, 0],
@@ -183,9 +187,13 @@ MODELS = {
             "knobs": {
                 "volume": {"objects": ["knob_volume"], "angles": VOLUME_ANGLES},
             },
-            # Rows as on the panel: SEC, CHAN up / HOP, CHAN down
+            # Rows as on the panel: SEC, CHAN up / HOP, CHAN down. The handset's keys as on its
+            # keypad, named apart from the panel's where they share a label
             "keys": {
                 "key_pad": [["sec", "up"], ["hop", "down"]],
+                "handset_keys": [["clr", "hsec", "hhop"], ["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"],
+                                 ["star", "0", "hash"], ["hup", "lock", "volup"], ["selcall"],
+                                 ["hdown", "function", "voldown"]],
             },
             "buttons": {"display": ["display"]},
         },

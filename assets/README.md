@@ -38,7 +38,7 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | `prc119f.blend` | AN/PRC-119F (RT-1523E), no antenna | 21 | 38,128 | 0.135 × 0.258 × 0.083 |
 | `prc2080.blend` | PRC-2080+ handheld with battery, no antenna, lying on its back | 10 | 10,726 | 0.094 × 0.248 × 0.054 |
 | `prc150.blend` | AN/PRC-150(C) (RF-5800H-MP), no antenna, lying on its back | 88 | 9,540 | 0.405 × 0.359 × 0.090 |
-| `prc2080_handset.blend` | PRC-2080+ keypad handset (2080-01-11), standing on its mouthpiece, no cord | 6 | 1,410 | 0.063 × 0.082 × 0.232 |
+| `prc2080_handset.blend` | PRC-2080+ keypad handset (2080-01-11), standing on its mouthpiece, no cord | 8 | 1,460 | 0.063 × 0.082 × 0.232 |
 
 ### AN/PRC-119F
 
@@ -90,9 +90,9 @@ Modelled in Blender for this mod, not downloaded: no model of the handset was fo
 
 | Part | What it is | Faces |
 | --- | --- | --- |
-| `body` | the handset shell: earpiece, shaft and mouthpiece foot | 427 |
+| `body_ear`, `body_shaft`, `body_foot` | the handset shell, cut in three so the radio window can show the shaft with the keypad alone: earpiece, shaft, mouthpiece foot | 221 / 78 / 178 |
 | `keypad_mat` | the rubber mat under the keys | 29 |
-| `key_pad` | the 22 keys, one loose part per key: CLR, SEC, HOP / 1-9 / `*`, 0, `#` / up, LOCK, vol+ / SELCALL / down, FUNCTION, vol- | 902 |
+| `handset_keys` | the 22 keys (named apart from the radio's `key_pad`, as both are in the radio window), one loose part per key: CLR, SEC, HOP / 1-9 / `*`, 0, `#` / up, LOCK, vol+ / SELCALL / down, FUNCTION, vol- | 902 |
 | `grille_ear`, `grille_mouth` | the earpiece and mouthpiece grilles | 1 each |
 | `ptt` | the push-to-talk bar on the side (+X, the left seen from the front) | 50 |
 

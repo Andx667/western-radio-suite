@@ -41,14 +41,22 @@ class GVAR(LcdText): EGVAR(common,LcdText) {
 
 class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
     wrs_keys[] = GUI_KEYS;
-    // CHAN up and down step the channel on the home page and turn the menu pages. SEC and HOP
-    // (encryption and frequency hopping, which ACRE2 doesn't have) stand in for the handset's
-    // menu and enter keys: SEC opens the menu and steps through its pages, HOP sets (e.g. headset
-    // or loudspeaker). With no number keys, the menu has only the AUDIO, ANTENNA and LINK pages
-    // (wrs_menuPages). See common's menuKey.
+    // The keypad handset stands next to the top panel, as on the real radio, where menus and
+    // programming are on the handset. Its FUNCTION key opens the menu and steps through its pages,
+    // the number keys type, CLR deletes the last digit and # sets (the handset has no enter key).
+    // Its arrows and the panel's CHAN keys step the channel on the home page and turn the menu
+    // pages; its volume keys turn the volume like the knob. SEC and HOP (encryption and frequency
+    // hopping, on panel and handset), LOCK, SELCALL and * have no counterpart in ACRE2. See
+    // common's menuKey.
     wrs_keyActions[] = {
-        {"sec", "menu", ""}, {"up", "up", ""},
-        {"hop", "enter", ""}, {"down", "down", ""}
+        {"up", "up", ""}, {"down", "down", ""},
+        {"clr", "clear", ""},
+        {"1", "", "1"}, {"2", "", "2"}, {"3", "", "3"},
+        {"4", "", "4"}, {"5", "", "5"}, {"6", "", "6"},
+        {"7", "", "7"}, {"8", "", "8"}, {"9", "", "9"},
+        {"0", "", "0"}, {"hash", "enter", ""},
+        {"hup", "up", ""}, {"volup", "volumeUp", ""},
+        {"hdown", "down", ""}, {"function", "menu", ""}, {"voldown", "volumeDown", ""}
     };
     class controlsBackground {
         class Radio: RscPicture {
