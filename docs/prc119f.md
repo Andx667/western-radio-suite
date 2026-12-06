@@ -23,6 +23,12 @@ The home screen shows, under the labels printed above the display, the transmit 
 
 Like ACRE2's AN/PRC-117F, the radio connects to ACRE2's [ground spike antenna](https://acre2.idi-systems.com/wiki/user/ground-spike-antenna) (VHF30108, with or without its mast): place the antenna, then ACE3 interaction on it > connect your radio. It then transmits and receives from the antenna, higher up and with its gain; the ANTENNA page shows it.
 
+## Radio station
+
+*AN/PRC-119F Radio Station* (Eden: *Things > Electronics*, also in Zeus) is the radio standing upright on the ground, panel up. Players use it from outside with ACE3's interaction menu, standing next to it (within 2 m): *Interactions > Racks > PRC-119F* > *Use radio*, then it works like a carried radio (open it, PTT) as long as they stay within 10 m. The radio stays in the station; it can't be taken out. It has the radio's own whip, like ACRE2's VRC-64 rack for the PRC-77.
+
+The station needs ACE3: ACRE2's racks are used only through ACE3's interaction menu. The station's radio takes the preset of the first player in the mission, as ACRE2's vehicle racks do (`acre_api_fnc_setVehicleRacksPreset` sets one for a station, as for a vehicle).
+
 ## Channels and sides
 
 The radio has 8 FM channels per preset, 0.25 MHz apart, shared by all Western Radio Suite radios: `default` 36.000-37.750 MHz, `default2` 38.500-40.250, `default3` 41.000-42.750, `default4` 43.500-45.250. All of them lie in every radio's band in the mod.
@@ -61,6 +67,8 @@ The receiver's sensitivity isn't published; it uses the values of ACRE2's AN/PRC
 | --- | --- | --- |
 | AN/PRC-119F | `ACRE_WRS_PRC119F` | Inventory item (backpack), e.g. `player addItemToBackpack "ACRE_WRS_PRC119F"` |
 | AN/PRC-119F (on the ground) | `wrs_prc119f_item` | Eden and Zeus: *Equipment > Inventory Items*. The radio lying on the ground, to be picked up. |
+| AN/PRC-119F Radio Station | `wrs_prc119f_station` | Eden and Zeus: *Things > Electronics*. The station with its radio mounted. |
+| AN/PRC-119F rack | `ACRE_WRS_PRC119F_RACK` | ACRE2 rack component holding an AN/PRC-119F, for vehicle configs (`AcreRacks`) and `acre_api_fnc_addRackToVehicle` |
 
 ## Model
 

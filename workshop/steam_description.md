@@ -6,7 +6,7 @@
 
 - [CBA_A3](https://github.com/CBATeam/CBA_A3)
 - [ACRE2](https://github.com/IDI-Systems/acre2)
-- Optional: [ACE3](https://github.com/acemod/ACE3), which ACRE2 uses for the ground spike antenna's interaction
+- Optional: [ACE3](https://github.com/acemod/ACE3), which ACRE2 uses for the ground spike antenna's interaction and the radio stations' racks
 
 # Features
 
@@ -16,6 +16,7 @@
 - Radio menu: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), antenna and link status
 - Four presets on separate frequencies, so missions can give each side its own, as ACRE2 does for its radios
 - All radios connect to ACRE2's ground spike antenna
+- AN/PRC-119F and AN/PRC-150(C) radio stations to place in Eden or Zeus: the radio standing on the ground, used from outside through ACE3's interaction menu like ACRE2's vehicle racks
 
 How to use the radios and set up missions: [Documentation](https://andx667.github.io/western-radio-suite/)
 

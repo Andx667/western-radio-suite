@@ -6,7 +6,7 @@
     The radios are being ported. Each gets its own page here once it is in the mod.
 
 !!! info "Requirements"
-    Western Radio Suite requires [CBA_A3](https://github.com/CBATeam/CBA_A3/releases/latest) and [ACRE2](https://github.com/IDI-Systems/acre2/releases/latest). [ACE3](https://github.com/acemod/ACE3) is optional: ACRE2 uses it for the ground spike antenna's interaction.
+    Western Radio Suite requires [CBA_A3](https://github.com/CBATeam/CBA_A3/releases/latest) and [ACRE2](https://github.com/IDI-Systems/acre2/releases/latest). [ACE3](https://github.com/acemod/ACE3) is optional: ACRE2 uses it for the ground spike antenna's interaction and the radio stations' racks.
 
 ## Features
 
@@ -16,6 +16,7 @@
 - Radio menu: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), antenna and link status
 - Four presets on separate frequencies, so missions can give each side its own, as ACRE2 does for its radios
 - All radios connect to ACRE2's ground spike antenna
+- AN/PRC-119F and AN/PRC-150(C) radio stations to place in Eden or Zeus: the radio standing on the ground, used from outside through ACE3's interaction menu like ACRE2's vehicle racks
 
 ## Why the AN/PRC-150(C) has no HF
 

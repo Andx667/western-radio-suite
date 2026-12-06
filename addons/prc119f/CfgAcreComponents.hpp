@@ -1,6 +1,7 @@
 class CfgAcreComponents {
     class ACRE_BaseAntenna;
     class EGVAR(common,radioBase);
+    class EGVAR(common,rackBase);
 
     // Values from the real radio where ACRE2 has a parameter for them (docs/research.md):
     // 30-87.975 MHz, 5 W.
@@ -17,7 +18,8 @@ class CfgAcreComponents {
 
         connectors[] = {
             {"Antenna", CONNECTOR_TNC},
-            {"Audio/Data", CONNECTOR_U_283}
+            {"Audio/Data", CONNECTOR_U_283},
+            {"Vehicle", CONNECTOR_WRS_RACK}
         };
         // ACRE2's 1.23 m VHF whip, the AN/PRC-117F's; the real radio's whips are of that size
         defaultComponents[] = {
@@ -34,6 +36,23 @@ class CfgAcreComponents {
         wrs_powerSwitch = 1;
         wrs_menuPages[] = {"home", "channel", "frequency", "tone", "volume", "audio", "antenna", "link"};
         wrs_enterKey = "STO";
+    };
+
+    // The station's rack: holds the radio and gives it the same whip, like ACRE2's VRC-64 for the
+    // PRC-77
+    class RACK_CLASS: EGVAR(common,rackBase) {
+        name = CSTRING(Station_DisplayName);
+        connectors[] = {
+            {"Antenna", CONNECTOR_TNC},
+            {"Radio", CONNECTOR_WRS_RACK}
+        };
+        defaultComponents[] = {
+            {0, "ACRE_123CM_VHF_TNC"}
+        };
+        wrs_radios[] = {QUOTE(RADIO_CLASS)};
+    };
+    class ACRE_123CM_VHF_TNC: ACRE_BaseAntenna {
+        compatibleRadios[] += {QUOTE(RACK_CLASS)};
     };
 
     // ACRE2's ground spike antenna (VHF30108, with or without mast) takes the radio, as it takes
