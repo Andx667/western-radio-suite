@@ -27,12 +27,13 @@ class EGVAR(common,RadioDialog);
 #define LCD_DISPLAY_H GUI_DISPLAY_H
 #define LCD_DISPLAY_W GUI_DISPLAY_W
 
-// A control over a region of the picture
-#define REGION(name) \
-    x = QUOTE(WIDE_BOX_X + GUI_##name##_X * WIDE_BOX_W); \
-    y = QUOTE(WIDE_BOX_Y + GUI_##name##_Y * WIDE_BOX_H); \
-    w = QUOTE(GUI_##name##_W * WIDE_BOX_W); \
-    h = QUOTE(GUI_##name##_H * WIDE_BOX_H)
+// A control over a region of the picture, given as its four GUI_* values: a pasted name
+// (GUI_##name##_X) is left unexpanded in the config, and the control then has no position
+#define REGION(rx,ry,rw,rh) \
+    x = QUOTE(WIDE_BOX_X + rx * WIDE_BOX_W); \
+    y = QUOTE(WIDE_BOX_Y + ry * WIDE_BOX_H); \
+    w = QUOTE(rw * WIDE_BOX_W); \
+    h = QUOTE(rh * WIDE_BOX_H)
 
 // Backlit LCD: dark text on blue-green
 class GVAR(LcdText): EGVAR(common,LcdText) {
@@ -87,30 +88,30 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         // Keys: the shade under the invisible key area over the keypad
         class KeyPressed: EGVAR(common,KeyPressed) {};
         class Keys: EGVAR(common,KeyArea) {
-            REGION(KEYPAD);
+            REGION(GUI_KEYPAD_X,GUI_KEYPAD_Y,GUI_KEYPAD_W,GUI_KEYPAD_H);
         };
 
         // Function switch (FCTN): picture (off or on, set by renderGui) under its invisible button
         class PowerPicture: RscPicture {
             idc = IDC_POWER_PICTURE;
             text = QPATHTOF(data\ui\knobs\power_1_ca.paa);
-            REGION(POWER);
+            REGION(GUI_POWER_X,GUI_POWER_Y,GUI_POWER_W,GUI_POWER_H);
         };
         class PowerKnob: EGVAR(common,Knob) {
             idc = IDC_POWER;
-            REGION(POWER);
+            REGION(GUI_POWER_X,GUI_POWER_Y,GUI_POWER_W,GUI_POWER_H);
             onMouseButtonUp = QUOTE([ARR_2('power',_this select 1)] call EFUNC(common,onKnob));
         };
         // Volume and preset rockers: left click up, right click down. They lie inside the keypad's
         // region (gui_layout.hpp), so they must come after Keys to be on top of it
         class VolumeKnob: EGVAR(common,Knob) {
             idc = IDC_VOLUME;
-            REGION(VOLUME);
+            REGION(GUI_VOLUME_X,GUI_VOLUME_Y,GUI_VOLUME_W,GUI_VOLUME_H);
             onMouseButtonUp = QUOTE([ARR_2('volume',_this select 1)] call EFUNC(common,onKnob));
         };
         class ChannelKnob: EGVAR(common,Knob) {
             idc = IDC_CHANNEL;
-            REGION(CHANNEL);
+            REGION(GUI_CHANNEL_X,GUI_CHANNEL_Y,GUI_CHANNEL_W,GUI_CHANNEL_H);
             onMouseButtonUp = QUOTE([ARR_2('channel',_this select 1)] call EFUNC(common,onKnob));
         };
     };
