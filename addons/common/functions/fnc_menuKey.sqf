@@ -9,10 +9,11 @@
  * A page change clears the input. A key with both an action and a digit (e.g. arrows that are also
  * digits) only types once something is typed, so it still turns the pages of a page that takes
  * digits. "menuClear" is "menu", or "clear" while something is typed, for a key that is both MENU
- * and CLR (the AN/PRC-119F's).
+ * and CLR (the AN/PRC-119F's). "volumeUp" and "volumeDown" turn the volume like the volume knob,
+ * on every page, down to the lowest step (the PRC-2080+ handset's volume keys).
  *
  * Arguments:
- * 0: Action, e.g. "menu", "menuClear", "enter", "clear", "up" or "" <STRING>
+ * 0: Action, e.g. "menu", "menuClear", "enter", "clear", "up", "volumeUp" or "" <STRING>
  * 1: Digit the key types, or "" <STRING>
  *
  * Return Value:
@@ -25,6 +26,14 @@
  */
 
 params ["_action", "_digit"];
+
+if (_action in ["volumeUp", "volumeDown"]) exitWith {
+    // The keys stop at the lowest step: where zero is off, the keys couldn't switch the radio
+    // back on (they do nothing while it is off), so only the knob switches it off
+    private _volume = [GVAR(currentRadioId), "getState", "volume"] call acre_sys_data_fnc_dataEvent;
+    if (_action == "volumeDown" && {round (_volume / VOLUME_STEP) <= 1}) exitWith {};
+    ["volume", parseNumber (_action == "volumeDown")] call FUNC(onKnob);
+};
 
 GVAR(menuMessage) = "";
 if (_action != "" && {_digit != ""} && {GVAR(menuInput) == ""}) then {_digit = ""};
