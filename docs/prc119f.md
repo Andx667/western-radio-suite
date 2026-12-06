@@ -29,6 +29,28 @@ Like ACRE2's AN/PRC-117F, the radio connects to ACRE2's [ground spike antenna](h
 
 The station needs ACE3: ACRE2's racks are used only through ACE3's interaction menu. The station's radio takes the preset of the first player in the mission, as ACRE2's vehicle racks do (`acre_api_fnc_setVehicleRacksPreset` sets one for a station, as for a vehicle).
 
+## Rack in a vehicle
+
+The station's rack, `ACRE_WRS_PRC119F_RACK`, also works in vehicles, like ACRE2's own racks. ACRE2's racks (VRC-103 and the others) don't take the AN/PRC-119F: each accepts only its own ACRE2 radio.
+
+Add it with ACRE2's `acre_api_fnc_addRackToVehicle`, on the server, for example in `initServer.sqf`. Without a mounted radio and with the radio removable, players mount their own AN/PRC-119F from their inventory through ACE3's interaction menu (inside the vehicle: self-interaction > Racks) and take it back out:
+
+```sqf
+[_vehicle, [
+    "ACRE_WRS_PRC119F_RACK",    // rack
+    "AN/PRC-119F",              // name shown to players
+    "119F",                     // short name, at most 4 characters
+    true,                       // radio removable
+    ["inside"],                 // who can use it
+    [],                         // positions that can't
+    "",                         // mounted radio: none, players bring their own ("ACRE_WRS_PRC119F" to mount one)
+    [],                         // components
+    []                          // intercoms
+], true] call acre_api_fnc_addRackToVehicle;
+```
+
+In a vehicle's config, the same goes in its `AcreRacks` class (`componentName = "ACRE_WRS_PRC119F_RACK"`, `mountedRadio = ""`, `isRadioRemovable = 1`). The rack gives the radio its own 1.23 m whip, not a vehicle antenna.
+
 ## Channels and sides
 
 The radio has 8 FM channels per preset, 0.25 MHz apart, shared by all Western Radio Suite radios: `default` 36.000-37.750 MHz, `default2` 38.500-40.250, `default3` 41.000-42.750, `default4` 43.500-45.250. All of them lie in every radio's band in the mod.
