@@ -38,6 +38,7 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | `prc119f.blend` | AN/PRC-119F (RT-1523E), no antenna | 21 | 38,128 | 0.135 × 0.258 × 0.083 |
 | `prc2080.blend` | PRC-2080+ handheld with battery, no antenna, lying on its back | 10 | 10,726 | 0.094 × 0.248 × 0.054 |
 | `prc150.blend` | AN/PRC-150(C) (RF-5800H-MP), no antenna, lying on its back | 88 | 9,540 | 0.405 × 0.359 × 0.090 |
+| `prc2080_handset.blend` | PRC-2080+ keypad handset (2080-01-11), standing on its mouthpiece, no cord | 6 | 1,410 | 0.063 × 0.082 × 0.232 |
 
 ### AN/PRC-119F
 
@@ -82,6 +83,18 @@ Imported through Blender's Sketchfab integration and scaled to the real radio's 
 | `antenna`, `antenna_base` | the antenna connector and its base | 820 / 320 |
 | `connector` | the audio connector | 1,600 |
 | `screws` | the panel and battery screws | 1,056 |
+
+### PRC-2080+ keypad handset
+
+Modelled in Blender for this mod, not downloaded: no model of the handset was found under a licence the mod can use. Shape and key layout follow the Barrett PRC-2080+ brochure (photo and dimension drawing: 56 mm wide at the earpiece, 63 mm at the mouthpiece, 44 mm deep, 85 mm at the mouthpiece). It stands upright with the keypad facing +Y; the coiled cord is left out. One material, `prc2080_handset`, with `prc2080_handset_baseColor.png` drawn by `tools/prc2080_handset_texture.py` (key legends, grille holes, plain colours; the small labels of keys 4 and 5 aren't readable in the brochure and are left out).
+
+| Part | What it is | Faces |
+| --- | --- | --- |
+| `body` | the handset shell: earpiece, shaft and mouthpiece foot | 427 |
+| `keypad_mat` | the rubber mat under the keys | 29 |
+| `key_pad` | the 22 keys, one loose part per key: CLR, SEC, HOP / 1-9 / `*`, 0, `#` / up, LOCK, vol+ / SELCALL / down, FUNCTION, vol- | 902 |
+| `grille_ear`, `grille_mouth` | the earpiece and mouthpiece grilles | 1 each |
+| `ptt` | the push-to-talk bar on the side (+X, the left seen from the front) | 50 |
 
 What the other downloads hold (checked in Blender on 2026-12-05):
 
