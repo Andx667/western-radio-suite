@@ -148,6 +148,15 @@ MODELS = {
             "buttons": {"display": ["display"]},
         },
     },
+    # The AN/PRC-119F station: the radio standing upright, front panel up, no inventory picture
+    "prc119f_station": {
+        "component": "prc119f",
+        "materials": {"prc119f_main": "wrs_prc119f"},
+        "mass": 3.5,
+        "parts": [["prc119f", [0, 0, 0], [90, 0, 0], list(PRC119F_OBJECTS)]],
+        "recenter": True,
+        "icon": False,
+    },
     # 4.7 kg without batteries (PRC-150 operation manual)
     "prc150": {
         "component": "prc150",
@@ -170,6 +179,15 @@ MODELS = {
             },
             "buttons": {"display": ["display"], "volume": ["rocker_volume"], "channel": ["rocker_preset"]},
         },
+    },
+    # The AN/PRC-150(C) station: the radio standing upright, control panel up, no inventory picture
+    "prc150_station": {
+        "component": "prc150",
+        "materials": {"prc150_main": "wrs_prc150", "prc150_screen": "wrs_prc150_screen"},
+        "mass": 4.7,
+        "parts": [["prc150", [0, 0, 0], [90, 0, 0], [*PRC150_PANEL, "handles"]]],
+        "recenter": True,
+        "icon": False,
     },
     # 1.3 kg with battery (Barrett PRC-2080+ datasheet)
     "prc2080": {

@@ -9,5 +9,13 @@
             <English>AN/PRC-119F</English>
             <German>AN/PRC-119F</German>
         </Key>
+        <Key ID="STR_wrs_prc119f_Rack_DisplayName">
+            <English>AN/PRC-119F Rack</English>
+            <German>AN/PRC-119F-Rack</German>
+        </Key>
+        <Key ID="STR_wrs_prc119f_Station_DisplayName">
+            <English>AN/PRC-119F Radio Station</English>
+            <German>AN/PRC-119F-Funkstation</German>
+        </Key>
     </Package>
 </Project>
