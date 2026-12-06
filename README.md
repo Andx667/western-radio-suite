@@ -8,6 +8,9 @@
     <a href="https://github.com/Andx667/western-radio-suite/issues">
         <img src="https://img.shields.io/github/issues-raw/Andx667/western-radio-suite.svg?style=flat-square&label=Issues" alt="Western Radio Suite Issues">
     </a>
+    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3852012677">
+        <img src="https://img.shields.io/steam/downloads/3852012677.svg?style=flat-square&label=Downloads" alt="Western Radio Suite Downloads">
+    </a>
     <a href="https://github.com/Andx667/western-radio-suite/blob/main/LICENSE">
         <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="Western Radio Suite License">
     </a>
@@ -23,6 +26,7 @@ __Western Radio Suite__ (WRS) adds western military radios to ACRE2 that ACRE2 d
 The project is entirely __open-source__ and any contributions are welcome.
 
 Documentation: <https://andx667.github.io/western-radio-suite/>
+Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3852012677>
 Discord: <https://discord.gg/ag4v6kxYAa>
 
 ## Features

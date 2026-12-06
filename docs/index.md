@@ -2,8 +2,7 @@
 
 **Western Radio Suite** (WRS) adds western military radios to ACRE2 that ACRE2 doesn't have: the AN/PRC-119F SINCGARS and AN/PRC-150(C) Falcon II manpacks and the Barrett PRC-2080+ handheld. It works with ACRE2's own features and doesn't add new ones.
 
-!!! warning "Work in progress"
-    The radios are being ported. Each gets its own page here once it is in the mod.
+Get it on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3852012677). The project is entirely open-source and any contributions are welcome.
 
 !!! info "Requirements"
     Western Radio Suite requires [CBA_A3](https://github.com/CBATeam/CBA_A3/releases/latest) and [ACRE2](https://github.com/IDI-Systems/acre2/releases/latest). [ACE3](https://github.com/acemod/ACE3) is optional: ACRE2 uses it for the ground spike antenna's interaction and the radio stations' racks.

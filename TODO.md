@@ -18,4 +18,5 @@ All three radios are built (`prc119f`, `prc150`, `prc2080`).
 - [x] GitHub repo, branch protection, labels and topics (SETUP.md)
 - [ ] Make the repo public and enable GitHub Pages for the docs
 - [ ] Set the `DISCORD_WEBHOOK_URL` secret for the release notice
-- [ ] Workshop item: upload, then add its ID and link to the README and docs
+- [x] Workshop item created, ID and link in the README, docs and `meta.cpp`
+- [ ] Workshop item: upload the release and make it public
