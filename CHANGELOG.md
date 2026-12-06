@@ -13,15 +13,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
-### Added
-
-* Compat - Add connecting all radios to the SATCOM antennas of "[AZM-9GU] Satcom for ACRE2" and "CTB ACRE UHF SATCOM Antenna" (#5) by Andx
-
-### Fixed
-
-* AN/PRC-150(C) - Fix the rocker tooltips only showing after the radio was switched off and on (#13) by Andx
-
-## [0.1.0] - 2026-12-06
+## [1.0.0] - 2026-12-06
 
 ### Added
 
@@ -29,3 +21,4 @@ version, and start a fresh empty [Unreleased] section above it. -->
 * AN/PRC-150(C) - Add the AN/PRC-150(C) Falcon II manpack as an ACRE2 radio, VHF part only (30-60 MHz, 10 W, radio window with its keypad, volume and preset rockers, function switch and display, ground spike antenna) by Andx
 * AN/PRC-119F, AN/PRC-150(C) - Add radio stations to place in Eden and Zeus: the radio standing on the ground in an ACRE2 rack, used from outside through ACE3's interaction menu by Andx
 * PRC-2080+ - Add the Barrett PRC-2080+ VHF handheld as an ACRE2 radio (30.2-87.775 MHz, 5 W, radio window with its volume knob, channel keys, display and the keypad of its handset for the full menu, ground spike antenna) by Andx
+* Compat - Add connecting all radios to the SATCOM antennas of "[AZM-9GU] Satcom for ACRE2" and "CTB ACRE UHF SATCOM Antenna" (#5) by Andx
