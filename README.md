@@ -25,6 +25,7 @@ __Western Radio Suite__ (WRS) adds western military radios to ACRE2 that ACRE2 d
 
 The project is entirely __open-source__ and any contributions are welcome.
 
+Website: <https://radio.andx.eu>
 Documentation: <https://andx667.github.io/western-radio-suite/>
 Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3852012677>
 Discord: <https://discord.gg/ag4v6kxYAa>
