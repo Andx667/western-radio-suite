@@ -15,4 +15,7 @@ All three radios are built (`prc119f`, `prc150`, `prc2080`).
 ## Mod
 
 - [ ] Decide whether the manpacks get placeable stations with a rack (Russian Radio Suite's R-107/R-105D have them; `common` still holds the rack and station bases)
-- [ ] GitHub repo, branch protection and labels (SETUP.md), Workshop item and ID
+- [x] GitHub repo, branch protection, labels and topics (SETUP.md)
+- [ ] Make the repo public and enable GitHub Pages for the docs
+- [ ] Set the `DISCORD_WEBHOOK_URL` secret for the release notice
+- [ ] Workshop item: upload, then add its ID and link to the README and docs
