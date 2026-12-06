@@ -34,21 +34,17 @@ class CfgAcreComponents {
         wrs_frequencyMax = 59.975;
     };
 
-    // The station's rack: holds the radio and gives it the same whip, like ACRE2's VRC-64 for the
-    // PRC-77
+    // The rack of its station, also for vehicles. The mounted radio keeps its own whip, as ACRE2's
+    // radios do in its racks: ACRE2 attaches a rack's antennas only from the vehicle's AcreRacks
+    // entry or acre_api_fnc_addRackToVehicle's components, not from defaultComponents[] here, and
+    // finds a mounted radio's antenna through the rack
     class RACK_CLASS: EGVAR(common,rackBase) {
-        name = CSTRING(Station_DisplayName);
+        name = CSTRING(Rack_DisplayName);
         connectors[] = {
             {"Antenna", CONNECTOR_TNC},
             {"Radio", CONNECTOR_WRS_RACK}
         };
-        defaultComponents[] = {
-            {0, "ACRE_123CM_VHF_TNC"}
-        };
         wrs_radios[] = {QUOTE(RADIO_CLASS)};
-    };
-    class ACRE_123CM_VHF_TNC: ACRE_BaseAntenna {
-        compatibleRadios[] += {QUOTE(RACK_CLASS)};
     };
 
     // ACRE2's ground spike antenna (VHF30108, with or without mast) takes the radio, as it takes

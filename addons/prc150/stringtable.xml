@@ -9,6 +9,10 @@
             <English>AN/PRC-150(C)</English>
             <German>AN/PRC-150(C)</German>
         </Key>
+        <Key ID="STR_wrs_prc150_Rack_DisplayName">
+            <English>AN/PRC-150(C) Rack</English>
+            <German>AN/PRC-150(C)-Rack</German>
+        </Key>
         <Key ID="STR_wrs_prc150_Station_DisplayName">
             <English>AN/PRC-150(C) Radio Station</English>
             <German>AN/PRC-150(C)-Funkstation</German>
