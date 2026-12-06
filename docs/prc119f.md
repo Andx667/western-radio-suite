@@ -21,7 +21,7 @@ Like on the real ASIP, the volume is set in the menu: on the VOLUME page, type a
 
 The home screen shows, under the labels printed above the display, the transmit power (PWR), the mode (always SC, single channel), the channel (CHAN) and COMSEC (always PT, plain text), and below them the frequency and RX or TX. MENU opens the menu and steps through its pages: CHANNEL (type a channel, STO), FREQUENCY (type a frequency as five digits in 25 kHz steps, e.g. 45500 for 45.500 MHz, STO), TONE (CTCSS tone), VOLUME (type a level 1-5, STO), AUDIO (headset or loudspeaker), ANTENNA and LINK (transmit power and signal strength).
 
-Like ACRE2's AN/PRC-117F, the radio connects to ACRE2's [ground spike antenna](https://acre2.idi-systems.com/wiki/user/ground-spike-antenna) (VHF30108, with or without its mast): place the antenna, then ACE3 interaction on it > connect your radio. It then transmits and receives from the antenna, higher up and with its gain; the ANTENNA page shows it.
+Like ACRE2's AN/PRC-117F, the radio connects to ACRE2's [ground spike antenna](https://acre2.idi-systems.com/wiki/user/ground-spike-antenna) (VHF30108, with or without its mast): place the antenna, then ACE3 interaction on it > connect your radio. It then transmits and receives from the antenna, higher up and with its gain; the ANTENNA page shows it. It also connects to the [SATCOM antennas of other mods](index.md#satcom-antennas-from-other-mods).
 
 ## Radio station
 
