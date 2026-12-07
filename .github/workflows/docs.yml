@@ -22,7 +22,7 @@ concurrency:
 jobs:
   build:
     # TEMPLATE: skipped on the template itself and on forks. Needs GitHub Pages enabled
-    # with "GitHub Actions" as source, see SETUP.md.
+    # with "GitHub Actions" as source (Settings > Pages).
     if: github.repository == 'Andx667/western-radio-suite'
     runs-on: ubuntu-latest
     steps:

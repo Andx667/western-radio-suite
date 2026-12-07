@@ -27,6 +27,7 @@ PREP(handlePTTDown);
 PREP(handlePTTUp);
 
 // ACRE2 rack interface
+PREP(rackInitialize);
 PREP(rackMountableRadio);
 PREP(rackMountRadio);
 

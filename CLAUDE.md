@@ -4,7 +4,7 @@ Arma 3 mod built on CBA and ACRE2 (ACE optional), packaged with HEMTT. It runs i
 
 - **Prefix**: `wrs` (globals `wrs_<component>_*`, classnames `wrs_*`)
 - **ACRE2 radio classnames** start with `ACRE_WRS_` (e.g. `ACRE_WRS_PRC119F`): ACRE2 only recognises inventory radios whose classname starts with `ACRE`. Everything else keeps `wrs_`.
-- **Docs**: `docs/` (MkDocs, published to <https://andx667.github.io/western-radio-suite/>); real-radio specs in `docs/research.md`, open work in `TODO.md`
+- **Docs**: `docs/` (MkDocs, published to <https://andx667.github.io/western-radio-suite/>); real-radio specs in `docs/research.md`, open work in GitHub issues
 - **Hard dependencies**: CBA_A3, ACRE2
 - **Scope**: western military radios that ACRE2 doesn't have, on ACRE2's own feature set; no gameplay features beyond what ACRE2's radios do. Values follow the real radio (`docs/research.md`) where ACRE2 has a parameter for them; where ACRE2 can't model something (HF skywave), the radio is limited to what it can, and the docs say so.
 - **Assets**: Sketchfab models, each credited wherever the mod is published (see `assets/README.md`):
@@ -66,7 +66,7 @@ Follow the ACE3 coding guidelines: <https://ace3.acemod.org/wiki/development/cod
 - Macros (`GVAR`, `QGVAR`, `EGVAR`, `FUNC`, `EFUNC`, `QPATHTOF`) instead of hardcoded prefixed strings.
 - Every function has the ACE header (`Author`, description, `Arguments`, `Return Value`, `Example`, `Public`).
 - Typed `params` with defaults; `private` for every local; 4 spaces, no tabs.
-- User-facing text only via `stringtable.xml`.
+- User-facing text only via `stringtable.xml`. Exception: the radio's display texts (`CHANNEL`, `FREQUENCY`, page titles) copy the real radio's display and stay untranslated.
 - Guard clauses with `exitWith` — inside `if/then` it only exits that block.
 - CBA log macros instead of `diag_log`; no RPT spam in normal operation.
 

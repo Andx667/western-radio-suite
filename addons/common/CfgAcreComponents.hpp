@@ -114,7 +114,9 @@ class CfgAcreComponents {
                 setState = "acre_sys_rack_fnc_setState";
                 handleComponentMessage = "acre_sys_data_fnc_noApiSystemFunction";
 
-                initializeComponent = "acre_sys_rack_fnc_initializeRack";
+                // ACRE2's initializeRack, with the rack's own defaultComponents[] (its antenna) when
+                // the vehicle's rack entry gives none
+                initializeComponent = QFUNC(rackInitialize);
 
                 attachComponent = "acre_sys_rack_fnc_attachComponent";
                 // ACRE2's rack code detaches the radio itself; empty entries skip the rack-specific
