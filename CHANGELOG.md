@@ -13,9 +13,15 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-07
+
 ### Changed
 
-* Common - Change the radio stations and racks to transmit through ACRE2's vehicle antenna (2.7 m vehicle whip) instead of the radio's own whip, like M3TR Radio Suite's and ER-315 Radio's racks by Andx
+* Common - Change the radio stations and racks to transmit through ACRE2's vehicle antenna (2.7 m vehicle whip) instead of the radio's own whip, like M3TR Radio Suite's and ER-315 Radio's racks (#20) by Andx
+
+### Fixed
+
+* Common - Fix the radios connecting to Russian Radio Suite's racks and the other way round when both mods are loaded (#20) by Andx
 
 ## [1.0.0] - 2026-12-06
 
