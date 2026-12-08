@@ -26,9 +26,13 @@ The radio starts on the first channel of its preset (36.000 MHz by default) and 
 
 *SEM 35 Backpack* (`wrs_sem35_backpack`) is the backpack the radio was carried in. Its model shows the radio, but it starts empty: put a SEM 35 in it. It holds the radio and a little more. Any other backpack takes the radio too.
 
+## Ground spike antenna
+
+Like ACRE2's SEM 70 and AN/PRC-77, the radio connects to ACRE2's [ground spike antenna](https://acre2.idi-systems.com/wiki/user/ground-spike-antenna) (VHF30108, with or without its mast): place the antenna, then ACE3 interaction on it > connect your radio. It then transmits and receives from the antenna, higher up and with its gain. It also connects to the [SATCOM antennas of other mods](index.md#satcom-antennas-from-other-mods).
+
 ## Channels and sides
 
-The radio starts on the first channel of its preset, like the other Western Radio Suite radios ([AN/PRC-119F](prc119f.md#channels-and-sides)): 36.000 MHz in `default`, 38.500 in `default2`, 41.000 in `default3`, 43.500 in `default4`. Players then tune it with the knobs. To give each side its own starting frequency, call this on every client before the radios are handed out, for example in `initPlayerLocal.sqf`:
+The radio starts on the first channel of its preset, like the other Western Radio Suite radios ([AN/PRC-119F](prc119f.md#channels-and-sides)): 36.000 MHz in `default`, 38.500 in `default2`, 41.000 in `default3`, 43.500 in `default4`. Players then tune it with the knobs. Like the real radio it has no tone squelch and sends no CTCSS tone: a radio that requires a tone doesn't hear it. The other Western Radio Suite radios have no tone by default; leave their TONE page OFF on the channel you share with a SEM 35. ACRE2's AN/PRC-117F, AN/PRC-148 and AN/PRC-152 require 250.3 Hz by default, so they only hear the SEM 35 with their tone squelch switched off. To give each side its own starting frequency, call this on every client before the radios are handed out, for example in `initPlayerLocal.sqf`:
 
 ```sqf
 private _preset = switch (side group player) do {

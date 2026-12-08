@@ -5,8 +5,8 @@ The SEM 35 manpack of the Bundeswehr and the backpack it is carried in, built on
 ## Radio
 
 - `ACRE_WRS_SEM35` (`CfgWeapons`, `ACRE_BaseRadio`) with its 512 ID classes, and the ACRE2 component of the same name in `CfgAcreComponents.hpp`. A pack radio (`isPackRadio`), backpack only (`allowedSlots[] = {901}`), mass as ACRE2's AN/PRC-77. `wrs_sem35_item` is its ground holder for Eden and Zeus.
-- Values from the real radio (`docs/research.md`): band 30-69.95 MHz, 1 W (LEISTUNG GROSS). The real band starts at 26 MHz, but ACRE2's antennas have no gain data below 30 MHz, so a signal there reaches nobody. Receiver figures and squelch aren't published; it has the AN/PRC-77's.
-- Its antenna is `wrs_sem35_antenna` (gain of ACRE2's AT-271, the AN/PRC-77 whip) on connector 0 (BNC, like the real radio's), fixed.
+- Values from the real radio (`docs/research.md`): band 30-69.95 MHz, 1 W (LEISTUNG GROSS). The real band starts at 26 MHz, but ACRE2's antennas have no gain data below 30 MHz, so a signal there reaches nobody. Receiver figures and squelch aren't published; it has the AN/PRC-77's: sensitivity -118 to -50 dBm and the squelch opening at -113 dBm (`wrs_squelch = 5`).
+- Its antenna is `wrs_sem35_antenna` (gain of ACRE2's AT-271, the AN/PRC-77 whip) on connector 0 (BNC, like the real radio's), fixed; ACRE2's ground spike antennas take the radio, as they take ACRE2's SEM 70 (BNC too).
 - No keypad, so of common's menu pages only the home page is used. The two wing knobs tune the current channel (always the preset's first): common's `frequencyMHz` (whole MHz) and `frequencyStep` knobs (`wrs_frequencyStep` 0.25: the digits after the comma in 250 kHz steps, turning round without carrying). The power switch (AUS / 24V) is common's `power` knob (pictures 0 at AUS, 1 at 24V; EB isn't used), the bar knob the volume. LEISTUNG GROSS/KLEIN is part of the picture only.
 - No rack or station yet (the real radio had a vehicle installation kit).
 

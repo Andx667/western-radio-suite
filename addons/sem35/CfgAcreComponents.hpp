@@ -15,6 +15,8 @@ class CfgAcreComponents {
         sinadRating = -118;
         sensitivityMin = -118;
         sensitivityMax = -50;
+        // ACRE2's AN/PRC-77 starts with its squelch on, opening at -113 dBm
+        wrs_squelch = 5;
 
         connectors[] = {
             {"Antenna", CONNECTOR_BNC},
@@ -43,5 +45,14 @@ class CfgAcreComponents {
         height = 1.5;
         binaryGainFile = "\idi\acre\addons\sys_antenna\binary\AT-271_gain.aba";
         compatibleRadios[] = {QUOTE(RADIO_CLASS)};
+    };
+
+    // ACRE2's ground spike antenna (VHF30108, with or without mast) takes the radio, as it takes
+    // ACRE2's SEM 70, whose antenna connector is BNC too
+    class ACRE_243CM_VHF_TNC: ACRE_BaseAntenna {
+        compatibleRadios[] += {QUOTE(RADIO_CLASS)};
+    };
+    class ACRE_643CM_VHF_TNC: ACRE_BaseAntenna {
+        compatibleRadios[] += {QUOTE(RADIO_CLASS)};
     };
 };

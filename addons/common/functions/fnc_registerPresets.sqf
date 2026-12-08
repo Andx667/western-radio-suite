@@ -8,6 +8,7 @@
  * Arguments:
  * 0: Radio class <STRING>
  * 1: Transmit power in mW <NUMBER>
+ * 2: Squelch in dB above the receiver's sensitivityMin <NUMBER> (default: 0)
  *
  * Return Value:
  * None
@@ -18,7 +19,7 @@
  * Public: No
  */
 
-params ["_radioClass", "_power"];
+params ["_radioClass", "_power", ["_squelch", 0]];
 
 {
     private _presetIndex = _forEachIndex;
@@ -40,7 +41,7 @@ params ["_radioClass", "_power"];
             ["syncLength", 256],
             ["CTCSSTx", 0],
             ["CTCSSRx", 0],
-            ["squelch", 0]
+            ["squelch", _squelch]
         ];
         _channels pushBack _channel;
     };

@@ -13,6 +13,7 @@ This addon is a copy of Russian Radio Suite's `rusr_common` (version 1.0.1), ren
 3. ACRE2 component (`CfgAcreComponents`): a class of the same name inheriting `wrs_common_radioBase`, which wires every interface to the functions here. The radio sets `name`, `isPackRadio`, receiver (`sinadRating`, `sensitivityMin/Max`), `connectors[]`, `defaultComponents[]` (its antenna on connector 0, an ACRE2 antenna component) and:
    - `wrs_dialog`: its dialog class
    - `wrs_transmitPower`: transmit power in mW for its presets
+   - `wrs_squelch`: squelch of its presets in dB above `sensitivityMin` (default 0); `fnc_handleMultipleTransmissions` drops signals below `sensitivityMin` plus the channel's `squelch`
    - `wrs_frequencyMin` / `wrs_frequencyMax`: its band in MHz, for the FREQ menu page
    - `wrs_volumeIsPower`: 1 if volume all the way down switches the radio off (radios without a power switch)
    - `wrs_powerSwitch`: 1 if the volume knob is a two-position power switch (the manpacks): any click switches the radio on or off and the volume keeps its value, so the radio comes back at the volume it had. The switch shows knob picture 0 when off and 1 when on.
