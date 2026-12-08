@@ -45,6 +45,8 @@ TEXTURE_SETS = {
     "wrs_prc2080_body": ("prc2080", "prc2080_body"),
     "wrs_prc2080_panel": ("prc2080", "prc2080_panel"),
     "wrs_prc2080_metal": ("prc2080", "prc2080_metal", 1024),
+    "wrs_sem35": ("sem35", "sem35_main"),
+    "wrs_sem35_backpack": ("sem35", "sem35_backpack"),
 }
 # Textures are at most this size (the 4096 sources would make the mod much bigger for detail
 # nobody sees on a radio)
@@ -68,6 +70,9 @@ PLAIN_SMDI = "#(argb,8,8,3)color(1,0.15,0.4,1,SMDI)"
 # recenter: move the model so it rests on Z = 0 with its footprint centred (item models).
 # lods: [[resolution, decimate ratio], ...] instead of the default visual LODs (VISUAL_LODS in
 # build_models_blender.py), for models too big for the default lowest LOD to cast a shadow.
+# bone: for worn models (backpacks), the bone of the soldier's skeleton every vertex of the visual
+# and shadow LODs moves with; the parts are then placed in the soldier's model space (origin about
+# at his hips, his back towards +Y) and the model.cfg class uses OFP2_ManSkeleton.
 # icon_view: direction from the model to the camera for the inventory picture; icon_roll
 # turns the picture by that many degrees. icon: False for models without one (props).
 # shadow_box: False leaves out the shadow box, for thin props whose box would cast a solid
@@ -122,6 +127,20 @@ PRC2080_PANEL = ["body", "display", "key_pad", "knob_volume", "antenna", "connec
 # the top panel, keys facing the camera like the panel, centred on the panel's height. The whole
 # handset (232 mm) would shrink the panel to a quarter of the window.
 PRC2080_HANDSET = ["prc2080_handset", [-0.0805, 0.11, -0.103], 0, ["body_shaft", "keypad_mat", "handset_keys", "ptt"]]
+
+# SEM 35: the panel is the top face, front (handset side) +Y. The power switch (AUS / 24V / EB) is
+# modelled between AUS and 24V: frame 0 turned to AUS, 1 to 24V; EB isn't used. The two wing knobs
+# either side of "MHz" tune the frequency (common's frequency knobs): the left one the whole MHz
+# (a frame per last digit, ten positions a full turn), the right one the 250 kHz steps after the
+# comma (four positions, 45 degrees apart). The bar knob left of them is the volume (modelled at its
+# lowest position). The radio window shows the panel from above without the antenna.
+SEM35_PANEL = ["body", "display", "knob_power", "knob_mhz", "knob_step", "knob_volume"]
+# The backpack worn: the soldier's back faces +Y in his model space, whose origin is about at his
+# hips (checked in game), so the backpack keeps its own orientation (radio outermost, +Y), its pad
+# against his back and its top at about shoulder height. The radio sits in it as in the download
+# (0.162 m in front of the backpack's centre and 0.183 m up in the backpack entity).
+SEM35_WORN = [0, 0.10, 0.10]
+SEM35_WORN_RADIO = [0, SEM35_WORN[1] + 0.162, SEM35_WORN[2] + 0.183]
 
 MODELS = {
     # 3.5 kg with its built-in battery (L3Harris RT-1523 datasheet)
@@ -216,9 +235,47 @@ MODELS = {
             "buttons": {"display": ["display"]},
         },
     },
+    # 8.5 kg (radiomuseum.org)
+    "sem35": {
+        "component": "sem35",
+        "materials": {"sem35_main": "wrs_sem35"},
+        "mass": 8.5,
+        "parts": [["sem35", [0, 0, 0], 0, [*SEM35_PANEL, "antenna"]]],
+        "cylinders": ["antenna"],
+        "hull": [[[-0.135, -0.081, 0.0], [0.135, 0.081, 0.29]]],
+        "antenna": [[-0.097, -0.068, 0.26], [-0.062, -0.03, 0.611]],
+        "gui": {
+            "parts": [["sem35", [0, 0, 0], 0, SEM35_PANEL]],
+            "size": [1024, 512],
+            # From above, a little in front, so the panel's lettering reads the right way up and the
+            # handset hanging on the front stays out of the picture
+            "view": [0, 0.08, 1],
+            "knobs": {
+                "frequencyMHz": {"objects": ["knob_mhz"], "angles": [-36 * i for i in range(10)]},
+                "frequencyStep": {"objects": ["knob_step"], "angles": [-45 * i for i in range(4)]},
+                "volume": {"objects": ["knob_volume"], "angles": [-30 * i for i in range(6)]},
+                "power": {"objects": ["knob_power"], "angles": [28, -22]},
+            },
+            "buttons": {"display": ["display"]},
+        },
+    },
+    # The SEM 35 backpack, worn, with the radio in it; the backpack alone weighs about 1.5 kg
+    "sem35_backpack": {
+        "component": "sem35",
+        "materials": {"sem35_main": "wrs_sem35", "sem35_backpack": "wrs_sem35_backpack"},
+        "mass": 10,
+        "parts": [["sem35_backpack", SEM35_WORN, 0], ["sem35", SEM35_WORN_RADIO, 0, [*SEM35_PANEL, "antenna"]]],
+        "cylinders": ["antenna"],
+        "bone": "spine3",
+        # Worn by many soldiers at once: the 87k faces of the download decimated from the first LOD
+        "lods": [[1, 0.3], [2, 0.12], [4, 0.04], [8, 0.015]],
+        # Its box shadow showed as a solid block behind the soldier: the shadow comes from the lowest
+        # visual LOD instead (389 faces)
+        "shadow_box": False,
+    },
 }
 
-STEPS = ("textures", "model", "icon", "gui")
+STEPS =("textures", "model", "icon", "gui")
 
 # Lit display: emissive pixels brighter than this (0-255) show the reading over the base colour;
 # the lit rvmat's emmisive[] strength

@@ -30,6 +30,8 @@ ARMA3 = os.environ.get("ARMA3", r"E:\SteamLibrary\steamapps\common\Arma 3")
 BANKREV = os.path.join(bm.A3_TOOLS, "BankRev", "BankRev.exe")
 OUT = os.path.join(bm.ROOT, "docs", "images")
 FONT, FONT_BOLD = r"C:\Windows\Fonts\arial.ttf", r"C:\Windows\Fonts\arialbd.ttf"
+# Stand-in for Arma's Purista (a DIN-style font, not installed in Windows): Bahnschrift, a DIN 1451
+FONT_DIN = r"C:\Windows\Fonts\bahnschrift.ttf"
 # File suffix -> heading and ink colour: the docs theme's link blues (docs/stylesheets/extra.css)
 # with black, and for the dark theme (shown with #only-dark) its lighter blue with light grey
 VARIANTS = {"": ((26, 117, 168), (20, 20, 20)), "_dark": ((88, 182, 228), (215, 218, 205))}
@@ -86,6 +88,19 @@ RADIOS = {
             ["right", "key:volup", "Volume keys", "Up / down, not below the lowest step", "key:volup"],
             ["right", 1.04, "FUNCTION", "Menu, next page", "key:function"],
             ["right", 1.14, "▲ / ▼", "Like CHAN ▲ / ▼", "key:hdown"],
+        ],
+    },
+    "sem35": {
+        "scale": 1.0,
+        "values": {"readout": "36,00"},
+        "knobs": [("power", "power_1"), ("volume", "volume_4"), ("frequencymhz", "frequencyMHz_6"),
+                  ("frequencystep", "frequencyStep_0")],
+        "labels": [
+            ["left", -0.06, "Readout", "Frequency, MHz with comma", "display"],
+            ["left", "volume", "Volume knob", "Left click up, right click down", "volume"],
+            ["left", 1.0, "Left frequency knob", "Whole MHz: left click up,\nright click down", "frequencymhz"],
+            ["right", "power", "Power switch", "Click: on (24V) or off (AUS)", "power"],
+            ["right", 1.0, "Right frequency knob", "After the comma, 250 kHz steps:\n,00 ,25 ,50 ,75", "frequencystep"],
         ],
     },
 }
@@ -152,32 +167,68 @@ class Lcd14:
             x += advance * k
 
 
+class Din:
+    # Controls in a font other than LCD14 (the SEM 35's readout in Purista): drawn with FONT_DIN,
+    # centred in the control's height like the game
+    def __init__(self):
+        self.fonts = {}
+
+    def font(self, size):
+        size = max(1, round(size * 0.8))
+        if size not in self.fonts:
+            self.fonts[size] = ImageFont.truetype(FONT_DIN, size)
+        return self.fonts[size]
+
+    def width(self, text, size):
+        return self.font(size).getlength(text)
+
+    def draw(self, canvas, text, x, top, size, ink):
+        layer = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
+        ImageDraw.Draw(layer).text((x, top + size / 2), text, font=self.font(size), fill=ink + (255,), anchor="lm")
+        canvas.alpha_composite(layer)
+
+
+def class_props(body):
+    # key = value; and key[] = {...}; of a class body
+    return {k: v.strip().strip('"').strip("{}") for k, v in re.findall(r"(\w+)(?:\[\])? = ([^;]+);", body)}
+
+
 def draw_lcd(canvas, font, dialog, display, values):
-    # The lit display (the Screen control's background) and the home screen's controls of the
-    # dialog: class X: Base {LCD_POS(x, y, w, h); key = value; ...};
+    # The lit display (the Screen control's background, if the radio has a screen) and the home
+    # screen's controls of the dialog: class X: Base {LCD_POS(x, y, w, h); key = value; ...}, with
+    # the properties of their GVAR(...) base classes (colours, font, a background per control)
     text = open(dialog, encoding="utf-8").read()
-    ink = colour(re.search(r"class GVAR\(LcdText\): EGVAR\(common,LcdText\) \{\s*colorText\[\] = \{([^}]*)\}", text).group(1))
-    screen = colour(re.search(r"class Screen: GVAR\(LcdText\) \{\s*colorBackground\[\] = \{([^}]*)\}", text).group(1))
+    ink = re.search(r"class GVAR\(LcdText\): EGVAR\(common,LcdText\) \{\s*colorText\[\] = \{([^}]*)\}", text)
+    ink = colour(ink.group(1)) if ink else (0, 0, 0)
+    screen = re.search(r"class Screen: GVAR\(LcdText\) \{\s*colorBackground\[\] = \{([^}]*)\}", text)
     dx, dy, dw, dh = display
     width, height = canvas.size
-    ImageDraw.Draw(canvas).rectangle([dx * width, dy * height, (dx + dw) * width, (dy + dh) * height], fill=screen)
-    classes = {}
+    if screen:
+        ImageDraw.Draw(canvas).rectangle([dx * width, dy * height, (dx + dw) * width, (dy + dh) * height], fill=colour(screen.group(1)))
+    classes = {name: class_props(body) for name, body in re.findall(r"^class (GVAR\(\w+\)): [^{]*\{\n(.*?)\n\};", text, re.M | re.S)}
+    din = Din()
     for name, base, body in re.findall(r"class (\w+): ([\w(),]+) \{(LCD_POS\([^}]*)\};", text):
         props = dict(classes.get(base, {}))
         props["pos"] = [float(v) for v in re.search(r"LCD_POS\(([^)]*)\)", body).group(1).split(",")]
-        props.update({k: v.strip().strip('"') for k, v in re.findall(r"(\w+) = ([^;]+);", body)})
+        props.update(class_props(body))
         classes[name] = props
     for props in classes.values():
-        if props.get("wrs_page", "home") != "home":
+        if "pos" not in props or props.get("wrs_page", "home") != "home":
             continue
         fx, fy, fw, fh = props["pos"]
         left, top = (dx + fx * dw) * width, (dy + fy * dh) * height
         w, h = fw * dw * width, fh * dh * height
+        if "colorBackground" in props and "colorText" in props:
+            ImageDraw.Draw(canvas).rectangle([left, top, left + w, top + h], fill=colour(props["colorBackground"]))
         value = values.get(props.get("wrs_field", ""))
+        if value and int(props.get("wrs_char", 0)):
+            value = value[int(props["wrs_char"]) - 1]
+        control_font = din if props.get("font", "LCD14") != "LCD14" else font
+        control_ink = colour(props["colorText"]) if "colorText" in props else ink
         # Like renderGui: an empty field shows the control's own text (e.g. PT)
         label = props.get("text", "") if value in (None, "") else props.get("wrs_format", "%1").replace("%1", str(value))
-        x = {0: left, 1: left + w - font.width(label, h), 2: left + (w - font.width(label, h)) / 2}[int(props.get("style", 0))]
-        font.draw(canvas, label, x, top, h, ink)
+        x = {0: left, 1: left + w - control_font.width(label, h), 2: left + (w - control_font.width(label, h)) / 2}[int(props.get("style", 0))]
+        control_font.draw(canvas, label, x, top, h, control_ink)
 
 
 def window_picture(name, spec, font, tmp):
@@ -194,9 +245,10 @@ def window_picture(name, spec, font, tmp):
         layer = layer.resize((round(w * size[0]), round(h * size[1])), Image.LANCZOS)
         canvas.alpha_composite(layer, (round(x * size[0]), round(y * size[1])))
     draw_lcd(canvas, font, os.path.join(addon, "RscRadioDialog.hpp"), region["display"], spec["values"])
-    kx, ky, kw, kh = region["keypad"]
-    for key, (x, y, w, h) in keys.items():
-        region[f"key:{key}"] = [kx + x * kw, ky + y * kh, w * kw, h * kh]
+    if "keypad" in region:
+        kx, ky, kw, kh = region["keypad"]
+        for key, (x, y, w, h) in keys.items():
+            region[f"key:{key}"] = [kx + x * kw, ky + y * kh, w * kw, h * kh]
     return canvas, region
 
 

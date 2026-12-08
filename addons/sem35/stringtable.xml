@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="wrs">
+    <Package name="sem35">
+        <Key ID="STR_wrs_sem35_Antenna_DisplayName">
+            <English>SEM 35 Whip Antenna</English>
+            <German>SEM-35-Stabantenne</German>
+        </Key>
+        <Key ID="STR_wrs_sem35_Backpack_DescriptionShort">
+            <English>Carries the SEM 35 radio: put the radio inside</English>
+            <German>Trägt das Funkgerät SEM 35: Funkgerät hineinlegen</German>
+        </Key>
+        <Key ID="STR_wrs_sem35_Backpack_DisplayName">
+            <English>SEM 35 Backpack</English>
+            <German>SEM-35-Rucksack</German>
+        </Key>
+        <Key ID="STR_wrs_sem35_DescriptionShort">
+            <English>VHF manpack radio (Bundeswehr)</English>
+            <German>UKW-Tornisterfunkgerät (Bundeswehr)</German>
+        </Key>
+        <Key ID="STR_wrs_sem35_DisplayName">
+            <English>SEM 35</English>
+            <German>SEM 35</German>
+        </Key>
+    </Package>
+</Project>

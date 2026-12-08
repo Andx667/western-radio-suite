@@ -6,10 +6,11 @@
  * wrs_powerSwitch, the volume knob is a power switch: any click switches the radio on or off.
  * "power" is a power switch of its own (radios that also have a volume control): any click
  * switches the radio on or off. A volume change shows the level on the home screen for a moment
- * (menuHome).
+ * (menuHome). "frequencyMHz" and "frequencyStep" tune the current channel, for radios tuned by
+ * knobs (SEM 35): whole MHz, and the digits after the comma in the radio's wrs_frequencyStep.
  *
  * Arguments:
- * 0: Knob, "channel", "volume" or "power" <STRING>
+ * 0: Knob, "channel", "volume", "power", "frequencyMHz" or "frequencyStep" <STRING>
  * 1: Mouse button <NUMBER>
  * 2: Lowest volume to turn down to <NUMBER> (default: 0)
  *
@@ -60,6 +61,28 @@ switch (_knob) do {
         private _new = ((_channel + _step) max 0) min _last;
         if (_new == _channel) exitWith {};
         ["setCurrentChannel", _new] call acre_sys_data_fnc_guiDataEvent;
+        ["Acre_GenericClick", [0, 0, 0], [0, 0, 0], 1, false] call acre_sys_sounds_fnc_playSound;
+    };
+    case "frequencyMHz";
+    case "frequencyStep": {
+        private _config = [_radioId] call FUNC(getRadioConfig);
+        private _stepSize = getNumber (_config >> "wrs_frequencyStep");
+        private _steps = round (1 / _stepSize);
+        private _channel = [_radioId, "getCurrentChannel"] call acre_sys_data_fnc_dataEvent;
+        private _frequency = ([_radioId, "getCurrentChannelData"] call acre_sys_data_fnc_dataEvent) getVariable ["frequencyRX", 0];
+        private _mhz = floor (_frequency + 0.0001);
+        // A frequency between the knob's steps (set elsewhere) snaps to the nearest step
+        private _index = round ((_frequency - _mhz) / _stepSize) min (_steps - 1);
+        // The MHz knob moves the whole MHz; the step knob turns round the digits after the comma
+        // without carrying into the MHz, like the real radio's two switches
+        if (_knob == "frequencyMHz") then {
+            _mhz = _mhz + _step;
+        } else {
+            _index = (_index + _step + _steps) mod _steps;
+        };
+        private _new = _mhz + _index * _stepSize;
+        if (_new < getNumber (_config >> "wrs_frequencyMin") || {_new > getNumber (_config >> "wrs_frequencyMax")}) exitWith {};
+        [_radioId, _channel, _new] call FUNC(setFrequency);
         ["Acre_GenericClick", [0, 0, 0], [0, 0, 0], 1, false] call acre_sys_sounds_fnc_playSound;
     };
 };

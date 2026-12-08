@@ -34,6 +34,10 @@ ITEMS = {
     "prc150": bm.MODELS["prc150"]["parts"],
     "prc2080": bm.MODELS["prc2080"]["parts"],
     "prc2080_handset": [["prc2080_handset", [0, 0, 0], 0]],
+    # The SEM 35 on the table without its antenna, like the others; its backpack with the radio in
+    # it as worn (the antenna standing up)
+    "sem35": [["sem35", [0, 0, 0], 0, bm.SEM35_PANEL]],
+    "sem35_backpack": bm.MODELS["sem35_backpack"]["parts"],
 }
 
 

@@ -23,6 +23,12 @@
 #define IDC_CHANNEL_PICTURE 301
 #define IDC_VOLUME_PICTURE 302
 #define IDC_POWER_PICTURE 303
+// Frequency knobs, for radios tuned by knobs (SEM 35): whole MHz and the steps after the comma
+// (wrs_frequencyStep)
+#define IDC_FREQUENCY_MHZ 205
+#define IDC_FREQUENCY_STEP 206
+#define IDC_FREQUENCY_MHZ_PICTURE 305
+#define IDC_FREQUENCY_STEP_PICTURE 306
 // Invisible button over the keypad that finds the clicked key (wrs_keys[] of the dialog), and
 // the shade that briefly darkens a pressed key
 #define IDC_KEYS 204

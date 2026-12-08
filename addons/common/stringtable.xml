@@ -6,6 +6,11 @@
             <Russian>Канал %1</Russian>
             <German>Kanal %1</German>
         </Key>
+        <Key ID="STR_wrs_common_Frequency">
+            <English>Frequency: %1 MHz</English>
+            <Russian>Частота: %1 МГц</Russian>
+            <German>Frequenz: %1 MHz</German>
+        </Key>
         <Key ID="STR_wrs_common_RadioOn">
             <English>Radio on</English>
             <Russian>Радиостанция включена</Russian>
