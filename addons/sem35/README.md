@@ -8,11 +8,16 @@ The SEM 35 manpack of the Bundeswehr and the backpack it is carried in, built on
 - Values from the real radio (`docs/research.md`): band 30-69.95 MHz, 1 W (LEISTUNG GROSS). The real band starts at 26 MHz, but ACRE2's antennas have no gain data below 30 MHz, so a signal there reaches nobody. Receiver figures and squelch aren't published; it has the AN/PRC-77's: sensitivity -118 to -50 dBm and the squelch opening at -113 dBm (`wrs_squelch = 5`).
 - Its antenna is `wrs_sem35_antenna` (gain of ACRE2's AT-271, the AN/PRC-77 whip) on connector 0 (BNC, like the real radio's), fixed; ACRE2's ground spike antennas take the radio, as they take ACRE2's SEM 70 (BNC too).
 - No keypad, so of common's menu pages only the home page is used. The two wing knobs tune the current channel (always the preset's first): common's `frequencyMHz` (whole MHz) and `frequencyStep` knobs (`wrs_frequencyStep` 0.25: the digits after the comma in 250 kHz steps, turning round without carrying). The power switch (AUS / 24V) is common's `power` knob (pictures 0 at AUS, 1 at 24V; EB isn't used), the bar knob the volume. LEISTUNG GROSS/KLEIN is part of the picture only.
-- No rack or station yet (the real radio had a vehicle installation kit).
 
 ## Backpack
 
 `wrs_sem35_backpack` (`Bag_Base`): the backpack the radio is carried in. Its model shows the radio, but it starts empty; the radio goes inside like any item (`maximumLoad` 160: the radio and a little more). The model follows the soldier's `spine3` bone (`model.cfg`, skeleton `OFP2_ManSkeleton`).
+
+## Station
+
+- `ACRE_WRS_SEM35_RACK`: the rack (`CfgAcreComponents`, base `wrs_common_rackBase`, and `CfgVehicles` with its ID classes), for the station and for vehicles. It takes only the SEM 35. Its antenna is ACRE2's vehicle whip `ACRE_270CM_VEH_BNC` (`defaultComponents[]`, BNC `Antenna` connector), like the other WRS racks, attached by common's `fnc_rackInitialize` unless the vehicle's rack entry gives other antennas. The rack class's `displayName` ("SEM 35 Rack") is the second half of ACRE2's Racks menu entry, "<rack name> (<displayName>)"; the station's rack name is the radio's, its short name `SEM35` (ACRE2 warns about more than 5 characters). The radio's connector 2 (`Vehicle`, `CONNECTOR_WRS_RACK`) takes it into the rack.
+- `wrs_sem35_station` (base `wrs_common_stationBase`): the radio standing on the ground, panel up, with one rack (`AcreRacks`, `"external"`, SEM 35 mounted, not removable). common sets it up on the server.
+- It uses the radio's own model, `wrs_sem35.p3d`: unlike the AN/PRC-119F and AN/PRC-150(C), whose stations turn the radio upright, the SEM 35's panel is already its top face, so it needs no station model of its own.
 
 ## Radio window
 

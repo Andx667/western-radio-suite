@@ -21,5 +21,13 @@
             <English>SEM 35</English>
             <German>SEM 35</German>
         </Key>
+        <Key ID="STR_wrs_sem35_Rack_DisplayName">
+            <English>SEM 35 Rack</English>
+            <German>SEM-35-Rack</German>
+        </Key>
+        <Key ID="STR_wrs_sem35_Station_DisplayName">
+            <English>SEM 35 Radio Station</English>
+            <German>SEM-35-Funkstation</German>
+        </Key>
     </Package>
 </Project>

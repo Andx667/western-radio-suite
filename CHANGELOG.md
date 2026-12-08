@@ -15,7 +15,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ### Added
 
-* SEM 35 - Add the Bundeswehr's SEM 35 manpack as an ACRE2 radio (30-69.95 MHz, 1 W, radio window with its two frequency knobs, power switch and volume knob, ground spike antenna) and the backpack it is carried in (#22) by Andx
+* SEM 35 - Add the Bundeswehr's SEM 35 manpack as an ACRE2 radio (30-69.95 MHz, 1 W, radio window with its two frequency knobs, power switch and volume knob, ground spike antenna, radio station and vehicle rack) and the backpack it is carried in (#22) by Andx
 
 ## [1.0.1] - 2026-12-07
 

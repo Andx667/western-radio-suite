@@ -1,6 +1,7 @@
 class CfgAcreComponents {
     class ACRE_BaseAntenna;
     class EGVAR(common,radioBase);
+    class EGVAR(common,rackBase);
 
     // Values from the real radio where ACRE2 has a parameter for them (docs/research.md):
     // 30-69.95 MHz, 1 W. The real band starts at 26 MHz, but ACRE2's antenna gain files all start
@@ -20,7 +21,8 @@ class CfgAcreComponents {
 
         connectors[] = {
             {"Antenna", CONNECTOR_BNC},
-            {"Audio/Data", CONNECTOR_U_283}
+            {"Audio/Data", CONNECTOR_U_283},
+            {"Vehicle", CONNECTOR_WRS_RACK}
         };
         defaultComponents[] = {
             {0, QGVAR(antenna)}
@@ -45,6 +47,21 @@ class CfgAcreComponents {
         height = 1.5;
         binaryGainFile = "\idi\acre\addons\sys_antenna\binary\AT-271_gain.aba";
         compatibleRadios[] = {QUOTE(RADIO_CLASS)};
+    };
+
+    // The station's rack, also for vehicles, with ACRE2's vehicle whip like the other WRS racks
+    // (the real radio's vehicle installation kit had its own vehicle antenna): the mounted radio
+    // transmits through it
+    class RACK_CLASS: EGVAR(common,rackBase) {
+        name = CSTRING(Rack_DisplayName);
+        connectors[] = {
+            {"Antenna", CONNECTOR_BNC},
+            {"Radio", CONNECTOR_WRS_RACK}
+        };
+        defaultComponents[] = {
+            {0, "ACRE_270CM_VEH_BNC"}
+        };
+        wrs_radios[] = {QUOTE(RADIO_CLASS)};
     };
 
     // ACRE2's ground spike antenna (VHF30108, with or without mast) takes the radio, as it takes

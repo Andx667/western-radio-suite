@@ -8,7 +8,7 @@ class CfgPatches {
         url = "https://github.com/Andx667/western-radio-suite";
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {"wrs_common", "A3_Weapons_F"};
-        units[] = {QGVAR(item), QGVAR(backpack)};
+        units[] = {QGVAR(item), QGVAR(backpack), QGVAR(station)};
         weapons[] = {QUOTE(RADIO_CLASS)};
         VERSION_CONFIG;
     };
