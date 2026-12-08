@@ -11,6 +11,7 @@ All models come from Sketchfab and must be credited wherever the mod is publishe
 | AN/PRC-119F | [RT-1523 Military Radio](https://sketchfab.com/3d-models/rt-1523-military-radio-1e54994c204445448bf5c51d17bab285) | skyline5gtr | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | AN/PRC-150(C) | [Harris Falcon 2 Military Radio](https://sketchfab.com/3d-models/harris-falcon-2-military-radio-b460053272df4bd7803174069680fc24) | Arbuzz747 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | PRC-2080+ | [radio pcr-2080](https://sketchfab.com/3d-models/radio-pcr-2080-2db2e5a513f74ce2b0f15b278b7543b5) | VFX Stevenz | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| SEM 35 and backpack | [Military/Tactical Radio & Backpack](https://sketchfab.com/3d-models/militarytactical-radio-backpack-8209d4ac220e4ae09cadd9be49a5119f) | Neslihan Çakmak | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 ## Layout
 
@@ -39,6 +40,8 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | `prc2080.blend` | PRC-2080+ handheld with battery, no antenna, lying on its back | 10 | 10,726 | 0.094 × 0.248 × 0.054 |
 | `prc150.blend` | AN/PRC-150(C) (RF-5800H-MP), no antenna, lying on its back | 88 | 9,540 | 0.405 × 0.359 × 0.090 |
 | `prc2080_handset.blend` | PRC-2080+ keypad handset (2080-01-11), standing on its mouthpiece, no cord | 8 | 1,460 | 0.063 × 0.082 × 0.232 |
+| `sem35.blend` | SEM 35 standing upright, panel up, with its antenna and handset | 7 | 28,212 | 0.270 × 0.161 × 0.611 |
+| `sem35_backpack.blend` | the SEM 35's backpack without the radio, radio side +Y | 1 | 59,060 | 0.365 × 0.430 × 0.497 |
 
 ### AN/PRC-119F
 
@@ -96,6 +99,23 @@ Modelled in Blender for this mod, not downloaded: no model of the handset was fo
 | `grille_ear`, `grille_mouth` | the earpiece and mouthpiece grilles | 1 each |
 | `ptt` | the push-to-talk bar on the side (+X, the left seen from the front) | 50 |
 
+### SEM 35 and its backpack
+
+Imported through Blender's Sketchfab integration. The download is the backpack with the radio strapped on, as two meshes with a texture set each: the radio and the backpack (straps, pad and pouch), so they split cleanly. The radio is closed on all sides without the backpack, and its texture has no shadows of the straps. Textures written out as PNG: `sem35_main` (the download's `portable_army_radio`) and `sem35_backpack` (`army_backpack`).
+
+Scaled so the radio is the real radio's width (270 mm, radiomuseum.org). The download's proportions were kept, so the radio's case is thicker and lower than the real one's 270 × 125 × 360 mm (about 270 × 161 × 230 mm without antenna and handles). The radio stands upright, panel up, front (the handset side) +Y; its knobs, readout and antenna are cut out of the download's mesh by their loose parts.
+
+| Part | What it is | Faces |
+| --- | --- | --- |
+| `body` | case, panel, handles, handset and the other controls | 25,044 |
+| `display` | the frequency readout's window | 244 |
+| `knob_power` | power switch (AUS / 24V / EB) | 900 |
+| `knob_mhz`, `knob_step` | the wing knobs either side of "MHz": whole MHz (left) and the digits after the comma (right) | 494 each |
+| `knob_volume` | the bar knob left of it | 366 |
+| `antenna` | the whip and its foot | 670 |
+
+`sem35_backpack.blend` holds the backpack alone (`backpack`, 59,060 faces), in the same scale, radio side +Y. The radio sat 0.162 m in front of its centre and 0.183 m up from its bottom; `tools/build_models.py` puts it back there for the worn backpack (`SEM35_WORN_RADIO`).
+
 What the other downloads hold (checked in Blender on 2026-12-05):
 
 | Download | Triangles | Parts | Textures |
@@ -110,11 +130,11 @@ Notes:
 
 ## Promo images
 
-`python tools/promo/build_promo.py [shot ...]` renders the Workshop preview and gallery, the README banner (`img/*.jpg`), the launcher picture (`img/picture_co.paa`) and the logo (`img/icon_ca.paa`, also `docs/icon.png` for the docs site) with Cycles, from the same entities as the models: the three radios standing on a dark table, panels up: the AN/PRC-150(C) behind, the AN/PRC-119F and PRC-2080+ in front, the PRC-2080+'s keypad handset lying next to it, close-ups of each panel from behind the radio so the lettering reads the right way up, and the PRC-2080+ alone for the logo. `tools/promo/shots.json` holds the scene layout, lights and one camera per shot; shots with a `title` get the mod name drawn on (Bahnschrift). `scene.py` is M3TR Radio Suite's, unchanged. The images are renders, not in-game footage, and the Workshop description says so. Re-run it after model changes that show in the shots.
+`python tools/promo/build_promo.py [shot ...]` renders the Workshop preview and gallery, the README banner (`img/*.jpg`), the launcher picture (`img/picture_co.paa`) and the logo (`img/icon_ca.paa`, also `docs/icon.png` for the docs site) with Cycles, from the same entities as the models: the four radios standing on a dark table, panels up: the AN/PRC-150(C) behind with the SEM 35 to its right, the AN/PRC-119F and PRC-2080+ in front, the PRC-2080+'s keypad handset lying next to it (the overview, `gallery_1_overview`, has its own `place` list with the SEM 35 on the left), the SEM 35 in its backpack on its own (`gallery_5_sem35`), close-ups of each panel from behind the radio so the lettering reads the right way up, and the PRC-2080+ alone for the logo. `tools/promo/shots.json` holds the scene layout, lights and one camera per shot; shots with a `title` get the mod name drawn on (Bahnschrift). `scene.py` is M3TR Radio Suite's, unchanged. The images are renders, not in-game footage, and the Workshop description says so. Re-run it after model changes that show in the shots.
 
 ## Docs pictures
 
-`python tools/build_docs_pictures.py [radio ...]` draws the labelled radio windows for the docs into `docs/images/<radio>_controls.png` and `<radio>_controls_dark.png` (transparent, in the colours of the docs' light and dark theme from `docs/stylesheets/extra.css`; the pages show one each with `#only-light` / `#only-dark`): the window picture with its knob picture at rest and the display's home screen in Arma's `LCD14` font and the dialog's colours (the font is unpacked from the game's `uifonts_f_data.pbo`; set `ARMA3` to the game folder), with a blue heading and a short text at the side and a thin line to each control. The lines' ends come from the generated `gui_layout.hpp`; the labels and where their lines turn are set by hand in the script's `RADIOS`. Re-run it after the `gui` step of `build_models.py`. The script is M3TR Radio Suite's, adapted to this mod's dialogs.
+`python tools/build_docs_pictures.py [radio ...]` draws the labelled radio windows for the docs into `docs/images/<radio>_controls.png` and `<radio>_controls_dark.png` (transparent, in the colours of the docs' light and dark theme from `docs/stylesheets/extra.css`; the pages show one each with `#only-light` / `#only-dark`): the window picture with its knob picture at rest and the display's home screen in Arma's `LCD14` font and the dialog's colours (the font is unpacked from the game's `uifonts_f_data.pbo`; set `ARMA3` to the game folder), with a blue heading and a short text at the side and a thin line to each control. Controls in another font (the SEM 35's readout in Purista) are drawn in Windows' Bahnschrift, a DIN font like Purista, with their own colours and cell backgrounds. The lines' ends come from the generated `gui_layout.hpp`; the labels and where their lines turn are set by hand in the script's `RADIOS`. Re-run it after the `gui` step of `build_models.py`. The script is M3TR Radio Suite's, adapted to this mod's dialogs.
 
 ## Candidates not used
 

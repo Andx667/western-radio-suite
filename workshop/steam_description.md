@@ -1,6 +1,6 @@
 # Western Radio Suite
 
-**Western Radio Suite** (WRS) adds western military radios to ACRE2 that ACRE2 doesn't have: the AN/PRC-119F SINCGARS and AN/PRC-150(C) Falcon II manpacks and the Barrett PRC-2080+ handheld. It works with ACRE2's own features and doesn't add new ones.
+**Western Radio Suite** (WRS) adds western military radios to ACRE2 that ACRE2 doesn't have: the AN/PRC-119F SINCGARS, AN/PRC-150(C) Falcon II and Bundeswehr SEM 35 manpacks and the Barrett PRC-2080+ handheld. It works with ACRE2's own features and doesn't add new ones.
 
 # Requirements
 
@@ -13,10 +13,11 @@
 - AN/PRC-119F (SINCGARS, RT-1523E) manpack, 30-87.975 MHz, 5 W, with its keypad and function switch in the radio window
 - AN/PRC-150(C) (Harris Falcon II, RF-5800H-MP) manpack, VHF part only (30-60 MHz, 10 W): ACRE2 has no HF skywave, so the HF band is left out
 - Barrett PRC-2080+ handheld, 30.2-87.775 MHz, 5 W, with its channel keys, volume knob and display in the radio window
+- SEM 35 Bundeswehr manpack, 30-69.95 MHz, 1 W, tuned with its two frequency knobs, with its power switch and volume knob in the radio window, and the backpack it is carried in
 - Radio menu: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios), antenna and link status
 - Four presets on separate frequencies, so missions can give each side its own, as ACRE2 does for its radios
 - All radios connect to ACRE2's ground spike antenna and the SATCOM antennas of [AZM-9GU] Satcom for ACRE2 and CTB ACRE UHF SATCOM Antenna
-- AN/PRC-119F and AN/PRC-150(C) radio stations to place in Eden or Zeus: the radio standing on the ground, used from outside through ACE3's interaction menu like ACRE2's vehicle racks
+- AN/PRC-119F, AN/PRC-150(C) and SEM 35 radio stations to place in Eden or Zeus: the radio standing on the ground, used from outside through ACE3's interaction menu like ACRE2's vehicle racks
 
 How to use the radios and set up missions: [Documentation](https://andx667.github.io/western-radio-suite/)
 
@@ -29,6 +30,7 @@ AN/PRC-119F model: [RT-1523 Military Radio](https://sketchfab.com/3d-models/rt-1
 AN/PRC-150(C) model: [Harris Falcon 2 Military Radio](https://sketchfab.com/3d-models/harris-falcon-2-military-radio-b460053272df4bd7803174069680fc24) by Arbuzz747, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 PRC-2080+ model: [radio pcr-2080](https://sketchfab.com/3d-models/radio-pcr-2080-2db2e5a513f74ce2b0f15b278b7543b5) by VFX Stevenz, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+SEM 35 and backpack model: [Military/Tactical Radio & Backpack](https://sketchfab.com/3d-models/militarytactical-radio-backpack-8209d4ac220e4ae09cadd9be49a5119f) by Neslihan Çakmak, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 # Source & Issues
 

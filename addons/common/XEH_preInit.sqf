@@ -11,7 +11,7 @@ GVAR(radioClasses) = (configProperties [configFile >> "CfgAcreComponents", "isCl
 
 // Every machine needs the presets: ACRE2 initialises radios from them.
 {
-    [configName _x, getNumber (_x >> "wrs_transmitPower")] call FUNC(registerPresets);
+    [configName _x, getNumber (_x >> "wrs_transmitPower"), getNumber (_x >> "wrs_squelch")] call FUNC(registerPresets);
 } forEach GVAR(radioClasses);
 
 if (hasInterface) then {

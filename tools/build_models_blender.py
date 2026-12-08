@@ -618,6 +618,13 @@ def main():
     make_lod(boxes("physx", hull), LOD_PHYSX)
     make_lod(boxes("fire", hull), LOD_FIRE)
 
+    # Worn models (backpacks): the visual and shadow LODs follow the soldier's bone through a named
+    # selection of that name (model.cfg skeleton OFP2_ManSkeleton)
+    if job.get("bone"):
+        for obj in bpy.context.scene.objects:
+            if obj.type == "MESH" and obj.a3ob_properties_object.is_a3_lod and obj.a3ob_properties_object.lod in (LOD_VISUAL, LOD_SHADOW):
+                obj.vertex_groups.new(name=job["bone"]).add(range(len(obj.data.vertices)), 1.0, "REPLACE")
+
     for obj in bpy.context.scene.objects:
         if obj.type == "MESH" and PART_ATTRIBUTE in obj.data.attributes:
             obj.data.attributes.remove(obj.data.attributes[PART_ATTRIBUTE])

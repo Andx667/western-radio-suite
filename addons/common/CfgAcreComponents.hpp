@@ -10,6 +10,8 @@ class CfgAcreComponents {
     // inherits this and sets its name, receiver, connectors, default antenna and:
     //   wrs_dialog          - its dialog class (see RscRadioDialog.hpp)
     //   wrs_transmitPower   - transmit power in mW, for its presets
+    //   wrs_squelch         - squelch of its presets in dB above sensitivityMin (default 0):
+    //                          weaker signals aren't heard
     //   wrs_frequencyMin/Max - its band in MHz, for frequencies entered on the FREQ menu page
     //   wrs_volumeIsPower   - 1 if turning the volume to zero switches the radio off
     //   wrs_powerSwitch     - 1 if the volume knob is a power switch instead: a click switches

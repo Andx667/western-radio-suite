@@ -15,6 +15,7 @@ class GVAR(LcdText): RscText {
     wrs_field = "";
     wrs_format = "";
     wrs_segment = 0;
+    wrs_char = 0;
     style = 0; // ST_LEFT
     font = "LCD14";
     colorText[] = {0.19, 0.2, 0.36, 1};

@@ -58,10 +58,7 @@ if (_event == "key") exitWith {
                 GVAR(menuMessage) = "OUT OF BAND";
                 true
             };
-            private _frequencies = [_radioId, "getState", "frequencies"] call acre_sys_data_fnc_dataEvent;
-            if (isNil "_frequencies") then {_frequencies = []};
-            _frequencies = (_frequencies select {_x select 0 != _channel}) + [[_channel, _frequency]];
-            [_radioId, "setState", ["frequencies", _frequencies]] call acre_sys_data_fnc_dataEvent;
+            [_radioId, _channel, _frequency] call FUNC(setFrequency);
             GVAR(menuPage) = "home";
             true
         };

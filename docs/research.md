@@ -42,3 +42,23 @@ Sources: [AN/PRC-150 on Wikipedia](https://en.wikipedia.org/wiki/AN/PRC-150), [P
 | Not in ACRE2 | frequency hopping (HOP), encryption (SEC), selective calling | left out (SEC, HOP, LOCK and SELCALL do nothing) |
 
 Sources: [Barrett PRC-2080+ datasheet](https://www.motorolasolutions.com/content/dam/msi/acquisitions/barrett/barrett-prc-2080-plus-tactical-vhf-datasheet-english.pdf), [Army Recognition](https://www.armyrecognition.com/military-products/army/weapons/field-equipment/barrett-prc-2080-tactical-vhf-radio-system-technical-data-sheet-specifications-pictures-video), [Barrett brochure (HSC)](https://www.hscsystem.com/wp-content/uploads/2025/03/PRC-2080_Tactical_VHF_Brochure_English_compressed.pdf).
+
+## SEM 35 (Bundeswehr, Standard Elektrik Lorenz)
+
+Where the SEM 35's own figures are missing, the AN/PRC-77, its US counterpart already in ACRE2, stands in until a better source turns up.
+
+| | Real radio | In the mod |
+| --- | --- | --- |
+| Band | 26.00-69.95 MHz FM in two bands (A: 26.00-46.95, B: 47.00-69.95 MHz), 50 kHz steps (880 channels), ±3.5 kHz deviation | 30.00-69.95 MHz, 50 kHz steps (ACRE2's antennas have no gain data below 30 MHz, see the AN/PRC-150(C)) |
+| Transmit power | 1 W (LEISTUNG GROSS) or 150 mW (KLEIN) | 1 W |
+| Range | not found; estimated about 6-7 km at 1 W, about 4 km at 150 mW (scaled from the AN/PRC-77's planning range of about 8 km at about 2 W, with similar receivers; ground-wave range grows roughly with the fourth root of transmit power) | from ACRE2's signal model; receiver values copied from ACRE2's AN/PRC-77 (sensitivity -118 to -50 dBm) |
+| Squelch | not found; assumed like the AN/PRC-77 | like ACRE2's AN/PRC-77: on, opens at -113 dBm |
+| Weight | 8.5 kg | |
+| Size | 270 × 125 × 360 mm (W × H × D) | |
+| Power supply | battery box with twelve D cells (Monozellen), or vehicle supply 21-29 V | |
+| Controls | power switch (AUS, 24V, EB), LEISTUNG GROSS/KLEIN, MHz and kHz frequency switches with a frequency readout, handset (H-33/PT) and antenna sockets | EB left out |
+| Antennas | long and short whip on an antenna foot, 50 Ω BNC | |
+| Carrying | backpack (Rucksack) holding the radio; also a vehicle installation kit and a rebroadcast (Relaisstelle) kit | the backpack as its own item, described as made to carry the SEM 35; the radio stays a separate inventory item |
+| Service | built in the 1960s-70s by SEL as the portable version of the vehicle SEM 25; replaced the AN/PRC-8, -9 and -10 in the Bundeswehr | |
+
+Sources: [radiomuseum.org: SEM 35](https://www.radiomuseum.org/r/lorenz_sem_35_sem35.html), [greenradio.de: SEM 35](https://www.greenradio.de/e_sem35.htm), [RigPix: SEM-35](https://rigpix.com/military/sem35.htm); AN/PRC-77 values from ACRE2's `sys_prc77`.
