@@ -34,7 +34,7 @@ Sources: [AN/PRC-150 on Wikipedia](https://en.wikipedia.org/wiki/AN/PRC-150), [P
 | | Real radio | In the mod |
 | --- | --- | --- |
 | Band | 30.2-87.775 MHz, 25 kHz steps | same |
-| Transmit power | handheld 5 W / 500 mW / 50 mW; manpack 25 W, mobile and base 50 W | 5 W (the model is the handheld) |
+| Transmit power | handheld 5 W / 500 mW / 50 mW; manpack 25 W, mobile and base 50 W | 5 W (the model is the handheld); 50 W in the twin vehicle dock |
 | Channels | 10 | the mod's shared channel plan (8) |
 | Weight | 1.3 kg with battery | |
 | Size | about 110 × 55 × 248 mm with battery (sources differ by a few mm) | |

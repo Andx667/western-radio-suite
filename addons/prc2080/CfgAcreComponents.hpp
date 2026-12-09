@@ -38,8 +38,7 @@ class CfgAcreComponents {
 
     // The vehicle dock (the real PRC-2082+ mobile package's docking station and 50 W amplifier), for
     // the station and for vehicles, with ACRE2's vehicle whip like the other WRS racks: the mounted
-    // radio transmits through it. The amplifier isn't modelled: the radio keeps its 5 W, as in the
-    // other WRS racks.
+    // radio transmits through it, with the amplifier's 50 W.
     class RACK_CLASS: EGVAR(common,rackBase) {
         name = CSTRING(Rack_DisplayName);
         connectors[] = {
@@ -50,6 +49,7 @@ class CfgAcreComponents {
             {0, "ACRE_270CM_VEH_BNC"}
         };
         wrs_radios[] = {QUOTE(RADIO_CLASS)};
+        wrs_transmitPower = 50000;
     };
 
     // ACRE2's ground spike antenna (VHF30108, with or without mast) takes the radio, like ACRE2's
