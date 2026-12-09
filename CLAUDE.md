@@ -12,6 +12,7 @@ Arma 3 mod built on CBA and ACRE2 (ACE optional), packaged with HEMTT. It runs i
   - AN/PRC-150(C): "Harris Falcon 2 Military Radio" by Arbuzz747, CC BY 4.0 — Harris RF-5800H-MP
   - PRC-2080+: "radio pcr-2080" by VFX Stevenz, CC BY 4.0 — Barrett VHF handheld
   - SEM 35 and its backpack: "Military/Tactical Radio & Backpack" by Neslihan Çakmak, CC BY 4.0 — Bundeswehr VHF manpack
+  - PRC-2080+ twin vehicle dock: "Military Radio" by StudioUp, CC BY 4.0 — two vehicle amplifier stacks, used as the PRC-2080+'s station
   In-game names use the real designations (AN/PRC-119F), like ACRE2 (e.g. AN/PRC-152). Promo images: `tools/promo/build_promo.py`.
 - **Origin**: infrastructure, model pipeline and `addons/common` copied from Russian Radio Suite (1.0.1), whose common is M3TR Radio Suite's `m3trs_common` cut down to ACRE2's own feature set. The mods don't depend on each other.
 

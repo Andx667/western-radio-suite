@@ -45,6 +45,7 @@ TEXTURE_SETS = {
     "wrs_prc2080_body": ("prc2080", "prc2080_body"),
     "wrs_prc2080_panel": ("prc2080", "prc2080_panel"),
     "wrs_prc2080_metal": ("prc2080", "prc2080_metal", 1024),
+    "wrs_prc2080_station": ("prc2080", "prc2080_station"),
     "wrs_sem35": ("sem35", "sem35_main"),
     "wrs_sem35_backpack": ("sem35", "sem35_backpack"),
 }
@@ -75,6 +76,8 @@ PLAIN_SMDI = "#(argb,8,8,3)color(1,0.15,0.4,1,SMDI)"
 # at his hips, his back towards +Y) and the model.cfg class uses OFP2_ManSkeleton.
 # icon_view: direction from the model to the camera for the inventory picture; icon_roll
 # turns the picture by that many degrees. icon: False for models without one (props).
+# selections: named selection -> indices into parts; those parts' faces get the selection in every
+# visual LOD, for model.cfg animations (the station's radios, hidden while their rack is empty).
 # shadow_box: False leaves out the shadow box, for thin props whose box would cast a solid
 # rectangle; they cast their shadow from the lowest visual LOD.
 # gui: radio GUI background: the parts to show, the camera direction and the knobs. Optional:
@@ -127,6 +130,11 @@ PRC2080_PANEL = ["body", "display", "key_pad", "knob_volume", "antenna", "connec
 # the top panel, keys facing the camera like the panel, centred on the panel's height. The whole
 # handset (232 mm) would shrink the panel to a quarter of the window.
 PRC2080_HANDSET = ["prc2080_handset", [-0.0805, 0.11, -0.103], 0, ["body_shaft", "keypad_mat", "handset_keys", "ptt"]]
+# PRC-2080+ station: the download's twin vehicle dock, its own radios cut out, with a PRC-2080+ in
+# each of the two bays they left (measured in the entity: left bay centred at x 0.1354, right at
+# -0.0866, floor at z 0.0418), top panel to the front where the download's panel was. Without battery
+# and latch: the radio with them (248 mm) would reach out of the dock's back.
+DOCK_BAYS = (0.1354, -0.0866)
 
 # SEM 35: the panel is the top face, front (handset side) +Y. The power switch (AUS / 24V / EB) is
 # modelled between AUS and 24V: frame 0 turned to AUS, 1 to 24V; EB isn't used. The two wing knobs
@@ -234,6 +242,23 @@ MODELS = {
             },
             "buttons": {"display": ["display"]},
         },
+    },
+    # The PRC-2080+ station: the twin vehicle dock with a radio in each bay. The radios are
+    # selections radio_1 (left seen from the front, +X) and radio_2, hidden while their rack is empty
+    # (model.cfg), which leaves the empty bay. The boxes cover the dock up to its control boxes.
+    "prc2080_station": {
+        "component": "prc2080",
+        "materials": {"prc2080_station": "wrs_prc2080_station", "prc2080_body": "wrs_prc2080_body",
+                      "prc2080_panel": "wrs_prc2080_panel"},
+        # Two 50 W amplifiers with their docks on the mount; no published weight
+        "mass": 12,
+        "parts": [
+            ["prc2080_station", [0, 0, 0], 0],
+            *[["prc2080", [x, -0.091, 0.0421], 0, PRC2080_PANEL] for x in DOCK_BAYS],
+        ],
+        "selections": {"radio_1": [1], "radio_2": [2]},
+        "hull": [[[-0.27, -0.139, 0.0], [0.27, 0.141, 0.298]]],
+        "icon": False,
     },
     # 8.5 kg (radiomuseum.org)
     "sem35": {

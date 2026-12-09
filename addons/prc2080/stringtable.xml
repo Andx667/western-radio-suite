@@ -9,5 +9,29 @@
             <English>PRC-2080+</English>
             <German>PRC-2080+</German>
         </Key>
+        <Key ID="STR_wrs_prc2080_Rack_DisplayName">
+            <English>PRC-2080+ Dock</English>
+            <German>PRC-2080+-Dock</German>
+        </Key>
+        <Key ID="STR_wrs_prc2080_Station_1Radio_DisplayName">
+            <English>PRC-2080+ Twin Vehicle Dock (1 radio)</English>
+            <German>PRC-2080+-Doppel-Fahrzeugdock (1 Funkgerät)</German>
+        </Key>
+        <Key ID="STR_wrs_prc2080_Station_2Radios_DisplayName">
+            <English>PRC-2080+ Twin Vehicle Dock (2 radios)</English>
+            <German>PRC-2080+-Doppel-Fahrzeugdock (2 Funkgeräte)</German>
+        </Key>
+        <Key ID="STR_wrs_prc2080_Station_DisplayName">
+            <English>PRC-2080+ Twin Vehicle Dock (empty)</English>
+            <German>PRC-2080+-Doppel-Fahrzeugdock (leer)</German>
+        </Key>
+        <Key ID="STR_wrs_prc2080_Station_Rack1">
+            <English>Left dock</English>
+            <German>Dock links</German>
+        </Key>
+        <Key ID="STR_wrs_prc2080_Station_Rack2">
+            <English>Right dock</English>
+            <German>Dock rechts</German>
+        </Key>
     </Package>
 </Project>

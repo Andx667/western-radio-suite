@@ -13,6 +13,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+### Added
+
+* PRC-2080+ - Add a twin vehicle dock to place in Eden and Zeus, empty or with one or two radios: players mount their own PRC-2080+ in its two docks through ACE3's interaction menu and take them out, and the model shows a radio in each dock that holds one; its rack also works in vehicles (#25) by Andx
+
 ## [1.1.0] - 2026-12-08
 
 ### Added

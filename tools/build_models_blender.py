@@ -581,6 +581,18 @@ def add_display_selection(obj):
     obj.vertex_groups.new(name=job["display"]["selection"]).add(list(verts), 1.0, "REPLACE")
 
 
+def add_part_selections(obj):
+    # Named selections (vertex groups) on the faces of whole source parts (job "selections": name ->
+    # part indices), read from the part tags, which decimation keeps
+    tags = [0] * len(obj.data.polygons)
+    obj.data.attributes[PART_ATTRIBUTE].data.foreach_get("value", tags)
+    for name, indices in job["selections"].items():
+        verts = {v for p in obj.data.polygons if tags[p.index] in indices for v in p.vertices}
+        if not verts:
+            raise RuntimeError(f"Selection {name} has no faces in {obj.name}")
+        obj.vertex_groups.new(name=name).add(list(verts), 1.0, "REPLACE")
+
+
 def main():
     bpy.ops.wm.read_homefile(use_empty=True)
     # Background mode doesn't load user extensions. The extension reads its own preferences
@@ -608,6 +620,12 @@ def main():
         if job.get("display"):
             add_display_selection(obj)
         make_lod(obj, LOD_VISUAL, resolution)
+    # Once every LOD exists: the lower ones are copies of the first one's mesh, which would bring
+    # groups added to it before along, exported again as "<name>.001"
+    if job.get("selections"):
+        for obj in bpy.context.scene.objects:
+            if obj.type == "MESH" and obj.a3ob_properties_object.is_a3_lod and obj.a3ob_properties_object.lod == LOD_VISUAL:
+                add_part_selections(obj)
 
     hull = job.get("hull") or [bounds(visual)]
     # Thin props (cords, a stand) get no shadow box: it would cast a solid rectangle the size of

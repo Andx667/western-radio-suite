@@ -17,6 +17,7 @@ Get it on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetail
 - Four presets on separate frequencies, so missions can give each side its own, as ACRE2 does for its radios
 - All radios connect to ACRE2's ground spike antenna and the [SATCOM antennas of other mods](#satcom-antennas-from-other-mods)
 - AN/PRC-119F, AN/PRC-150(C) and SEM 35 radio stations to place in Eden or Zeus: the radio standing on the ground, used from outside through ACE3's interaction menu like ACRE2's vehicle racks
+- PRC-2080+ twin vehicle dock to place in Eden or Zeus: players mount their own radios in its two docks, and the model shows which docks hold one
 
 ## SATCOM antennas from other mods
 

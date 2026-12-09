@@ -30,6 +30,7 @@ PREP(handlePTTUp);
 PREP(rackInitialize);
 PREP(rackMountableRadio);
 PREP(rackMountRadio);
+PREP(rackShowRadio);
 
 // ACRE2 interact interface
 PREP(openGui);
