@@ -121,10 +121,11 @@ class CfgAcreComponents {
                 initializeComponent = QFUNC(rackInitialize);
 
                 attachComponent = "acre_sys_rack_fnc_attachComponent";
-                // ACRE2's rack code detaches the radio itself; empty entries skip the rack-specific
-                // calls instead of logging a "not defined" warning on every unmount
+                // ACRE2's rack code detaches the radio itself; an empty entry skips the rack-specific
+                // call instead of logging a "not defined" warning on every unmount
                 detachComponent = "";
-                unmountRadio = "";
+                // Hides the radio on the station's model (AcreRacks wrs_emptySource)
+                unmountRadio = QFUNC(rackShowRadio);
                 mountableRadio = QFUNC(rackMountableRadio);
                 mountRadio = QFUNC(rackMountRadio);
             };

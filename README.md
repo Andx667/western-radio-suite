@@ -40,6 +40,7 @@ Discord: <https://discord.gg/ag4v6kxYAa>
 - Four presets on separate frequencies, so missions can give each side its own, as ACRE2 does for its radios
 - All radios connect to ACRE2's ground spike antenna and the SATCOM antennas of [AZM-9GU] Satcom for ACRE2 and CTB ACRE UHF SATCOM Antenna
 - AN/PRC-119F, AN/PRC-150(C) and SEM 35 radio stations to place in Eden or Zeus: the radio standing on the ground, used from outside through ACE3's interaction menu like ACRE2's vehicle racks
+- PRC-2080+ twin vehicle dock to place in Eden or Zeus: players mount their own radios in its two docks, and the model shows which docks hold one
 
 ## Contributing
 
@@ -51,6 +52,7 @@ For new contributors, see the [Contributing Setup & Guidelines](./.github/CONTRI
 - AN/PRC-150(C): [Harris Falcon 2 Military Radio](https://sketchfab.com/3d-models/harris-falcon-2-military-radio-b460053272df4bd7803174069680fc24) by Arbuzz747, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - PRC-2080+: [radio pcr-2080](https://sketchfab.com/3d-models/radio-pcr-2080-2db2e5a513f74ce2b0f15b278b7543b5) by VFX Stevenz, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - SEM 35 and its backpack: [Military/Tactical Radio & Backpack](https://sketchfab.com/3d-models/militarytactical-radio-backpack-8209d4ac220e4ae09cadd9be49a5119f) by Neslihan Çakmak, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- PRC-2080+ twin vehicle dock: [Military Radio](https://sketchfab.com/3d-models/military-radio-61c360bf5747423299849928c5d35dcb) by StudioUp, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - The shared radio code and model pipeline come from [Russian Radio Suite](https://github.com/Andx667/russian-radio-suite), itself based on [M3TR Radio Suite](https://github.com/Andx667/m3tr-radio-suite)
 
 ## License

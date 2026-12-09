@@ -1,6 +1,7 @@
 class CfgAcreComponents {
     class ACRE_BaseAntenna;
     class EGVAR(common,radioBase);
+    class EGVAR(common,rackBase);
 
     // Values from the real radio where ACRE2 has a parameter for them (docs/research.md):
     // 30.2-87.775 MHz, 5 W (the handheld).
@@ -16,7 +17,8 @@ class CfgAcreComponents {
 
         connectors[] = {
             {"Antenna", CONNECTOR_TNC},
-            {"Audio/Data", CONNECTOR_U_283}
+            {"Audio/Data", CONNECTOR_U_283},
+            {"Vehicle", CONNECTOR_WRS_RACK}
         };
         // ACRE2's 1 m VHF whip, the AN/PRC-152's
         defaultComponents[] = {
@@ -32,6 +34,22 @@ class CfgAcreComponents {
         wrs_volumeIsPower = 1;
         // The keypad handset has no enter key; # sets (see RscRadioDialog.hpp)
         wrs_enterKey = "#";
+    };
+
+    // The vehicle dock (the real PRC-2082+ mobile package's docking station and 50 W amplifier), for
+    // the station and for vehicles, with ACRE2's vehicle whip like the other WRS racks: the mounted
+    // radio transmits through it. The amplifier isn't modelled: the radio keeps its 5 W, as in the
+    // other WRS racks.
+    class RACK_CLASS: EGVAR(common,rackBase) {
+        name = CSTRING(Rack_DisplayName);
+        connectors[] = {
+            {"Antenna", CONNECTOR_BNC},
+            {"Radio", CONNECTOR_WRS_RACK}
+        };
+        defaultComponents[] = {
+            {0, "ACRE_270CM_VEH_BNC"}
+        };
+        wrs_radios[] = {QUOTE(RADIO_CLASS)};
     };
 
     // ACRE2's ground spike antenna (VHF30108, with or without mast) takes the radio, like ACRE2's
