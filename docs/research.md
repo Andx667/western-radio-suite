@@ -7,19 +7,19 @@ What the real radios can do, as the basis for their ACRE2 values. Where the mod 
 | | Real radio | In the mod |
 | --- | --- | --- |
 | Band | 30-87.975 MHz, 25 kHz steps (2,320 channels) | same |
-| Transmit power | 1 mW, 100 mW, 5 W; 50 W with the vehicle amplifier | 5 W |
+| Transmit power | 1 mW, 100 mW, 5 W; 50 W with the vehicle amplifier (AM-7238, AN/VRC-90 and AN/VRC-92; the AN/VRC-87 and AN/VRC-88 have none) | 5 W; 50 W in the station and vehicle rack |
 | Weight | 3.4 kg (7.6 lb) with its built-in battery (ASIP) | |
 | Controls | ASIP: one function switch (FCTN: OFF, STBY, TST, LD, SQ ON, RXMT, REM, ...); channel, volume, mode, COMSEC and power are in the menu, shown on the display (PWR, MODE, CHAN, CMSC) and set with the keypad | function switch on/off (OFF, SQ ON); channel, frequency, tone and volume in the menu, set with the keypad |
 | Not in ACRE2 | frequency hopping (FH), COMSEC | left out |
 
-Sources: [L3Harris RT-1523 datasheet](https://l3harris.com/sites/default/files/2020-07/cs_tc_datasheet_rt-1523_data_sheet.pdf), [FAS: SINCGARS characteristics](https://man.fas.org/dod-101/sys/ac/equip/docs/A2C2S_Tutorial_RevA1a/tsld017.htm), [TM 11-5820-890-10-8 (RT-1523E)](https://idoc.pub/documents/tm-11-5820-890-10-8-rt-1523-8x4e2yo3d843), [SINCGARS pocket guide TM 11-5820-890-10-7](https://radionerds.com/images/d/d7/TM_11-5820-890-10-7.PDF).
+Sources: [L3Harris RT-1523 datasheet](https://l3harris.com/sites/default/files/2020-07/cs_tc_datasheet_rt-1523_data_sheet.pdf), [FAS: SINCGARS characteristics](https://man.fas.org/dod-101/sys/ac/equip/docs/A2C2S_Tutorial_RevA1a/tsld017.htm), [TM 11-5820-890-10-8 (RT-1523E)](https://idoc.pub/documents/tm-11-5820-890-10-8-rt-1523-8x4e2yo3d843), [SINCGARS pocket guide TM 11-5820-890-10-7](https://radionerds.com/images/d/d7/TM_11-5820-890-10-7.PDF), [FM 11-32 ch. 3: SINCGARS vehicle configurations](https://www.globalsecurity.org/military/library/policy/army/fm/11-32/ch32.htm).
 
 ## AN/PRC-150(C) (Harris Falcon II, RF-5800H-MP)
 
 | | Real radio | In the mod |
 | --- | --- | --- |
 | Band | HF 1.6-29.9999 MHz (SSB, skywave); VHF 20-59.9999 MHz FM | VHF only, from 30 MHz: 30-59.975 MHz (ACRE2's antennas have no gain data below 30 MHz, so a signal there reaches nobody) |
-| Transmit power | HF 1, 5 or 20 W; VHF up to 10 W | 10 W |
+| Transmit power | HF 1, 5 or 20 W; VHF up to 10 W; with the RF-5833H vehicle amplifier (RF-5800H-V001 adapter) 150 W HF, 60 W VHF 30-60 MHz | 10 W; 60 W in the station and vehicle rack |
 | Presets | 200 preset channels, 75 system presets | the mod's shared channel plan |
 | Weight | 4.7 kg without batteries | |
 | Size | 26.7 × 8.9 × 33.5 cm (10.5 × 3.5 × 13.2 in) with battery case | |
@@ -27,7 +27,7 @@ Sources: [L3Harris RT-1523 datasheet](https://l3harris.com/sites/default/files/2
 
 **Why no HF:** HF reaches beyond line of sight by bouncing off the ionosphere (skywave). ACRE2 doesn't simulate that: an HF frequency would only reach as far as its ground signal over the terrain, worked out by a model and antennas made for VHF, so it would behave in a way neither real nor predictable. The VHF FM part works as ACRE2's own radios do and shares nets with them. Widening the band later is possible without breaking missions; narrowing it after release would not be.
 
-Sources: [AN/PRC-150 on Wikipedia](https://en.wikipedia.org/wiki/AN/PRC-150), [PRC-150 Applications Handbook](https://WWW.radionerds.com/images/e/e9/PRC-150_Applications_Handbook.pdf), [PRC-150 Operation Manual (10515-0103-4100 Rev. G)](https://w2hx.com/x/Harris/RF-5800/Docs/10515-0103-4100%20PRC-150%20Operation%20Manual%20-%20June%202007%20Rev%20G.pdf), [L3Harris RF-5800H spec sheet](https://www.l3harris.com/sites/default/files/2020-12/cs-tcom-rf-5800h-v006-spec-sheet.pdf).
+Sources: [AN/PRC-150 on Wikipedia](https://en.wikipedia.org/wiki/AN/PRC-150), [PRC-150 Applications Handbook](https://WWW.radionerds.com/images/e/e9/PRC-150_Applications_Handbook.pdf), [PRC-150 Operation Manual (10515-0103-4100 Rev. G)](https://w2hx.com/x/Harris/RF-5800/Docs/10515-0103-4100%20PRC-150%20Operation%20Manual%20-%20June%202007%20Rev%20G.pdf), [L3Harris RF-5800H spec sheet](https://www.l3harris.com/sites/default/files/2020-12/cs-tcom-rf-5800h-v006-spec-sheet.pdf), [L3Harris RF-5833H datasheet](https://www.l3harris.com/sites/default/files/2020-12/cs-tcom-rf-5833h-series-150-watt-hf-vhf-pa-datasheet.pdf).
 
 ## PRC-2080+ (Barrett, now Motorola Solutions)
 
@@ -58,7 +58,7 @@ Where the SEM 35's own figures are missing, the AN/PRC-77, its US counterpart al
 | Power supply | battery box with twelve D cells (Monozellen), or vehicle supply 21-29 V | |
 | Controls | power switch (AUS, 24V, EB), LEISTUNG GROSS/KLEIN, MHz and kHz frequency switches with a frequency readout, handset (H-33/PT) and antenna sockets | EB left out |
 | Antennas | long and short whip on an antenna foot, 50 Ω BNC | |
-| Carrying | backpack (Rucksack) holding the radio; also a vehicle installation kit and a rebroadcast (Relaisstelle) kit | the backpack as its own item, described as made to carry the SEM 35; the radio stays a separate inventory item |
+| Carrying | backpack (Rucksack) holding the radio; also a vehicle installation kit (vehicle power and antenna tuner, no amplifier) and a rebroadcast (Relaisstelle) kit | the backpack as its own item, described as made to carry the SEM 35; the radio stays a separate inventory item |
 | Service | built in the 1960s-70s by SEL as the portable version of the vehicle SEM 25; replaced the AN/PRC-8, -9 and -10 in the Bundeswehr | |
 
 Sources: [radiomuseum.org: SEM 35](https://www.radiomuseum.org/r/lorenz_sem_35_sem35.html), [greenradio.de: SEM 35](https://www.greenradio.de/e_sem35.htm), [RigPix: SEM-35](https://rigpix.com/military/sem35.htm); AN/PRC-77 values from ACRE2's `sys_prc77`.

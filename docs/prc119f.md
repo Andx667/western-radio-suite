@@ -28,7 +28,7 @@ Like ACRE2's AN/PRC-117F, the radio connects to ACRE2's [ground spike antenna](h
 
 ## Radio station
 
-*AN/PRC-119F Radio Station* (Eden: *Things > Electronics*, also in Zeus) is the radio standing upright on the ground, panel up. Players use it from outside with ACE3's interaction menu, standing next to it (within 2 m): *Interactions > Racks > AN/PRC-119F (AN/PRC-119F Rack)* > *Use radio*, then it works like a carried radio (open it, PTT) as long as they stay within 10 m. The radio stays in the station; it can't be taken out. The radio transmits through ACRE2's vehicle antenna (2.7 m vehicle whip).
+*AN/PRC-119F Radio Station* (Eden: *Things > Electronics*, also in Zeus) is the radio standing upright on the ground, panel up. Players use it from outside with ACE3's interaction menu, standing next to it (within 2 m): *Interactions > Racks > AN/PRC-119F (AN/PRC-119F Rack)* > *Use radio*, then it works like a carried radio (open it, PTT) as long as they stay within 10 m. The radio stays in the station; it can't be taken out. The radio transmits with the SINCGARS vehicle amplifier's 50 W through ACRE2's vehicle antenna (2.7 m vehicle whip), like a base station.
 
 The station needs ACE3: ACRE2's racks are used only through ACE3's interaction menu. The station's radio takes the preset of the first player in the mission, as ACRE2's vehicle racks do (`acre_api_fnc_setVehicleRacksPreset` sets one for a station, as for a vehicle).
 
@@ -56,7 +56,7 @@ The third argument sets the vehicle's racks up now: ACRE2 otherwise does that on
 
 In a vehicle's config, the same goes in its `AcreRacks` class (`componentName = "ACRE_WRS_PRC119F_RACK"`, `mountedRadio = ""`, `isRadioRemovable = 1`; see [ACRE2's vehicle rack documentation](https://acre2.idi-systems.com/wiki/frameworks/vehicle-racks)), with `"wrs_prc119f"` in your `requiredAddons[]`.
 
-A mounted radio keeps its own power and transmits through ACRE2's vehicle antenna (2.7 m vehicle whip), unless the vehicle's rack entry gives other antennas (`defaultComponents[]` in `AcreRacks`, or the components argument of `acre_api_fnc_addRackToVehicle`). Taken out, it uses its own whip again.
+A mounted radio transmits with the SINCGARS vehicle amplifier's 50 W, and its display shows *50W*, through ACRE2's vehicle antenna (2.7 m vehicle whip), unless the vehicle's rack entry gives other antennas (`defaultComponents[]` in `AcreRacks`, or the components argument of `acre_api_fnc_addRackToVehicle`). Taken out, it uses its own power and whip again.
 
 ## Channels and sides
 
@@ -81,7 +81,7 @@ The presets have no CTCSS tone. ACRE2's own radios send and require 250.3 Hz by 
 | Real radio | In the game |
 | --- | --- |
 | 30-87.975 MHz in 25 kHz steps | Frequencies 30-87.975 MHz in 25 kHz steps on the FREQUENCY page |
-| 1 mW, 100 mW or 5 W; 50 W with the vehicle amplifier | Always 5 W |
+| 1 mW, 100 mW or 5 W; 50 W with the vehicle amplifier | Always 5 W when carried; 50 W in the station or a vehicle rack |
 | Single channel or frequency hopping (SC, FH, FH-M) | Single channel only |
 | COMSEC (embedded encryption) | No encryption |
 | Built-in battery | No battery: it never runs empty |
