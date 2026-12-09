@@ -84,7 +84,7 @@ private _preset = switch (side group player) do {
 | 1 W (LEISTUNG GROSS) or 150 mW (KLEIN) | Always 1 W |
 | Range not published; about 6-7 km estimated | ACRE2 works out the range from power, antenna and terrain: less than ACRE2's AN/PRC-77, which it gives 3.5 W |
 | Battery box with twelve D cells, or vehicle supply | No battery: it never runs empty |
-| Vehicle installation kit with its own vehicle antenna | The radio station and the rack, used through ACE3's interaction menu, with ACRE2's 2.7 m vehicle whip |
+| Vehicle installation kit with its own vehicle antenna, on vehicle power, without an amplifier | The radio station and the rack, used through ACE3's interaction menu, with ACRE2's 2.7 m vehicle whip, at 1 W |
 | Rebroadcast kit | Not included |
 
 The receiver's sensitivity and squelch aren't published; it uses the values of ACRE2's AN/PRC-77. Specs and sources: [Research](research.md).

@@ -35,7 +35,8 @@ class CfgAcreComponents {
     };
 
     // The station's rack, also for vehicles, with ACRE2's vehicle whip (as on its VRC-110): the
-    // mounted radio transmits through it
+    // mounted radio transmits through it, with the RF-5833H vehicle amplifier's 60 W (its VHF
+    // figure, 30-60 MHz; 150 W is HF only)
     class RACK_CLASS: EGVAR(common,rackBase) {
         name = CSTRING(Rack_DisplayName);
         connectors[] = {
@@ -46,6 +47,7 @@ class CfgAcreComponents {
             {0, "ACRE_270CM_VEH_BNC"}
         };
         wrs_radios[] = {QUOTE(RADIO_CLASS)};
+        wrs_transmitPower = 60000;
     };
 
     // ACRE2's ground spike antenna (VHF30108, with or without mast) takes the radio, as it takes
