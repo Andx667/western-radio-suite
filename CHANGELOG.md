@@ -15,7 +15,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ### Added
 
-* PRC-2080+ - Add the vehicle dock's 50 W amplifier: a PRC-2080+ in the twin vehicle dock or a vehicle's PRC-2080+ rack transmits with 50 W instead of 5 W and shows it on its display by Andx
+* PRC-2080+ - Add the vehicle dock's 50 W amplifier: a PRC-2080+ in the twin vehicle dock or a vehicle's PRC-2080+ rack transmits with 50 W instead of 5 W and shows it on its display (#26) by Andx
 
 * PRC-2080+ - Add a twin vehicle dock to place in Eden and Zeus, empty or with one or two radios: players mount their own PRC-2080+ in its two docks through ACE3's interaction menu and take them out, and the model shows a radio in each dock that holds one; its rack also works in vehicles (#25) by Andx
 
