@@ -14,6 +14,7 @@ This addon is a copy of Russian Radio Suite's `rusr_common` (version 1.0.1), ren
    - `wrs_dialog`: its dialog class
    - `wrs_transmitPower`: transmit power in mW for its presets
    - `wrs_squelch`: squelch of its presets in dB above `sensitivityMin` (default 0); `fnc_handleMultipleTransmissions` drops signals below `sensitivityMin` plus the channel's `squelch`
+   - `wrs_presetFrequency`, `wrs_presetChannels`, `wrs_fixedFrequencies[]`, `wrs_modulation`: its own channel plan, for a radio outside the VHF FM band the others share (the AN/PRQ-7), see *Radio data and presets*
    - `wrs_frequencyMin` / `wrs_frequencyMax`: its band in MHz, for the FREQ menu page
    - `wrs_volumeIsPower`: 1 if volume all the way down switches the radio off (radios without a power switch)
    - `wrs_powerSwitch`: 1 if the volume knob is a two-position power switch (the manpacks): any click switches the radio on or off and the volume keeps its value, so the radio comes back at the volume it had. The switch shows knob picture 0 when off and 1 when on.
@@ -27,7 +28,7 @@ This addon is a copy of Russian Radio Suite's `rusr_common` (version 1.0.1), ren
 
 - ACRE2 calls the interface functions with `[radioId, event, eventData, radioData]` and syncs `radioData` between machines itself; the functions only read and write that hash.
 - Radio data: `channels` (array of channel hashes copied from the preset), `currentChannel` (from 0), `volume` (knob position 0-1; `getVolume` returns its cube as the gain), `radioOn` (0/1) and ACRE2's own `ACRE_INTERNAL_RADIOSPATIALIZATION`, which ACRE2 reads by name.
-- Presets (`fnc_registerPresets`): all radios share one channel plan (`script_component.hpp`), so a handheld and a manpack are in the same net by default. The four presets `default` to `default4` are on separate frequencies, so missions can give each side its own preset with `acre_api_fnc_setPreset`, as ACRE2's `setupMission` does for its own radios. Each channel hash holds every key ACRE2's signal code reads (`mode`, `frequencyTX/RX`, `power`, `modulation`, `encryption`, `TEK`, `trafficRate`, `syncLength`, `CTCSSTx/Rx`, `squelch`), so `getChannelData` returns the stored hash unless the FREQ or TONE page changed the channel or the radio is mounted in a rack with a power of its own (`fnc_applyChannelSettings`).
+- Presets (`fnc_registerPresets`): the VHF FM radios share one channel plan (`script_component.hpp`), so a handheld and a manpack are in the same net by default. A radio for another band sets its first frequency (`wrs_presetFrequency`), the number of channels that differ per preset (`wrs_presetChannels`), channels that are the same in every preset (`wrs_fixedFrequencies[]`, the AN/PRQ-7's guard frequencies) and `wrs_modulation`; the spacings are the shared ones. The four presets `default` to `default4` are on separate frequencies, so missions can give each side its own preset with `acre_api_fnc_setPreset`, as ACRE2's `setupMission` does for its own radios. Each channel hash holds every key ACRE2's signal code reads (`mode`, `frequencyTX/RX`, `power`, `modulation`, `encryption`, `TEK`, `trafficRate`, `syncLength`, `CTCSSTx/Rx`, `squelch`), so `getChannelData` returns the stored hash unless the FREQ or TONE page changed the channel or the radio is mounted in a rack with a power of its own (`fnc_applyChannelSettings`).
 - `setChannelData` is a no-op. Presets can be changed with ACRE2's `acre_api_fnc_setPresetChannelField` before radios are created, because `initializeRadio` copies the channels from the preset and the channel keys are ACRE2's standard field names.
 - `fnc_getRadioConfig` maps a radio or rack ID (CfgWeapons, or CfgVehicles for a rack) to its `CfgAcreComponents` class and caches it, because reception reads the receiver sensitivity many times a second.
 
@@ -49,7 +50,7 @@ This addon is a copy of Russian Radio Suite's `rusr_common` (version 1.0.1), ren
 |---|---|---|
 | HOME | `fnc_menuHome` | `up` / `down`: channel |
 | CHAN | `fnc_menuChannel` | digits, `enter` switches channel, `clear` deletes a digit |
-| FREQ | `fnc_menuFrequency` | five digits (`##.###` MHz: every radio of the mod is below 100 MHz), `enter` sets the current channel's frequency, `clear` deletes a digit |
+| FREQ | `fnc_menuFrequency` | five digits (`##.###` MHz: every radio with this page is below 100 MHz), `enter` sets the current channel's frequency, `clear` deletes a digit |
 | TONE | `fnc_menuTone` | four digits (`###.#` Hz) or `0` for off, `enter` sets the current channel's CTCSS tone (one of `CTCSS_TONES`), `clear` deletes a digit |
 | AUDIO | `fnc_menuAudio` | `enter` switches between headset and loudspeaker: synced radio state `speaker`, read by `fnc_isExternalAudio` |
 | ANT | `fnc_menuAntenna` | none: the radio's own antenna (its default component, by ACRE2's `shortName`: the full `name` is longer than the displays), or ACRE2's ground spike antenna while connected |

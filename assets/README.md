@@ -13,6 +13,7 @@ All models come from Sketchfab and must be credited wherever the mod is publishe
 | PRC-2080+ | [radio pcr-2080](https://sketchfab.com/3d-models/radio-pcr-2080-2db2e5a513f74ce2b0f15b278b7543b5) | VFX Stevenz | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | SEM 35 and backpack | [Military/Tactical Radio & Backpack](https://sketchfab.com/3d-models/militarytactical-radio-backpack-8209d4ac220e4ae09cadd9be49a5119f) | Neslihan Çakmak | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | PRC-2080+ twin vehicle dock | [Military Radio](https://sketchfab.com/3d-models/military-radio-61c360bf5747423299849928c5d35dcb) | StudioUp (benadihamza2) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| AN/PRQ-7 | [Aviation CSEL Radio](https://sketchfab.com/3d-models/aviation-csel-radio-ce9896fd926a447c849f3a2d21398ee4) | Joseph Montalvo (JosephMontalvo) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 ## Layout
 
@@ -44,6 +45,7 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | `sem35.blend` | SEM 35 standing upright, panel up, with its antenna and handset | 7 | 28,212 | 0.270 × 0.161 × 0.611 |
 | `sem35_backpack.blend` | the SEM 35's backpack without the radio, radio side +Y | 1 | 59,060 | 0.365 × 0.430 × 0.497 |
 | `prc2080_station.blend` | twin vehicle dock (two amplifier stacks on a shock mount, keypad handset), its two radio bays empty | 2 | 41,069 | 0.544 × 0.280 × 0.398 |
+| `prq7.blend` | AN/PRQ-7 (CSEL) with battery and antenna, standing upright | 24 | 3,257 | 0.091 × 0.042 × 0.200 |
 
 ### AN/PRC-119F
 
@@ -135,6 +137,24 @@ Changes from the download:
 
 `tools/build_models.py` puts a PRC-2080+ in each bay (`prc2080_station`): on its back, top panel to the front where the download's panel was, without battery and latch, which would reach out of the dock's back.
 
+### AN/PRQ-7
+
+Imported through MCP for Blender's Sketchfab source (2026-12-12). The download names only "CSEL"; its size, controls and lettering are the Boeing AN/PRQ-7's. It came as three meshes (radio, battery, antenna) with one material; at 200 mm overall height it has the real radio's size (198 × 81 × 41 mm). Textures written out as PNG unchanged: `prq7_main` (the download's `Mat_CSEL`).
+
+| Part | What it is | Faces |
+| --- | --- | --- |
+| `body` | the case, with the display's bezel | 788 |
+| `display` | the LCD, a copy of the case's faces there, 0.05 mm in front of them, for the radio window | 10 |
+| `key_help`, `key_up`, `key_main`, `key_left`, `key_down`, `key_right`, `key_back`, `key_enter`, `key_pwr`, `key_imm` | the front keys, their lettering on the texture | 36 each |
+| `volume_panel` | the VOL + / VOL - keys on the right side | 366 |
+| `key_volup`, `key_voldown` | copies of the panel's faces over the two keys, 0.05 mm in front of them, for the radio window | 16 / 11 |
+| `speaker`, `zeroize_flap`, `side_panel`, `screws` | speaker cover, ZEROIZE flap, a plate on the left side, screws | 140 / 40 / 122 / 432 |
+| `audio_connectors`, `antenna_connector` | the two audio jacks (right) and the antenna connector (left) | 178 / 214 |
+| `battery`, `battery_clip` | the battery and the clip holding the antenna's end | 260 / 40 |
+| `antenna` | the flexible strap antenna, folded round the battery into the clip | 280 |
+
+Changes from the download: turned 180° so the front faces +Y, origin at the bottom centre; split into its loose parts; the second UV map and the empties removed.
+
 What the other downloads hold (checked in Blender on 2026-12-05):
 
 | Download | Triangles | Parts | Textures |
@@ -149,7 +169,7 @@ Notes:
 
 ## Promo images
 
-`python tools/promo/build_promo.py [shot ...]` renders the Workshop preview and gallery, the README banner (`img/*.jpg`), the launcher picture (`img/picture_co.paa`) and the logo (`img/icon_ca.paa`, also `docs/icon.png` for the docs site) with Cycles, from the same entities as the models: the four radios standing on a dark table, panels up: the AN/PRC-150(C) behind with the SEM 35 to its right, the AN/PRC-119F and PRC-2080+ in front, the PRC-2080+'s keypad handset lying next to it (the overview, `gallery_1_overview`, has its own `place` list with the SEM 35 on the left), the SEM 35 in its backpack on its own (`gallery_5_sem35`), close-ups of each panel from behind the radio so the lettering reads the right way up, and the PRC-2080+ alone for the logo. `tools/promo/shots.json` holds the scene layout, lights and one camera per shot; shots with a `title` get the mod name drawn on (Bahnschrift). `scene.py` is M3TR Radio Suite's, unchanged. The images are renders, not in-game footage, and the Workshop description says so. Re-run it after model changes that show in the shots.
+`python tools/promo/build_promo.py [shot ...]` renders the Workshop preview and gallery, the README banner (`img/*.jpg`), the launcher picture (`img/picture_co.paa`) and the logo (`img/icon_ca.paa`, also `docs/icon.png` for the docs site) with Cycles, from the same entities as the models: the five radios standing on a dark table, the larger ones panels up: the AN/PRC-150(C) behind with the SEM 35 to its right, the AN/PRC-119F, AN/PRQ-7 and PRC-2080+ in front, the PRC-2080+'s keypad handset lying next to it (the overview, `gallery_1_overview`, has its own `place` list with the SEM 35 on the left), the SEM 35 in its backpack on its own (`gallery_5_sem35`), the AN/PRQ-7 on its own (`gallery_6_prq7`), close-ups of each panel from behind the radio so the lettering reads the right way up, and the PRC-2080+ alone for the logo. `tools/promo/shots.json` holds the scene layout, lights and one camera per shot; shots with a `title` get the mod name drawn on (Bahnschrift). `scene.py` is M3TR Radio Suite's, unchanged. The images are renders, not in-game footage, and the Workshop description says so. Re-run it after model changes that show in the shots.
 
 ## Docs pictures
 

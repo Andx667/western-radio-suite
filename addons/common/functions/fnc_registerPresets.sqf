@@ -1,9 +1,10 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Registers the four ACRE2 presets of a radio: the shared channel plan (CHANNEL_COUNT VHF FM
- * channels per preset, see script_component.hpp), each preset on separate frequencies so modules
- * can give each side its own preset.
+ * Registers the four ACRE2 presets of a radio, from its component config: by default the shared
+ * channel plan (CHANNEL_COUNT VHF FM channels per preset, see script_component.hpp), each preset
+ * on separate frequencies so modules can give each side its own preset, then the radio's
+ * wrs_fixedFrequencies[], which are the same in every preset.
  *
  * Arguments:
  * 0: Radio class <STRING>
@@ -21,12 +22,21 @@
 
 params ["_radioClass", "_power", ["_squelch", 0]];
 
+private _config = configFile >> "CfgAcreComponents" >> _radioClass;
+private _baseFrequency = getNumber (_config >> "wrs_presetFrequency");
+private _channelCount = getNumber (_config >> "wrs_presetChannels");
+private _fixedFrequencies = getArray (_config >> "wrs_fixedFrequencies");
+private _modulation = getText (_config >> "wrs_modulation");
+
 {
     private _presetIndex = _forEachIndex;
-    private _channels = [];
-    for "_i" from 0 to (CHANNEL_COUNT - 1) do {
+    private _frequencies = [];
+    for "_i" from 0 to (_channelCount - 1) do {
+        _frequencies pushBack (_baseFrequency + _presetIndex * PRESET_SPACING + _i * CHANNEL_SPACING);
+    };
+    private _channels = (_frequencies + _fixedFrequencies) apply {
+        private _frequency = _x;
         private _channel = call acre_main_fnc_fastHashCreate;
-        private _frequency = PRESET_BASE_FREQUENCY + _presetIndex * PRESET_SPACING + _i * CHANNEL_SPACING;
         {
             _channel setVariable _x;
         } forEach [
@@ -34,7 +44,7 @@ params ["_radioClass", "_power", ["_squelch", 0]];
             ["frequencyTX", _frequency],
             ["frequencyRX", _frequency],
             ["power", _power],
-            ["modulation", "FM"],
+            ["modulation", _modulation],
             ["encryption", 0],
             ["TEK", ""],
             ["trafficRate", 16],
@@ -43,7 +53,7 @@ params ["_radioClass", "_power", ["_squelch", 0]];
             ["CTCSSRx", 0],
             ["squelch", _squelch]
         ];
-        _channels pushBack _channel;
+        _channel
     };
     private _presetData = call acre_main_fnc_fastHashCreate;
     _presetData setVariable ["channels", _channels];

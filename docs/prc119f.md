@@ -60,7 +60,7 @@ A mounted radio transmits with the SINCGARS vehicle amplifier's 50 W, and its di
 
 ## Channels and sides
 
-The radio has 8 FM channels per preset, 0.25 MHz apart, shared by all Western Radio Suite radios: `default` 36.000-37.750 MHz, `default2` 38.500-40.250, `default3` 41.000-42.750, `default4` 43.500-45.250. All of them lie in every radio's band in the mod.
+The radio has 8 FM channels per preset, 0.25 MHz apart, shared by all Western Radio Suite radios except the [AN/PRQ-7](prq7.md#channels-and-sides): `default` 36.000-37.750 MHz, `default2` 38.500-40.250, `default3` 41.000-42.750, `default4` 43.500-45.250. All of them lie in the band of each of these radios.
 
 ACRE2 itself has no radios for a particular side: all sides use the same radios and are kept apart by giving them different presets. Its `acre_api_fnc_setupMission` does that for ACRE2's own radios only (east `default2`, west `default3`, independent `default4`). To do the same for the AN/PRC-119F, call this on every client before the radios are handed out, for example in `initPlayerLocal.sqf`:
 

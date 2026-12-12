@@ -13,6 +13,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+### Added
+
+* AN/PRQ-7 - Add the CSEL survival radio of US aircrews as an ACRE2 radio (AM, six UHF channels per preset and the guard and rescue frequencies 121.5, 123.1, 243 and 282.8 MHz, 1 W, radio window with its keys and display, ground spike antenna): it talks to ACRE2's AN/PRC-148, AN/PRC-152 and AN/PRC-117F set to AM (#28) by Andx
+
 ## [1.2.0] - 2026-12-09
 
 ### Added

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="wrs">
+    <Package name="prq7">
+        <Key ID="STR_wrs_prq7_Antenna_DisplayName">
+            <English>AN/PRQ-7 Antenna</English>
+            <German>AN/PRQ-7-Antenne</German>
+        </Key>
+        <Key ID="STR_wrs_prq7_DescriptionShort">
+            <English>UHF survival radio (CSEL)</English>
+            <German>UHF-Rettungsfunkgerät (CSEL)</German>
+        </Key>
+        <Key ID="STR_wrs_prq7_DisplayName">
+            <English>AN/PRQ-7</English>
+            <German>AN/PRQ-7</German>
+        </Key>
+    </Package>
+</Project>

@@ -12,6 +12,12 @@ class CfgAcreComponents {
     //   wrs_transmitPower   - transmit power in mW, for its presets
     //   wrs_squelch         - squelch of its presets in dB above sensitivityMin (default 0):
     //                          weaker signals aren't heard
+    //   wrs_presetFrequency - first channel's frequency in its first preset, in MHz (default: the
+    //                          channel plan all VHF FM radios share, see script_component.hpp)
+    //   wrs_presetChannels  - how many channels each preset has on frequencies of its own
+    //   wrs_fixedFrequencies[] - channels after those that are the same in every preset, in MHz
+    //                          (default: none), e.g. the guard frequencies
+    //   wrs_modulation      - "FM" (default) or "AM": ACRE2 only connects radios with the same
     //   wrs_frequencyMin/Max - its band in MHz, for frequencies entered on the FREQ menu page
     //   wrs_volumeIsPower   - 1 if turning the volume to zero switches the radio off
     //   wrs_powerSwitch     - 1 if the volume knob is a power switch instead: a click switches
@@ -25,6 +31,10 @@ class CfgAcreComponents {
         wrs_isRadio = 1;
         wrs_dialog = "";
         wrs_transmitPower = 5000;
+        wrs_presetFrequency = PRESET_BASE_FREQUENCY;
+        wrs_presetChannels = CHANNEL_COUNT;
+        wrs_fixedFrequencies[] = {};
+        wrs_modulation = "FM";
         wrs_frequencyMin = 30;
         wrs_frequencyMax = 512;
         wrs_volumeIsPower = 0;

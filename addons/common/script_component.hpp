@@ -4,11 +4,12 @@
 #include "\z\wrs\addons\main\script_macros.hpp"
 #include "script_radio.hpp"
 
-// Channel plan shared by all radios, so they are in the same net by default: 8 VHF FM
+// Channel plan shared by the VHF FM radios, so they are in the same net by default: 8
 // channels per preset, 0.25 MHz apart. The four presets are 2.5 MHz apart so they don't share
 // frequencies: default 36.000-37.750, default2 38.500-40.250, default3 41.000-42.750, default4
 // 43.500-45.250. All of it lies in every radio's real band (the narrowest is the R-105D's,
-// 36-46.1 MHz).
+// 36-46.1 MHz). A radio for another band sets its own (wrs_presetFrequency, wrs_presetChannels,
+// wrs_fixedFrequencies[] and wrs_modulation, see CfgAcreComponents.hpp) with the same spacings.
 #define CHANNEL_COUNT 8
 #define PRESET_BASE_FREQUENCY 36
 #define PRESET_SPACING 2.5
