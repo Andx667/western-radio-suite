@@ -7,7 +7,7 @@ The AN/PRQ-7 CSEL (Combat Survivor Evader Locator) survival radio, built on `wrs
 - `ACRE_WRS_PRQ7` (`CfgWeapons`, `ACRE_BaseRadio`) with its 512 ID classes, and the ACRE2 component of the same name in `CfgAcreComponents.hpp`. A handheld (`isPackRadio = 0`), mass as ACRE2's handhelds. `wrs_prq7_item` is its ground holder for Eden and Zeus.
 - It has its own channel plan instead of the suite's shared VHF FM one: AM, six channels from 250 MHz that differ per preset (`wrs_presetFrequency`, `wrs_presetChannels`), then 243.000, 282.800, 121.500 and 123.100 MHz in every preset (`wrs_fixedFrequencies[]`). So it doesn't share a net with the suite's other radios, but with ACRE2's AN/PRC-148, AN/PRC-152 and AN/PRC-117F set to the same frequency and AM.
 - Values from the real radio where they are published (`docs/research.md`). The transmit power (1 W) is an assumption, the receiver figures are the AN/PRC-152's.
-- `wrs_prq7_antenna`: its own strap antenna on connector 0, fixed. Gain: ACRE2's data of the AN/PRC-152's whip, which covers 30-512 MHz (the gain files of the manpack and SEM whips end below 100 MHz). ACRE2's ground spike antennas take the radio.
+- `wrs_prq7_antenna`: its own strap antenna on connector 0, fixed. Gain: ACRE2's data of the AN/PRC-152's whip, which covers 30-512 MHz. It is the radio's only antenna: ACRE2's ground spike (VHF30108) is a 30-108 MHz antenna, below all of its channels, and the real radio uses satellites only for data, so it isn't added to the SATCOM antennas of the compat addons either.
 - No rack: it is a survival radio, carried on the body.
 
 ## Radio window
@@ -16,7 +16,7 @@ The AN/PRQ-7 CSEL (Combat Survivor Evader Locator) survival radio, built on `wrs
 
 - Home page: channel, power and RX/TX, the frequency (the volume level for a moment after a change) and AM, and the hint that MAIN opens the menu.
 - Keys (`wrs_keyActions`): MAIN is the menu key, BACK leaves the menu, ENTER confirms (`wrs_enterKey`), the up and down arrows step the channel on the home page and turn the menu pages, VOL + and VOL - turn the volume and stop at the lowest step. PWR is a power switch of its own (`IDC_POWER`). HELP, left, right, IMM and the ZEROIZE flap do nothing.
-- The radio has no number keys, so the CHANNEL, FREQUENCY and TONE pages are left out (`wrs_menuPages[]`): channels are stepped with the arrows, their frequencies come from the preset.
+- The radio has no number keys, so the CHANNEL, FREQUENCY and TONE pages are left out, and ANTENNA because it has only its own antenna (`wrs_menuPages[]`): channels are stepped with the arrows, their frequencies come from the preset.
 
 ## Model
 

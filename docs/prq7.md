@@ -20,11 +20,11 @@ In the radio window:
 | ENTER | On the AUDIO page: switch headset and loudspeaker |
 | VOL + / VOL - (right side) | Volume up / down, not below the lowest step: switch off with PWR |
 
-The home screen shows the channel, the transmit power, RX or TX, the frequency and the modulation (always AM). After the volume is changed, it shows the level (VOL 1 to VOL 5) instead of the frequency for two seconds. The menu pages are AUDIO (headset or loudspeaker), ANTENNA and LINK (transmit power and signal strength).
+The home screen shows the channel, the transmit power, RX or TX, the frequency and the modulation (always AM). After the volume is changed, it shows the level (VOL 1 to VOL 5) instead of the frequency for two seconds. The menu pages are AUDIO (headset or loudspeaker) and LINK (transmit power and signal strength).
 
 The radio has no number keys, so frequencies can't be typed on it. HELP, the left and right arrows, IMM and ZEROIZE do nothing: the satellite messages, GPS and encryption keys they are for don't exist in ACRE2.
 
-Like ACRE2's AN/PRC-152, the radio connects to ACRE2's [ground spike antenna](https://acre2.idi-systems.com/wiki/user/ground-spike-antenna) (VHF30108, with or without its mast): place the antenna, then ACE3 interaction on it > connect your radio. It also connects to the [SATCOM antennas of other mods](index.md#satcom-antennas-from-other-mods).
+The radio has only its own antenna. It doesn't connect to ACRE2's ground spike antenna (VHF30108), which is made for 30-108 MHz, or to the SATCOM antennas of other mods, because the real radio uses satellites only for data.
 
 ## Channels and sides
 

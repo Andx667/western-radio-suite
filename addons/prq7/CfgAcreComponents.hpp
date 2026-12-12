@@ -38,12 +38,14 @@ class CfgAcreComponents {
         wrs_frequencyMax = 300;
         wrs_enterKey = "ENTER";
         // The radio has no number keys, so the pages that need them are left out: its channels are
-        // loaded before the mission on the real radio too. AM has no tone squelch anyway.
-        wrs_menuPages[] = {"home", "audio", "antenna", "link"};
+        // loaded before the mission on the real radio too. AM has no tone squelch anyway. No antenna
+        // page either: it only has its own.
+        wrs_menuPages[] = {"home", "audio", "link"};
     };
 
     // The radio's flexible strap antenna, fixed. Gain: the AN/PRC-152's whip, ACRE2's nearest
-    // handheld antenna with data for 121-300 MHz.
+    // handheld antenna with data for 121-300 MHz. It isn't added to ACRE2's ground spike antenna, a
+    // 30-108 MHz one, or to other mods' SATCOM antennas: the real radio has only data by satellite.
     class GVAR(antenna): ACRE_BaseAntenna {
         name = CSTRING(Antenna_DisplayName);
         shortName = "AN/PRQ-7";
@@ -51,14 +53,5 @@ class CfgAcreComponents {
         height = 0.5;
         binaryGainFile = "\idi\acre\addons\sys_antenna\binary\Thales_100cm_Whip_gain.aba";
         compatibleRadios[] = {QUOTE(RADIO_CLASS)};
-    };
-
-    // ACRE2's ground spike antenna (VHF30108, with or without mast) takes the radio, like ACRE2's
-    // AN/PRC-152: both are TNC like its antenna connector
-    class ACRE_243CM_VHF_TNC: ACRE_BaseAntenna {
-        compatibleRadios[] += {QUOTE(RADIO_CLASS)};
-    };
-    class ACRE_643CM_VHF_TNC: ACRE_BaseAntenna {
-        compatibleRadios[] += {QUOTE(RADIO_CLASS)};
     };
 };

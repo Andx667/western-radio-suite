@@ -15,9 +15,9 @@
 - Barrett PRC-2080+ handheld, 30.2-87.775 MHz, 5 W, with its channel keys, volume knob and display in the radio window
 - SEM 35 Bundeswehr manpack, 30-69.95 MHz, 1 W, tuned with its two frequency knobs, with its power switch and volume knob in the radio window, and the backpack it is carried in
 - AN/PRQ-7 (CSEL) survival radio of US aircrews, 250-258.75 MHz and the guard and rescue frequencies (121.5, 123.1, 243 and 282.8 MHz), AM, 1 W, with its keys and display in the radio window: talks to ACRE2's AN/PRC-148, AN/PRC-152 and AN/PRC-117F set to AM
-- Radio menu: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios; not on the AN/PRQ-7, which has no number keys), antenna and link status
+- Radio menu: channel select, frequency and CTCSS tone per channel (to talk to ACRE2's own radios; not on the AN/PRQ-7, which has no number keys), antenna (not on the AN/PRQ-7) and link status
 - Four presets on separate frequencies, so missions can give each side its own, as ACRE2 does for its radios
-- All radios connect to ACRE2's ground spike antenna and the SATCOM antennas of [AZM-9GU] Satcom for ACRE2 and CTB ACRE UHF SATCOM Antenna
+- All radios except the AN/PRQ-7 connect to ACRE2's ground spike antenna and the SATCOM antennas of [AZM-9GU] Satcom for ACRE2 and CTB ACRE UHF SATCOM Antenna
 - AN/PRC-119F, AN/PRC-150(C) and SEM 35 radio stations to place in Eden or Zeus: the radio standing on the ground, used from outside through ACE3's interaction menu like ACRE2's vehicle racks
 - PRC-2080+ twin vehicle dock to place in Eden or Zeus: players mount their own radios in its two docks, and the model shows which docks hold one
 
