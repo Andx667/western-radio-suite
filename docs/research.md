@@ -43,6 +43,25 @@ Sources: [AN/PRC-150 on Wikipedia](https://en.wikipedia.org/wiki/AN/PRC-150), [P
 
 Sources: [Barrett PRC-2080+ datasheet](https://www.motorolasolutions.com/content/dam/msi/acquisitions/barrett/barrett-prc-2080-plus-tactical-vhf-datasheet-english.pdf), [Army Recognition](https://www.armyrecognition.com/military-products/army/weapons/field-equipment/barrett-prc-2080-tactical-vhf-radio-system-technical-data-sheet-specifications-pictures-video), [Barrett brochure (HSC)](https://www.hscsystem.com/wp-content/uploads/2025/03/PRC-2080_Tactical_VHF_Brochure_English_compressed.pdf).
 
+## AN/PRQ-7 (CSEL, Boeing)
+
+The handheld of the Combat Survivor Evader Locator system, which replaced the AN/PRC-112B and older survival radios. Little of its radio data is published, so some values are assumptions, marked as such.
+
+| | Real radio | In the mod |
+| --- | --- | --- |
+| Voice | VHF and UHF line of sight, to rescue aircraft; six programmable UHF channels and four fixed frequencies | same: six channels per preset, four fixed |
+| Fixed frequencies | 121.5, 243.0 and 282.8 MHz (and 406.025 MHz for the SARSAT beacon); the fourth isn't named. The parts database gives a transmitter range of 121.5-123.1 MHz, so 123.1 MHz, the auxiliary rescue frequency, is assumed | 243.0, 282.8, 121.5 and 123.1 MHz |
+| Programmable channels | receiver range 225-407 MHz; the US military UHF voice band is 225-400 MHz | 250.000-258.750 MHz over the four presets: chosen for the mod, clear of the fixed frequencies |
+| Modulation | not found; AM assumed: the AN/PRC-90 before it is AM on 243 and 282.8 MHz, and military and civil aircraft use AM on these bands | AM |
+| Transmit power | not found | 1 W (assumed, between ACRE2's AN/PRC-343 and its 5 W handhelds) |
+| Receiver | not found | values of ACRE2's AN/PRC-152 |
+| Weight | 31.8 oz (0.9 kg) with battery | |
+| Size | 7.8 × 3.2 × 1.6 in (198 × 81 × 41 mm) | |
+| Controls | keypad (MAIN, BACK, ENTER, arrows, HELP, IMM, PWR), volume keys, push-to-talk button, LCD, speaker-microphone, earphone jack, ZEROIZE | same; HELP, IMM, left, right and ZEROIZE do nothing |
+| Not in ACRE2 | data messages and position by UHF satellite, GPS, SARSAT and line-of-sight beacons, encryption | left out |
+
+Sources: [Navy Training System Plan for the CSEL (2002)](https://www.globalsecurity.org/military/library/policy/navy/ntsp/csel-a_2002.pdf), [ATP 6-02.53 Techniques for Tactical Radio Operations (2020), para 1-46 to 1-48](https://dn720003.ca.archive.org/0/items/arn-20819-atp-6-02x-53-final-web/ARN20819_ATP_6-02x53_FINAL_WEB.pdf), [Olive-Drab: CSEL AN/PRQ-7](https://olive-drab.com/od_electronics_csel_anprq7.php), [Wikipedia: Survival radio](https://en.wikipedia.org/wiki/Survival_radio), [WBParts: NSN 5820-01-499-4473](https://www.wbparts.com/rfq/5820-01-499-4473.html).
+
 ## SEM 35 (Bundeswehr, Standard Elektrik Lorenz)
 
 Where the SEM 35's own figures are missing, the AN/PRC-77, its US counterpart already in ACRE2, stands in until a better source turns up.

@@ -26,7 +26,7 @@ import build_models as bm  # noqa: E402
 
 IMG = os.path.join(bm.ROOT, "img")
 FONT = r"C:\Windows\Fonts\bahnschrift.ttf"
-TITLE, SUBTITLE = "WESTERN RADIO SUITE", "AN/PRC-119F, AN/PRC-150(C), PRC-2080+ and SEM 35 for ACRE2"
+TITLE, SUBTITLE = "WESTERN RADIO SUITE", "SINCGARS, Falcon II, PRC-2080+, SEM 35 and CSEL for ACRE2"
 
 # Scene items -> parts, taken from the model specs
 ITEMS = {
@@ -34,6 +34,7 @@ ITEMS = {
     "prc150": bm.MODELS["prc150"]["parts"],
     "prc2080": bm.MODELS["prc2080"]["parts"],
     "prc2080_handset": [["prc2080_handset", [0, 0, 0], 0]],
+    "prq7": bm.MODELS["prq7"]["parts"],
     # The SEM 35 on the table without its antenna, like the others; its backpack with the radio in
     # it as worn (the antenna standing up)
     "sem35": [["sem35", [0, 0, 0], 0, bm.SEM35_PANEL]],

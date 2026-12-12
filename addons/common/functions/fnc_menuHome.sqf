@@ -50,7 +50,7 @@ createHashMapFromArray [
     ["frequency", _frequency],
     // A mechanical readout (SEM 35): MHz, comma and two figures, and no volume level
     ["readout", ((_channelData getVariable ["frequencyRX", 0]) toFixed 2) splitString "." joinString ","],
-    ["modulation", "FM"],
+    ["modulation", _channelData getVariable ["modulation", "FM"]],
     ["rxtx", ["RX", "TX"] select _transmitting],
     // The radio's number from its ACRE2 ID ("acre_wrs_prc119f_id_3" -> "03")
     ["own", (["", "0"] select (count ((_radioId splitString "_") select -1) < 2)) + ((_radioId splitString "_") select -1)],

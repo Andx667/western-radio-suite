@@ -2,8 +2,8 @@
 /*
  * Author: Andx
  * FREQ page of the radio menu: type the current channel's new frequency as five digits (MHz with
- * three decimals, e.g. 45500 for 45.500: every radio of the mod is below 100 MHz) and confirm with
- * the enter key. It must lie in the radio's band (wrs_frequencyMin/Max) and in 25 kHz steps, as on
+ * three decimals, e.g. 45500 for 45.500: every radio with this page is below 100 MHz) and confirm
+ * with the enter key. It must lie in the radio's band (wrs_frequencyMin/Max) and in 25 kHz steps, as on
  * the real radios. The change is the radio's "frequencies" state, synced to every machine and
  * applied to the channel's data by applyChannelSettings, for TX and RX alike. Clear deletes the
  * last digit. See menuHome for the events.

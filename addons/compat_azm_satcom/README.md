@@ -1,6 +1,6 @@
 # wrs_compat_azm_satcom
 
-Lets all WRS radios connect to the SatCom antenna of [[AZM-9GU] Satcom for ACRE2](https://steamcommunity.com/sharedfiles/filedetails/?id=3670774478) (`azm_satcom`). Loaded only with that mod (`skipWhenMissingDependencies`).
+Lets the WRS radios except the AN/PRQ-7 (its real one uses satellites only for data) connect to the SatCom antenna of [[AZM-9GU] Satcom for ACRE2](https://steamcommunity.com/sharedfiles/filedetails/?id=3670774478) (`azm_satcom`). Loaded only with that mod (`skipWhenMissingDependencies`).
 
 ## How it works
 

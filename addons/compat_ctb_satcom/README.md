@@ -1,6 +1,6 @@
 # wrs_compat_ctb_satcom
 
-Lets all WRS radios connect to [CTB ACRE UHF SATCOM Antenna](https://steamcommunity.com/sharedfiles/filedetails/?id=3733192126) (`ctb_satcom`). Loaded only with that mod (`skipWhenMissingDependencies`).
+Lets the WRS radios except the AN/PRQ-7 (its real one uses satellites only for data) connect to [CTB ACRE UHF SATCOM Antenna](https://steamcommunity.com/sharedfiles/filedetails/?id=3733192126) (`ctb_satcom`). Loaded only with that mod (`skipWhenMissingDependencies`).
 
 ## How it works
 

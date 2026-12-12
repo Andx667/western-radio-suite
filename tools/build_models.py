@@ -46,6 +46,7 @@ TEXTURE_SETS = {
     "wrs_prc2080_panel": ("prc2080", "prc2080_panel"),
     "wrs_prc2080_metal": ("prc2080", "prc2080_metal", 1024),
     "wrs_prc2080_station": ("prc2080", "prc2080_station"),
+    "wrs_prq7": ("prq7", "prq7_main"),
     "wrs_sem35": ("sem35", "sem35_main"),
     "wrs_sem35_backpack": ("sem35", "sem35_backpack"),
 }
@@ -135,6 +136,12 @@ PRC2080_HANDSET = ["prc2080_handset", [-0.0805, 0.11, -0.103], 0, ["body_shaft",
 # -0.0866, floor at z 0.0418), top panel to the front where the download's panel was. Without battery
 # and latch: the radio with them (248 mm) would reach out of the dock's back.
 DOCK_BAYS = (0.1354, -0.0866)
+
+# AN/PRQ-7 (CSEL): each key is an object of its own. The radio window shows the radio without its
+# battery and the strap antenna folded round it: they have no controls and would shrink the display
+# by a third.
+PRQ7_RADIO = ["body", "display", "key_", "volume_panel", "side_panel", "speaker", "zeroize_flap", "screws",
+              "audio_connectors", "antenna_connector"]
 
 # SEM 35: the panel is the top face, front (handset side) +Y. The power switch (AUS / 24V / EB) is
 # modelled between AUS and 24V: frame 0 turned to AUS, 1 to 24V; EB isn't used. The two wing knobs
@@ -259,6 +266,26 @@ MODELS = {
         "selections": {"radio_1": [1], "radio_2": [2]},
         "hull": [[[-0.27, -0.139, 0.0], [0.27, 0.141, 0.298]]],
         "icon": False,
+    },
+    # 31.8 oz with battery (Navy training plan)
+    "prq7": {
+        "component": "prq7",
+        "materials": {"prq7_main": "wrs_prq7"},
+        "mass": 0.9,
+        "parts": [["prq7", [0, 0, 0], 0]],
+        # The source has 3.3k faces: LOD 1 is the full mesh
+        "lods": [[1, 1.0], [2, 0.5], [4, 0.25], [8, 0.12]],
+        "hull": [[[-0.0385, -0.019, 0.005], [0.0385, 0.023, 0.2]]],
+        "gui": {
+            "parts": [["prq7", [0, 0, 0], 0, PRQ7_RADIO]],
+            # Turned a little, so the volume keys on the right side show
+            "view": [-0.45, 1, 0],
+            "light": [-0.1, 1, 0.6],
+            "knobs": {},
+            "keys": {f"key_{key}": [[key]] for key in
+                     ("help", "up", "main", "left", "down", "right", "back", "enter", "imm", "volup", "voldown")},
+            "buttons": {"display": ["display"], "power": ["key_pwr"]},
+        },
     },
     # 8.5 kg (radiomuseum.org)
     "sem35": {

@@ -90,6 +90,21 @@ RADIOS = {
             ["right", 1.14, "▲ / ▼", "Like CHAN ▲ / ▼", "key:hdown"],
         ],
     },
+    "prq7": {
+        "scale": 0.75,
+        "values": {"power": "1W", "channel2": "01", "frequency": "250.000", "rxtx": "RX", "modulation": "AM"},
+        "knobs": [],
+        "labels": [
+            ["left", "display", "Display", "Home screen and menu pages", [0.34, 0.273]],
+            ["left", "key:left", "HELP, ◄, ►, IMM", "Nothing (not in ACRE2)", "key:left"],
+            ["left", "key:back", "BACK", "Back to the home screen", "key:back"],
+            ["left", "power", "PWR", "Click: on or off", "power"],
+            ["right", "key:volup", "VOL + / VOL -", "Volume up / down", "key:volup"],
+            ["right", "key:main", "MAIN", "Menu, next page", "key:main"],
+            ["right", "key:down", "▲ / ▼", "Home: next / previous channel;\nmenu: previous / next page", "key:down"],
+            ["right", "key:enter", "ENTER", "Switch headset / loudspeaker", "key:enter"],
+        ],
+    },
     "sem35": {
         "scale": 1.0,
         "values": {"readout": "36,00"},
