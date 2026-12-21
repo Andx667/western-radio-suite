@@ -28,13 +28,15 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
     wrs_keys[] = GUI_KEYS;
     // As on the real ASIP: MENU steps through the menu pages and back home, and deletes the last
     // typed digit while something is typed (the key is MENU and CLR); FREQ opens the frequency
-    // page, STO stores what was typed, the number keys type. The other keys' functions (COMSEC,
+    // page, BATT the battery page, STO stores what was typed, the number keys type. The other keys' functions (COMSEC,
     // hopping, GPS, data) aren't in ACRE2. See common's menuKey.
+    // The battery box is on the back and doesn't show: its button puts the fullest spare in
+    wrs_batteryButton = "swap";
     wrs_keyActions[] = {
         {"1", "", "1"}, {"2", "", "2"}, {"3", "", "3"}, {"freq", "frequency", ""},
         {"4", "", "4"}, {"5", "", "5"}, {"6", "", "6"}, {"erf", "", ""},
         {"7", "", "7"}, {"8", "", "8"}, {"9", "", "9"}, {"time", "", ""},
-        {"menu", "menuClear", ""}, {"0", "", "0"}, {"sto", "enter", ""}, {"batt", "", ""}
+        {"menu", "menuClear", ""}, {"0", "", "0"}, {"sto", "enter", ""}, {"batt", "battery", ""}
     };
     class controlsBackground {
         class Radio: RscPicture {
@@ -98,6 +100,17 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
             w = QUOTE(GUI_VOLUME_W * BOX_W);
             h = QUOTE(GUI_VOLUME_H * BOX_H);
             onMouseButtonUp = QUOTE([ARR_2('volume',_this select 1)] call EFUNC(common,onKnob));
+        };
+
+        // The slot under the function switch: puts the fullest spare battery in
+        // (common's onBattery)
+        class BatteryButton: EGVAR(common,Knob) {
+            idc = IDC_BATTERY;
+            x = QUOTE(BOX_X + 0.16 * BOX_W);
+            y = QUOTE(BOX_Y + 0.785 * BOX_H);
+            w = QUOTE(0.37 * BOX_W);
+            h = QUOTE(0.06 * BOX_H);
+            onMouseButtonUp = QUOTE(_this call EFUNC(common,onBattery));
         };
     };
 };

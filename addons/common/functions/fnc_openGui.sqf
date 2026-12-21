@@ -27,12 +27,14 @@ private _guiConfig = [_radioId] call FUNC(getRadioConfig);
 GVAR(currentRadioId) = _radioId;
 GVAR(currentGuiConfig) = _guiConfig;
 GVAR(menuOrder) = getArray (_guiConfig >> "wrs_menuPages");
+// The BAT page only for radios with a battery
+if (getText (_guiConfig >> "wrs_battery") == "") then {GVAR(menuOrder) = GVAR(menuOrder) - ["battery"]};
 GVAR(menuPage) = "home";
 GVAR(menuInput) = "";
 GVAR(menuMessage) = "";
 GVAR(lcdControls) = [];
 createDialog getText (_guiConfig >> "wrs_dialog");
-// Keep the LCD current (reception, transmission) while the dialog is open
+// Keep the LCD current (reception, transmission, battery) while the dialog is open
 [{
     if (isNull findDisplay IDD_RADIO) exitWith {[_this select 1] call CBA_fnc_removePerFrameHandler};
     [] call FUNC(renderGui);

@@ -24,6 +24,11 @@ class CfgAcreComponents {
         };
 
         wrs_dialog = QGVAR(RadioDialog);
+        wrs_battery = QGVAR(battery);
+        // Battery life in hours while switched on (over 450 h claimed (StrategyPage 2013) for a mostly idle survival radio: the setting's maximum);
+        // transmitting drains this many times faster
+        wrs_batteryLife = 48;
+        wrs_batteryTransmitFactor = 5;
         // Not published: an assumption, see docs/research.md
         wrs_transmitPower = 1000;
         // Six programmed voice channels per preset, 250.000-258.750 MHz over the four presets: clear
@@ -37,10 +42,12 @@ class CfgAcreComponents {
         wrs_frequencyMin = 121.5;
         wrs_frequencyMax = 300;
         wrs_enterKey = "ENTER";
+        // The battery's frames (common's changeBattery)
+        wrs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
         // The radio has no number keys, so the pages that need them are left out: its channels are
         // loaded before the mission on the real radio too. AM has no tone squelch anyway. No antenna
         // page either: it only has its own.
-        wrs_menuPages[] = {"home", "audio", "link"};
+        wrs_menuPages[] = {"home", "audio", "battery", "link"};
     };
 
     // The radio's flexible strap antenna, fixed. Gain: the AN/PRC-152's whip, ACRE2's nearest

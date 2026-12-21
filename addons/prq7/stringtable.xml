@@ -5,6 +5,14 @@
             <English>AN/PRQ-7 Antenna</English>
             <German>AN/PRQ-7-Antenne</German>
         </Key>
+        <Key ID="STR_wrs_prq7_Battery_DescriptionShort">
+            <English>Battery for the AN/PRQ-7</English>
+            <German>Akku für das AN/PRQ-7</German>
+        </Key>
+        <Key ID="STR_wrs_prq7_Battery_DisplayName">
+            <English>AN/PRQ-7 Battery</English>
+            <German>AN/PRQ-7-Akku</German>
+        </Key>
         <Key ID="STR_wrs_prq7_DescriptionShort">
             <English>UHF survival radio (CSEL)</English>
             <German>UHF-Rettungsfunkgerät (CSEL)</German>

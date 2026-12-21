@@ -21,7 +21,7 @@
 
 __Requires__ [CBA_A3](https://github.com/CBATeam/CBA_A3) and [ACRE2](https://github.com/IDI-Systems/acre2). [ACE3](https://github.com/acemod/ACE3) is optional: ACRE2 uses it for the ground spike antenna's interaction and the radio stations' racks.
 
-__Western Radio Suite__ (WRS) adds western military radios to ACRE2 that ACRE2 doesn't have: the AN/PRC-119F SINCGARS, AN/PRC-150(C) Falcon II and Bundeswehr SEM 35 manpacks, the Barrett PRC-2080+ handheld and the AN/PRQ-7 CSEL survival radio. It works with ACRE2's own features and doesn't add new ones.
+__Western Radio Suite__ (WRS) adds western military radios to ACRE2 that ACRE2 doesn't have: the AN/PRC-119F SINCGARS, AN/PRC-150(C) Falcon II and Bundeswehr SEM 35 manpacks, the Barrett PRC-2080+ handheld and the AN/PRQ-7 CSEL survival radio. It works with ACRE2's own features, plus optional batteries (off by default).
 
 The project is entirely __open-source__ and any contributions are welcome.
 

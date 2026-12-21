@@ -49,6 +49,11 @@ TEXTURE_SETS = {
     "wrs_prq7": ("prq7", "prq7_main"),
     "wrs_sem35": ("sem35", "sem35_main"),
     "wrs_sem35_backpack": ("sem35", "sem35_backpack"),
+    # Stand-in battery packs (assets/entities/<radio>_battery.blend), plain colours
+    "wrs_prc119f_battery": ("prc119f", "#(argb,8,8,3)color(0.16,0.18,0.1,1,CO)"),
+    "wrs_prc150_battery": ("prc150", "#(argb,8,8,3)color(0.16,0.18,0.1,1,CO)"),
+    "wrs_sem35_battery": ("sem35", "#(argb,8,8,3)color(0.1,0.12,0.09,1,CO)"),
+    "wrs_battery_contacts": ("prc119f", "#(argb,8,8,3)color(0.12,0.12,0.12,1,CO)"),
 }
 # Textures are at most this size (the 4096 sources would make the mod much bigger for detail
 # nobody sees on a radio)
@@ -137,9 +142,10 @@ PRC2080_HANDSET = ["prc2080_handset", [-0.0805, 0.11, -0.103], 0, ["body_shaft",
 # and latch: the radio with them (248 mm) would reach out of the dock's back.
 DOCK_BAYS = (0.1354, -0.0866)
 
-# AN/PRQ-7 (CSEL): each key is an object of its own. The radio window shows the radio without its
-# battery and the strap antenna folded round it: they have no controls and would shrink the display
-# by a third.
+# AN/PRQ-7 (CSEL): each key is an object of its own. The radio window shows the radio without the
+# strap antenna folded round it (no controls). The battery under the radio is a hidden part that
+# slides off when it is swapped (common's changeBattery); it shrinks the radio in the window by a
+# third, the price of a battery that shows.
 PRQ7_RADIO = ["body", "display", "key_", "volume_panel", "side_panel", "speaker", "zeroize_flap", "screws",
               "audio_connectors", "antenna_connector"]
 
@@ -191,6 +197,16 @@ MODELS = {
         "recenter": True,
         "icon": False,
     },
+    # Stand-in BA-5590/U (12.7 x 6.2 x 11.2 cm, about 1 kg): the radio's battery box isn't a part
+    # of its model
+    "prc119f_battery": {
+        "component": "prc119f",
+        "materials": {"prc119f_battery": "wrs_prc119f_battery", "prc119f_battery_contacts": "wrs_battery_contacts"},
+        "mass": 1.0,
+        "parts": [["prc119f_battery", [0, 0, 0], 0]],
+        "recenter": True,
+        "icon_view": [0.6, 1, 0.8],
+    },
     # 4.7 kg without batteries (PRC-150 operation manual)
     "prc150": {
         "component": "prc150",
@@ -222,6 +238,16 @@ MODELS = {
         "parts": [["prc150", [0, 0, 0], [90, 0, 0], [*PRC150_PANEL, "handles"]]],
         "recenter": True,
         "icon": False,
+    },
+    # Stand-in BB-590/U (the size of a BA-5590/U, about 1.5 kg): the battery box on the radio's back
+    # isn't a part of its model
+    "prc150_battery": {
+        "component": "prc150",
+        "materials": {"prc150_battery": "wrs_prc150_battery", "prc150_battery_contacts": "wrs_battery_contacts"},
+        "mass": 1.5,
+        "parts": [["prc150_battery", [0, 0, 0], 0]],
+        "recenter": True,
+        "icon_view": [0.6, 1, 0.8],
     },
     # 1.3 kg with battery (Barrett PRC-2080+ datasheet)
     "prc2080": {
@@ -267,6 +293,15 @@ MODELS = {
         "hull": [[[-0.27, -0.139, 0.0], [0.27, 0.141, 0.298]]],
         "icon": False,
     },
+    # The PRC-2080+'s battery, a separate part of the model
+    "prc2080_battery": {
+        "component": "prc2080",
+        "materials": {"prc2080_body": "wrs_prc2080_body", "prc2080_panel": "wrs_prc2080_panel",
+                      "prc2080_metal": "wrs_prc2080_metal"},
+        "mass": 0.4,
+        "parts": [["prc2080", [0, 0, 0], 0, ["battery"]]],
+        "recenter": True,
+    },
     # 31.8 oz with battery (Navy training plan)
     "prq7": {
         "component": "prq7",
@@ -277,15 +312,27 @@ MODELS = {
         "lods": [[1, 1.0], [2, 0.5], [4, 0.25], [8, 0.12]],
         "hull": [[[-0.0385, -0.019, 0.005], [0.0385, 0.023, 0.2]]],
         "gui": {
-            "parts": [["prq7", [0, 0, 0], 0, PRQ7_RADIO]],
+            "parts": [["prq7", [0, 0, 0], 0, [*PRQ7_RADIO, "battery"]]],
             # Turned a little, so the volume keys on the right side show
             "view": [-0.45, 1, 0],
             "light": [-0.1, 1, 0.6],
-            "knobs": {},
+            "knobs": {
+                # The battery slides down off the radio when it is swapped (common's changeBattery)
+                "battery": {"objects": ["battery"], "hidden": True,
+                            "offsets": [[0, 0, -0.03 * i / 11] for i in range(12)], "frame_size": [512, 512]},
+            },
             "keys": {f"key_{key}": [[key]] for key in
                      ("help", "up", "main", "left", "down", "right", "back", "enter", "imm", "volup", "voldown")},
             "buttons": {"display": ["display"], "power": ["key_pwr"]},
         },
+    },
+    # The AN/PRQ-7's battery with its clip, a separate part of the model
+    "prq7_battery": {
+        "component": "prq7",
+        "materials": {"prq7_main": "wrs_prq7"},
+        "mass": 0.25,
+        "parts": [["prq7", [0, 0, 0], 0, ["battery"]]],
+        "recenter": True,
     },
     # 8.5 kg (radiomuseum.org)
     "sem35": {
@@ -310,6 +357,15 @@ MODELS = {
             },
             "buttons": {"display": ["display"]},
         },
+    },
+    # Stand-in battery box for twelve D cells, as wide and deep as the radio: not a part of its model
+    "sem35_battery": {
+        "component": "sem35",
+        "materials": {"sem35_battery": "wrs_sem35_battery", "sem35_battery_contacts": "wrs_battery_contacts"},
+        "mass": 2.0,
+        "parts": [["sem35_battery", [0, 0, 0], 0]],
+        "recenter": True,
+        "icon_view": [0.6, 1, 0.8],
     },
     # The SEM 35 backpack, worn, with the radio in it; the backpack alone weighs about 1.5 kg
     "sem35_backpack": {

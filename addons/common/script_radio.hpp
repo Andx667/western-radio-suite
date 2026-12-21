@@ -33,6 +33,11 @@
 // the shade that briefly darkens a pressed key
 #define IDC_KEYS 204
 #define IDC_KEY_PRESSED 304
+// Invisible button for the battery (onBattery): take it out or put one in, see wrs_batteryButton
+#define IDC_BATTERY 207
+// Battery picture, for a battery that shows in the window (AN/PRQ-7): its frames slide the battery
+// off when it is swapped (changeBattery)
+#define IDC_BATTERY_PICTURE 307
 
 // LCD controls are placed in fractions of the display region. A dialog defines LCD_BOX_X/Y/W/H
 // (its picture box) and LCD_DISPLAY_X/Y/W/H (the display region from its gui_layout.hpp) and

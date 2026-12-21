@@ -27,6 +27,11 @@ class CfgAcreComponents {
         };
 
         wrs_dialog = QGVAR(RadioDialog);
+        wrs_battery = QGVAR(battery);
+        // Battery life in hours while switched on (BA-5590/U: about 10-30 h by RT version and use (TM 11-5820-890-10-8));
+        // transmitting drains this many times faster
+        wrs_batteryLife = 24;
+        wrs_batteryTransmitFactor = 5;
         wrs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
         wrs_transmitPower = 5000;
         wrs_frequencyMin = 30;
@@ -34,7 +39,7 @@ class CfgAcreComponents {
         // The function switch (FCTN) is the volume knob's control: off or on (SQ ON). The volume
         // is set on the menu's VOLUME page, as on the ASIP
         wrs_powerSwitch = 1;
-        wrs_menuPages[] = {"home", "channel", "frequency", "tone", "volume", "audio", "antenna", "link"};
+        wrs_menuPages[] = {"home", "channel", "frequency", "tone", "volume", "audio", "antenna", "battery", "link"};
         wrs_enterKey = "STO";
     };
 

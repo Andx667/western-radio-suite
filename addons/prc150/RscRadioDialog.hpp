@@ -50,6 +50,8 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         {"4", "", "4"}, {"5", "", "5"}, {"6", "", "6"}, {"clr", "clear", ""},
         {"7", "", "7"}, {"8", "", "8"}, {"9", "", "9"}, {"ent", "enter", ""}
     };
+    // The battery doesn't show in the window: its button puts the fullest spare in
+    wrs_batteryButton = "swap";
     class controlsBackground {
         class Radio: RscPicture {
             idc = -1;
@@ -113,6 +115,17 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
             idc = IDC_CHANNEL;
             REGION(GUI_CHANNEL_X,GUI_CHANNEL_Y,GUI_CHANNEL_W,GUI_CHANNEL_H);
             onMouseButtonUp = QUOTE((['channel'] + _this) call EFUNC(common,onRocker));
+        };
+
+        // The strip under the front panel: puts the fullest spare battery in
+        // (common's onBattery)
+        class BatteryButton: EGVAR(common,Knob) {
+            idc = IDC_BATTERY;
+            x = QUOTE(WIDE_BOX_X + 0.15 * WIDE_BOX_W);
+            y = QUOTE(WIDE_BOX_Y + 0.875 * WIDE_BOX_H);
+            w = QUOTE(0.7 * WIDE_BOX_W);
+            h = QUOTE(0.065 * WIDE_BOX_H);
+            onMouseButtonUp = QUOTE(_this call EFUNC(common,onBattery));
         };
     };
 };

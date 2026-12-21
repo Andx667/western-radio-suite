@@ -18,11 +18,12 @@ In the radio window:
 | FREQ | Open the frequency page |
 | STO | Store: confirm a typed channel, frequency or tone, or switch headset and loudspeaker |
 | Number keys (1-9, LOAD 0) | Type digits on the menu pages |
-| ERF OFST, TIME, BATT CALL | Nothing (their functions aren't in ACRE2) |
+| BATT CALL | Open the BATTERY page |
+| ERF OFST, TIME | Nothing (their functions aren't in ACRE2) |
 
 Like on the real ASIP, the volume is set in the menu: on the VOLUME page, type a level from 1 to 5 and press STO.
 
-The home screen shows, under the labels printed above the display, the transmit power (PWR), the mode (always SC, single channel), the channel (CHAN) and COMSEC (always PT, plain text), and below them the frequency and RX or TX. MENU opens the menu and steps through its pages: CHANNEL (type a channel, STO), FREQUENCY (type a frequency as five digits in 25 kHz steps, e.g. 45500 for 45.500 MHz, STO), TONE (CTCSS tone), VOLUME (type a level 1-5, STO), AUDIO (headset or loudspeaker), ANTENNA and LINK (transmit power and signal strength).
+The home screen shows, under the labels printed above the display, the transmit power (PWR), the mode (always SC, single channel), the channel (CHAN) and COMSEC (always PT, plain text), and below them the frequency and RX or TX. MENU opens the menu and steps through its pages: CHANNEL (type a channel, STO), FREQUENCY (type a frequency as five digits in 25 kHz steps, e.g. 45500 for 45.500 MHz, STO), TONE (CTCSS tone), VOLUME (type a level 1-5, STO), AUDIO (headset or loudspeaker), ANTENNA, BATTERY (charge and time left, with [batteries](index.md#batteries) on) and LINK (transmit power and signal strength).
 
 Like ACRE2's AN/PRC-117F, the radio connects to ACRE2's [ground spike antenna](https://acre2.idi-systems.com/wiki/user/ground-spike-antenna) (VHF30108, with or without its mast): place the antenna, then ACE3 interaction on it > connect your radio. It then transmits and receives from the antenna, higher up and with its gain; the ANTENNA page shows it. It also connects to the [SATCOM antennas of other mods](index.md#satcom-antennas-from-other-mods).
 
@@ -84,7 +85,7 @@ The presets have no CTCSS tone. ACRE2's own radios send and require 250.3 Hz by 
 | 1 mW, 100 mW or 5 W; 50 W with the vehicle amplifier | Always 5 W when carried; 50 W in the station or a vehicle rack |
 | Single channel or frequency hopping (SC, FH, FH-M) | Single channel only |
 | COMSEC (embedded encryption) | No encryption |
-| Built-in battery | No battery: it never runs empty |
+| Battery (BA-5590/U, about 10-30 hours) | With [batteries](index.md#batteries) on: a battery lasting 24 hours (setting), swapped with the strip below the function switch or with ACE3; without, it never runs empty |
 | Function switch: Z/OFF, STBY, TST, LD, SQ ON, SQ OFF, RXMT, REM | OFF and SQ ON |
 | Volume, power, mode and channel in the menu | Channel, frequency and volume in the menu, power fixed |
 
@@ -95,6 +96,7 @@ The receiver's sensitivity isn't published; it uses the values of ACRE2's AN/PRC
 | Item | Classname | Use |
 | --- | --- | --- |
 | AN/PRC-119F | `ACRE_WRS_PRC119F` | Inventory item (backpack), e.g. `player addItemToBackpack "ACRE_WRS_PRC119F"` |
+| AN/PRC-119F Battery | `wrs_prc119f_battery` | Battery item (magazine, round count = charge in percent), e.g. `player addMagazine "wrs_prc119f_battery"` |
 | AN/PRC-119F (on the ground) | `wrs_prc119f_item` | Eden and Zeus: *Equipment > Inventory Items*. The radio lying on the ground, to be picked up. |
 | AN/PRC-119F Radio Station | `wrs_prc119f_station` | Eden and Zeus: *Things > Electronics*. The station with its radio mounted. |
 | AN/PRC-119F rack | `ACRE_WRS_PRC119F_RACK` | ACRE2 rack component holding an AN/PRC-119F, for vehicle configs (`AcreRacks`) and `acre_api_fnc_addRackToVehicle` |

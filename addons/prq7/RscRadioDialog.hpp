@@ -43,6 +43,9 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         {"up", "up", ""}, {"down", "down", ""},
         {"volup", "volumeUp", ""}, {"voldown", "volumeDown", ""}
     };
+    // The battery under the radio shows, and slides off when it is swapped
+    wrs_batteryFrames = GUI_BATTERY_FRAMES;
+    wrs_batteryButton = "slot";
     class controlsBackground {
         class Radio: RscPicture {
             idc = -1;
@@ -51,6 +54,13 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
             y = QUOTE(BOX_Y);
             w = QUOTE(BOX_W);
             h = QUOTE(BOX_H);
+        };
+        // The background has no battery: this picture shows it, and its frames slide it off when
+        // it is swapped (common's changeBattery). Its region reaches below the background.
+        class Battery: RscPicture {
+            idc = IDC_BATTERY_PICTURE;
+            text = QPATHTOF(data\ui\knobs\battery_0_ca.paa);
+            REGION(GUI_BATTERY_X,GUI_BATTERY_Y,GUI_BATTERY_W,GUI_BATTERY_H);
         };
     };
 
@@ -90,6 +100,14 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
             idc = IDC_POWER;
             REGION(GUI_POWER_X,GUI_POWER_Y,GUI_POWER_W,GUI_POWER_H);
             onMouseButtonUp = QUOTE([ARR_2('power',_this select 1)] call EFUNC(common,onKnob));
+        };
+
+        // Click the battery to take it out, or the empty slot to put the fullest spare in
+        // (common's onBattery)
+        class BatteryButton: EGVAR(common,Knob) {
+            idc = IDC_BATTERY;
+            REGION(GUI_BATTERY_VISIBLE_X,GUI_BATTERY_VISIBLE_Y,GUI_BATTERY_VISIBLE_W,GUI_BATTERY_VISIBLE_H);
+            onMouseButtonUp = QUOTE(_this call EFUNC(common,onBattery));
         };
     };
 };

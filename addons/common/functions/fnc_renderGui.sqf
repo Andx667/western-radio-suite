@@ -2,7 +2,7 @@
 /*
  * Author: Andx
  * Updates the radio dialog: LCD (layout and fields of the current menu page, see menuHome), knob
- * positions and knob tooltips.
+ * positions, knob tooltips, and the battery picture and its button.
  *
  * Arguments:
  * 0: Radio dialog <DISPLAY> (default: the open radio dialog)
@@ -66,6 +66,28 @@ if (_on) then {
 (_display displayCtrl IDC_CHANNEL) ctrlSetTooltip format ["%1: %2", localize "STR_ACRE_sys_radio_ui_CurrentChannel", _channel + 1];
 (_display displayCtrl IDC_POWER) ctrlSetTooltip localize (["STR_ACRE_sys_radio_ui_Radiooff", LSTRING(RadioOn)] select _on);
 (_display displayCtrl IDC_VOLUME) ctrlSetTooltip format ["%1: %2%3", localize "STR_ACRE_sys_radio_ui_CurrentVolume", round (_volume * 100), "%"];
+// Battery picture (a battery that shows, the AN/PRQ-7's): shown while a battery is in; changeBattery
+// runs it while animating. The battery button (onBattery) takes the battery out or puts the
+// fullest carried one in.
+private _batteryButton = _display displayCtrl IDC_BATTERY;
+if (!isNull _batteryButton) then {
+    private _charge = [_radioId, "getState", "batteryCharge"] call acre_sys_data_fnc_dataEvent;
+    if !(GVAR(batteryAnimating)) then {
+        (_display displayCtrl IDC_BATTERY_PICTURE) ctrlShow (_charge >= 0);
+    };
+    private _clickable = GVAR(batteries) && {_radioId in ([player] call FUNC(getCarriedRadios))};
+    _batteryButton ctrlShow _clickable;
+    if (!_clickable) exitWith {};
+    private _battery = getText (([_radioId] call FUNC(getRadioConfig)) >> "wrs_battery");
+    private _counts = ((magazinesAmmo player) select {(_x select 0) == _battery}) apply {_x select 1};
+    private _slot = getText (configFile >> getText (GVAR(currentGuiConfig) >> "wrs_dialog") >> "wrs_batteryButton") == "slot";
+    _batteryButton ctrlSetTooltip (switch (true) do {
+        case (_slot && {_charge >= 0}): {format [LLSTRING(RemoveBattery), floor (_charge * 100), "%"]};
+        case (_counts isEqualTo []): {LLSTRING(NoSpareBattery)};
+        case (_charge >= 0): {format [LLSTRING(SwapBattery), selectMax _counts, "%"]};
+        default {format [LLSTRING(InsertBattery), selectMax _counts, "%"]};
+    });
+};
 // Frequency knobs (radios tuned by knobs): the MHz knob's picture repeats every 10 MHz, the step
 // knob's has one per step after the comma
 private _frequency = ([_radioId, "getCurrentChannelData"] call acre_sys_data_fnc_dataEvent) getVariable ["frequencyRX", 0];

@@ -93,16 +93,17 @@ RADIOS = {
     "prq7": {
         "scale": 0.75,
         "values": {"power": "1W", "channel2": "01", "frequency": "250.000", "rxtx": "RX", "modulation": "AM"},
-        "knobs": [],
+        "knobs": [("battery", "battery_0")],
         "labels": [
-            ["left", "display", "Display", "Home screen and menu pages", [0.34, 0.273]],
+            ["left", "display", "Display", "Home screen and menu pages", [0.385, 0.18]],
             ["left", "key:left", "HELP, ◄, ►, IMM", "Nothing (not in ACRE2)", "key:left"],
             ["left", "key:back", "BACK", "Back to the home screen", "key:back"],
             ["left", "power", "PWR", "Click: on or off", "power"],
             ["right", "key:volup", "VOL + / VOL -", "Volume up / down", "key:volup"],
             ["right", "key:main", "MAIN", "Menu, next page", "key:main"],
-            ["right", "key:down", "▲ / ▼", "Home: next / previous channel;\nmenu: previous / next page", "key:down"],
-            ["right", "key:enter", "ENTER", "Switch headset / loudspeaker", "key:enter"],
+            ["right", 0.48, "▲ / ▼", "Home: next / previous channel;\nmenu: previous / next page", "key:down"],
+            ["right", 0.6, "ENTER", "Switch headset / loudspeaker", "key:enter"],
+            ["right", "battery_visible", "Battery", "Click to take it out; click the\nempty slot to put in a spare", "battery_visible"],
         ],
     },
     "sem35": {
@@ -252,13 +253,18 @@ def window_picture(name, spec, font, tmp):
     regions, keys = macros(os.path.join(addon, "gui_layout.hpp"))
     region = {r[4:-2].lower() for r in regions if r.startswith("GUI_") and r.endswith("_X")}
     region = {r: [regions[f"GUI_{r.upper()}_{a}"] for a in "XYWH"] for r in region}
-    canvas = to_png(os.path.join(ui, f"wrs_{name}_gui_ca.paa"), os.path.join(tmp, "gui.png"))
-    size = canvas.size
+    picture = to_png(os.path.join(ui, f"wrs_{name}_gui_ca.paa"), os.path.join(tmp, "gui.png"))
+    size = picture.size
+    # A battery's region reaches below the picture (for its slide), so the layers go on a taller
+    # canvas, cut back to the picture afterwards
+    canvas = Image.new("RGBA", (size[0], round(size[1] * 1.25)), (0, 0, 0, 0))
+    canvas.alpha_composite(picture)
     for key, frame in spec["knobs"]:
         x, y, w, h = region[key]
         layer = to_png(os.path.join(ui, "knobs", f"{frame}_ca.paa"), os.path.join(tmp, frame + ".png"))
         layer = layer.resize((round(w * size[0]), round(h * size[1])), Image.LANCZOS)
         canvas.alpha_composite(layer, (round(x * size[0]), round(y * size[1])))
+    canvas = canvas.crop((0, 0) + size)
     draw_lcd(canvas, font, os.path.join(addon, "RscRadioDialog.hpp"), region["display"], spec["values"])
     if "keypad" in region:
         kx, ky, kw, kh = region["keypad"]

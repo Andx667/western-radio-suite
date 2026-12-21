@@ -1,6 +1,6 @@
 # Western Radio Suite
 
-**Western Radio Suite** (WRS) adds western military radios to ACRE2 that ACRE2 doesn't have: the AN/PRC-119F SINCGARS, AN/PRC-150(C) Falcon II and Bundeswehr SEM 35 manpacks, the Barrett PRC-2080+ handheld and the AN/PRQ-7 CSEL survival radio. It works with ACRE2's own features and doesn't add new ones.
+**Western Radio Suite** (WRS) adds western military radios to ACRE2 that ACRE2 doesn't have: the AN/PRC-119F SINCGARS, AN/PRC-150(C) Falcon II and Bundeswehr SEM 35 manpacks, the Barrett PRC-2080+ handheld and the AN/PRQ-7 CSEL survival radio. It works with ACRE2's own features, plus optional batteries (off by default).
 
 # Requirements
 
@@ -19,6 +19,7 @@
 - Four presets on separate frequencies, so missions can give each side its own, as ACRE2 does for its radios
 - All radios except the AN/PRQ-7 connect to ACRE2's ground spike antenna and the SATCOM antennas of [AZM-9GU] Satcom for ACRE2 and CTB ACRE UHF SATCOM Antenna
 - AN/PRC-119F, AN/PRC-150(C) and SEM 35 radio stations to place in Eden or Zeus: the radio standing on the ground, used from outside through ACE3's interaction menu like ACRE2's vehicle racks
+- Optional batteries that drain while a radio is on, swapped in the radio window or with ACE3, off by default (CBA settings); radio stations, the dock and vehicle racks power and charge their radios
 - PRC-2080+ twin vehicle dock to place in Eden or Zeus: players mount their own radios in its two docks, and the model shows which docks hold one
 
 How to use the radios and set up missions: [Documentation](https://andx667.github.io/western-radio-suite/)

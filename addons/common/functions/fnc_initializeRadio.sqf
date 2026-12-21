@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Sets up a new radio instance from its preset: channels, volume, power and channel. ACRE2 radio interface.
+ * Sets up a new radio instance from its preset: channels, volume, power, channel and a full battery. ACRE2 radio interface.
  *
  * Arguments:
  * 0: Radio ID <STRING>
@@ -28,5 +28,11 @@ _radioData setVariable ["channels", _channels];
 _radioData setVariable ["currentChannel", 0];
 _radioData setVariable ["volume", acre_sys_core_defaultRadioVolume];
 _radioData setVariable ["radioOn", 1];
+// The battery in it: [item ("" when taken out), charge 0-1, CBA_missionTime of that charge] (see
+// getBatteryCharge). Radios without wrs_battery don't use batteries and get no battery state.
+private _battery = getText (configFile >> "CfgAcreComponents" >> _baseName >> "wrs_battery");
+if (_battery != "") then {
+    _radioData setVariable ["battery", [_battery, 1, CBA_missionTime]];
+};
 
 [_radioId, "transmissions", []] call acre_sys_data_fnc_setScratchData;

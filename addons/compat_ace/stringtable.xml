@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="wrs">
+    <Package name="compat_ace">
+        <Key ID="STR_wrs_compat_ace_Battery">
+            <English>Battery: %1</English>
+            <Russian>Аккумулятор: %1</Russian>
+            <German>Akku: %1</German>
+        </Key>
+        <Key ID="STR_wrs_compat_ace_InsertBattery">
+            <English>Insert battery (%1%2)</English>
+            <Russian>Вставить аккумулятор (%1%2)</Russian>
+            <German>Akku einsetzen (%1%2)</German>
+        </Key>
+        <Key ID="STR_wrs_compat_ace_NoBattery">
+            <English>none</English>
+            <Russian>нет</Russian>
+            <German>keiner</German>
+        </Key>
+        <Key ID="STR_wrs_compat_ace_RemoveBattery">
+            <English>Remove battery (%1%2)</English>
+            <Russian>Извлечь аккумулятор (%1%2)</Russian>
+            <German>Akku entnehmen (%1%2)</German>
+        </Key>
+        <Key ID="STR_wrs_compat_ace_SwapBattery">
+            <English>Swap to battery (%1%2)</English>
+            <Russian>Заменить на аккумулятор (%1%2)</Russian>
+            <German>Tauschen gegen Akku (%1%2)</German>
+        </Key>
+    </Package>
+</Project>

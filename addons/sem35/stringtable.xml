@@ -13,6 +13,14 @@
             <English>SEM 35 Backpack</English>
             <German>SEM-35-Rucksack</German>
         </Key>
+        <Key ID="STR_wrs_sem35_Battery_DescriptionShort">
+            <English>Battery box with twelve D cells for the SEM 35</English>
+            <German>Batteriekasten mit zwölf Monozellen für das SEM 35</German>
+        </Key>
+        <Key ID="STR_wrs_sem35_Battery_DisplayName">
+            <English>SEM 35 Battery Box</English>
+            <German>SEM-35-Batteriekasten</German>
+        </Key>
         <Key ID="STR_wrs_sem35_DescriptionShort">
             <English>VHF manpack radio (Bundeswehr)</English>
             <German>UKW-Tornisterfunkgerät (Bundeswehr)</German>

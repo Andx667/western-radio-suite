@@ -26,6 +26,11 @@ class CfgAcreComponents {
         };
 
         wrs_dialog = QGVAR(RadioDialog);
+        wrs_battery = QGVAR(battery);
+        // Battery life in hours while switched on (not published: an estimate, see docs/research.md);
+        // transmitting drains this many times faster
+        wrs_batteryLife = 12;
+        wrs_batteryTransmitFactor = 5;
         wrs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
         wrs_transmitPower = 5000;
         wrs_frequencyMin = 30.2;

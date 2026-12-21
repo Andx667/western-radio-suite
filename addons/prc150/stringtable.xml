@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="wrs">
     <Package name="prc150">
+        <Key ID="STR_wrs_prc150_Battery_DescriptionShort">
+            <English>Battery for the AN/PRC-150(C)</English>
+            <German>Akku für das AN/PRC-150(C)</German>
+        </Key>
+        <Key ID="STR_wrs_prc150_Battery_DisplayName">
+            <English>AN/PRC-150(C) Battery (BB-590/U)</English>
+            <German>AN/PRC-150(C)-Akku (BB-590/U)</German>
+        </Key>
         <Key ID="STR_wrs_prc150_DescriptionShort">
             <English>HF/VHF manpack radio (VHF part only)</English>
             <German>KW/UKW-Tornisterfunkgerät (nur UKW-Teil)</German>

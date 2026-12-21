@@ -14,8 +14,11 @@ GVAR(radioClasses) = (configProperties [configFile >> "CfgAcreComponents", "isCl
     [configName _x, getNumber (_x >> "wrs_transmitPower"), getNumber (_x >> "wrs_squelch")] call FUNC(registerPresets);
 } forEach GVAR(radioClasses);
 
+#include "initSettings.inc.sqf"
+
 if (hasInterface) then {
     GVAR(currentRadioId) = "";
+    GVAR(batteryAnimating) = false;
     GVAR(lcdControls) = [];
     // Radio menu pages, see fnc_menuHome. GVAR(menuOrder), the open radio's pages in order, comes
     // from its wrs_menuPages[] (openGui).
@@ -28,6 +31,7 @@ if (hasInterface) then {
         ["volume", FUNC(menuVolume)],
         ["audio", FUNC(menuAudio)],
         ["antenna", FUNC(menuAntenna)],
+        ["battery", FUNC(menuBattery)],
         ["link", FUNC(menuLink)]
     ];
     GVAR(menuPage) = "home";
