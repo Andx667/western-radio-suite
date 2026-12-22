@@ -22,6 +22,8 @@ if (isNull _display) exitWith {};
 
 private _radioId = GVAR(currentRadioId);
 private _on = ([_radioId, "getOnOffState"] call acre_sys_data_fnc_dataEvent) == 1;
+// The power switch's position: on with an empty battery, while the radio itself is off
+private _switchedOn = ([_radioId, "getState", "radioOn"] call acre_sys_data_fnc_dataEvent) == 1;
 private _channel = [_radioId, "getCurrentChannel"] call acre_sys_data_fnc_dataEvent;
 private _volume = [_radioId, "getState", "volume"] call acre_sys_data_fnc_dataEvent;
 
@@ -64,7 +66,7 @@ if (_on) then {
 
 // ACRE2's own tooltip texts, so they read (and translate) like on its radios
 (_display displayCtrl IDC_CHANNEL) ctrlSetTooltip format ["%1: %2", localize "STR_ACRE_sys_radio_ui_CurrentChannel", _channel + 1];
-(_display displayCtrl IDC_POWER) ctrlSetTooltip localize (["STR_ACRE_sys_radio_ui_Radiooff", LSTRING(RadioOn)] select _on);
+(_display displayCtrl IDC_POWER) ctrlSetTooltip localize (["STR_ACRE_sys_radio_ui_Radiooff", LSTRING(RadioOn)] select _switchedOn);
 (_display displayCtrl IDC_VOLUME) ctrlSetTooltip format ["%1: %2%3", localize "STR_ACRE_sys_radio_ui_CurrentVolume", round (_volume * 100), "%"];
 // Battery picture (a battery that shows, the AN/PRQ-7's): shown while a battery is in; changeBattery
 // runs it while animating. The battery button (onBattery) takes the battery out or puts the
@@ -75,11 +77,11 @@ if (!isNull _batteryButton) then {
     if !(GVAR(batteryAnimating)) then {
         (_display displayCtrl IDC_BATTERY_PICTURE) ctrlShow (_charge >= 0);
     };
-    private _clickable = GVAR(batteries) && {_radioId in ([player] call FUNC(getCarriedRadios))};
+    private _clickable = GVAR(batteries) && {_radioId in ([acre_player] call FUNC(getCarriedRadios))};
     _batteryButton ctrlShow _clickable;
     if (!_clickable) exitWith {};
     private _battery = getText (([_radioId] call FUNC(getRadioConfig)) >> "wrs_battery");
-    private _counts = ((magazinesAmmo player) select {(_x select 0) == _battery}) apply {_x select 1};
+    private _counts = ((magazinesAmmo acre_player) select {(_x select 0) == _battery}) apply {_x select 1};
     private _slot = getText (configFile >> getText (GVAR(currentGuiConfig) >> "wrs_dialog") >> "wrs_batteryButton") == "slot";
     _batteryButton ctrlSetTooltip (switch (true) do {
         case (_slot && {_charge >= 0}): {format [LLSTRING(RemoveBattery), floor (_charge * 100), "%"]};
@@ -102,14 +104,14 @@ if (_stepSize > 0) then {_stepPosition = round ((_frequency - _mhz) / _stepSize)
 // knobs a radio doesn't have.
 private _knobImages = getText (GVAR(currentGuiConfig) >> "wrs_knobImages");
 if (_knobImages != "") then {
-    private _volumePosition = [round (_volume / VOLUME_STEP), parseNumber _on] select (getNumber (GVAR(currentGuiConfig) >> "wrs_powerSwitch") == 1);
+    private _volumePosition = [round (_volume / VOLUME_STEP), parseNumber _switchedOn] select (getNumber (GVAR(currentGuiConfig) >> "wrs_powerSwitch") == 1);
     {
         _x params ["_idc", "_knob", "_position"];
         (_display displayCtrl _idc) ctrlSetText format [_knobImages, _knob, _position];
     } forEach [
         [IDC_CHANNEL_PICTURE, "channel", _channel],
         [IDC_VOLUME_PICTURE, "volume", _volumePosition],
-        [IDC_POWER_PICTURE, "power", parseNumber _on],
+        [IDC_POWER_PICTURE, "power", parseNumber _switchedOn],
         [IDC_FREQUENCY_MHZ_PICTURE, "frequencyMHz", _mhz mod 10],
         [IDC_FREQUENCY_STEP_PICTURE, "frequencyStep", _stepPosition]
     ];

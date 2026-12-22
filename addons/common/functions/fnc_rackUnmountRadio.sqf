@@ -27,4 +27,4 @@ params ["_rackId", "_event", "_radioId", "", ["_remote", false, [false]]];
 // the radio was unmounted sets them. The charge is stored first, with the rack's charging.
 if (_remote) exitWith {};
 [_radioId] call FUNC(updateBattery);
-[_radioId, "setState", ["rackPower", 0]] call acre_sys_data_fnc_dataEvent;
+[_radioId, "setStateCritical", ["rackPower", 0]] call acre_sys_data_fnc_dataEvent;

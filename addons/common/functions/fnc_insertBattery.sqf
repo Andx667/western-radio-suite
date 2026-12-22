@@ -29,5 +29,5 @@ if (_container == -1) exitWith {false};
 ([uniformContainer _unit, vestContainer _unit, backpackContainer _unit] select _container) addMagazineAmmoCargo [_battery, -1, _count];
 
 [_radioId, _unit] call FUNC(removeBattery);
-[_radioId, "setState", ["battery", [_battery, _count / 100, CBA_missionTime]]] call acre_sys_data_fnc_dataEvent;
+[_radioId, "setStateCritical", ["battery", [_battery, _count / 100, CBA_missionTime]]] call acre_sys_data_fnc_dataEvent;
 true

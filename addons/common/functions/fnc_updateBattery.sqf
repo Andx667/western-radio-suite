@@ -30,4 +30,4 @@ private _battery = ([_radioId, "getState", "battery"] call acre_sys_data_fnc_dat
 private _rackPower = [_radioId, "getState", "rackPower"] call acre_sys_data_fnc_dataEvent;
 if (!isNil "_rackPower" && {_rackPower > 0}) then {_extra = 0};
 _charge = (_charge - _extra / ([_radioId] call FUNC(getBatteryLife))) max 0;
-[_radioId, "setState", ["battery", [_battery, _charge, CBA_missionTime]]] call acre_sys_data_fnc_dataEvent;
+[_radioId, "setStateCritical", ["battery", [_battery, _charge, CBA_missionTime]]] call acre_sys_data_fnc_dataEvent;

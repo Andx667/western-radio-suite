@@ -22,7 +22,7 @@ private _charge = [_radioId, "getState", "batteryCharge"] call acre_sys_data_fnc
 if (isNil "_charge" || {_charge < 0}) exitWith {false};
 
 private _battery = ([_radioId, "getState", "battery"] call acre_sys_data_fnc_dataEvent) select 0;
-[_radioId, "setState", ["battery", ["", 0, CBA_missionTime]]] call acre_sys_data_fnc_dataEvent;
+[_radioId, "setStateCritical", ["battery", ["", 0, CBA_missionTime]]] call acre_sys_data_fnc_dataEvent;
 // Rounded down, so taking a battery out and back in never adds charge
 [_unit, _battery, floor (_charge * 100)] call FUNC(giveItem);
 true

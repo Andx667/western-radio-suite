@@ -29,7 +29,13 @@ private _volume = [_radioId, "getVolume"] call acre_sys_data_fnc_dataEvent;
 private _start = [_radioId, "PTTDownTime"] call acre_sys_data_fnc_getScratchData;
 if (!isNil "_start") then {
     [_radioId, "PTTDownTime", nil] call acre_sys_data_fnc_setScratchData;
+    if (!GVAR(batteries)) exitWith {};
     private _factor = getNumber (([_radioId] call FUNC(getRadioConfig)) >> "wrs_batteryTransmitFactor");
-    [_radioId, (CBA_missionTime - _start) * (_factor - 1)] call FUNC(updateBattery);
+    // Someone else's manpack (ACRE2's external use): its holder's machine changes its battery
+    // (insertBattery, removeBattery), so the drain is stored there, where the battery state is
+    // current; a copy here may not have the holder's last change yet and would undo it.
+    private _holder = [_radioId] call acre_sys_radio_fnc_getRadioObject;
+    if (isNil "_holder" || {isNull _holder}) then {_holder = acre_player};
+    [QGVAR(transmitDrain), [_radioId, (CBA_missionTime - _start) * (_factor - 1)], _holder] call CBA_fnc_targetEvent;
 };
 true

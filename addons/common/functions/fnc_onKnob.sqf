@@ -33,7 +33,8 @@ switch (_knob) do {
         // A two-position switch: stepping the volume behind an unchanging picture would leave the
         // radio on but nearly silent after the first click
         if (getNumber (([_radioId] call FUNC(getRadioConfig)) >> "wrs_powerSwitch") == 1) exitWith {
-            private _on = [_radioId, "getOnOffState"] call acre_sys_data_fnc_dataEvent;
+            // radioOn, not getOnOffState: a radio with an empty battery reports off but is switched on
+            private _on = [_radioId, "getState", "radioOn"] call acre_sys_data_fnc_dataEvent;
             ["setOnOffState", 1 - _on] call acre_sys_data_fnc_guiDataEvent;
             ["Acre_GenericClick", [0, 0, 0], [0, 0, 0], 1, false] call acre_sys_sounds_fnc_playSound;
         };
@@ -51,7 +52,8 @@ switch (_knob) do {
         ["Acre_GenericClick", [0, 0, 0], [0, 0, 0], _new ^ 3, false] call acre_sys_sounds_fnc_playSound;
     };
     case "power": {
-        private _on = [_radioId, "getOnOffState"] call acre_sys_data_fnc_dataEvent;
+        // radioOn, not getOnOffState: a radio with an empty battery reports off but is switched on
+        private _on = [_radioId, "getState", "radioOn"] call acre_sys_data_fnc_dataEvent;
         ["setOnOffState", 1 - _on] call acre_sys_data_fnc_guiDataEvent;
         ["Acre_GenericClick", [0, 0, 0], [0, 0, 0], 1, false] call acre_sys_sounds_fnc_playSound;
     };

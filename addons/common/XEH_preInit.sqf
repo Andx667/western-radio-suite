@@ -16,6 +16,12 @@ GVAR(radioClasses) = (configProperties [configFile >> "CfgAcreComponents", "isCl
 
 #include "initSettings.inc.sqf"
 
+// A transmission's extra battery drain, stored on the machine of the radio's holder (handlePTTUp)
+[QGVAR(transmitDrain), {
+    params ["_radioId", "_extra"];
+    [_radioId, _extra] call FUNC(updateBattery);
+}] call CBA_fnc_addEventHandler;
+
 if (hasInterface) then {
     GVAR(currentRadioId) = "";
     GVAR(batteryAnimating) = false;
