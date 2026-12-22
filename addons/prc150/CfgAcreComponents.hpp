@@ -28,6 +28,11 @@ class CfgAcreComponents {
         };
 
         wrs_dialog = QGVAR(RadioDialog);
+        wrs_battery = QGVAR(battery);
+        // Battery life in hours while switched on (BB-2590/U: 16-20 h in an Army battery comparison; no published PRC-150 figure);
+        // transmitting drains this many times faster
+        wrs_batteryLife = 18;
+        wrs_batteryTransmitFactor = 5;
         wrs_knobImages = QPATHTOF(data\ui\knobs\%1_%2_ca.paa);
         wrs_transmitPower = 10000;
         wrs_frequencyMin = 30;

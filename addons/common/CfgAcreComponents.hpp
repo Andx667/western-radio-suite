@@ -23,6 +23,10 @@ class CfgAcreComponents {
     //   wrs_powerSwitch     - 1 if the volume knob is a power switch instead: a click switches
     //                          the radio on or off, the volume stays as it is
     //   wrs_enterKey        - the name of its enter key, for the menu pages' hints
+    //   wrs_battery         - its battery item (CfgMagazines, count = 100: the charge in percent),
+    //                          "" for a radio without (default), which ignores batteries
+    //   wrs_batteryLife     - hours a full battery lasts switched on (default for its setting)
+    //   wrs_batteryTransmitFactor - how many times faster transmitting drains the battery
     //   wrs_menuPages[]     - its menu pages in order, "home" first (see XEH_preInit), for
     //                          radios whose keys can't use every page; "volume" (not in the
     //                          default) for radios without a volume control of their own
@@ -40,7 +44,10 @@ class CfgAcreComponents {
         wrs_volumeIsPower = 0;
         wrs_powerSwitch = 0;
         wrs_enterKey = "ENT";
-        wrs_menuPages[] = {"home", "channel", "frequency", "tone", "audio", "antenna", "link"};
+        wrs_battery = "";
+        wrs_batteryLife = 12;
+        wrs_batteryTransmitFactor = 5;
+        wrs_menuPages[] = {"home", "channel", "frequency", "tone", "audio", "antenna", "battery", "link"};
         wrs_knobImages = "";
 
         class InterfaceClasses {
@@ -137,8 +144,9 @@ class CfgAcreComponents {
                 // ACRE2's rack code detaches the radio itself; an empty entry skips the rack-specific
                 // call instead of logging a "not defined" warning on every unmount
                 detachComponent = "";
-                // Hides the radio on the station's model (AcreRacks wrs_emptySource)
-                unmountRadio = QFUNC(rackShowRadio);
+                // Hides the radio on the station's model (AcreRacks wrs_emptySource) and puts it
+                // back on its battery
+                unmountRadio = QFUNC(rackUnmountRadio);
                 mountableRadio = QFUNC(rackMountableRadio);
                 mountRadio = QFUNC(rackMountRadio);
             };

@@ -1,7 +1,7 @@
 #include "..\script_component.hpp"
 /*
  * Author: Andx
- * Shows or hides a rack's radio on the model of the station or vehicle the rack is in, when ACRE2 mounts or unmounts it. The vehicle's AcreRacks entry names a user animation source (wrs_emptySource) whose phase is 1 while the rack is empty; entries without one are left alone. ACRE2 rack interface (unmountRadio, and mountRadio through fnc_rackMountRadio). Runs where the radio was mounted or unmounted; animateSource's effect is global.
+ * Shows or hides a rack's radio on the model of the station or vehicle the rack is in, when ACRE2 mounts or unmounts it. The vehicle's AcreRacks entry names a user animation source (wrs_emptySource) whose phase is 1 while the rack is empty; entries without one are left alone. Called by fnc_rackMountRadio and fnc_rackUnmountRadio (ACRE2 rack interface). Runs where the radio was mounted or unmounted; animateSource's effect is global.
  *
  * Arguments:
  * 0: Rack ID <STRING>

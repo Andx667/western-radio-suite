@@ -31,6 +31,7 @@ PREP(rackInitialize);
 PREP(rackMountableRadio);
 PREP(rackMountRadio);
 PREP(rackShowRadio);
+PREP(rackUnmountRadio);
 
 // ACRE2 interact interface
 PREP(openGui);
@@ -38,6 +39,17 @@ PREP(closeGui);
 
 // Internal
 PREP(applyChannelSettings);
+PREP(changeBattery);
+PREP(checkBatteries);
+PREP(getBatteryCharge);
+PREP(getBatteryLife);
+PREP(getCarriedRadios);
+PREP(giveItem);
+PREP(insertBattery);
+PREP(menuBattery);
+PREP(onBattery);
+PREP(removeBattery);
+PREP(updateBattery);
 PREP(menuAntenna);
 PREP(menuAudio);
 PREP(menuChannel);

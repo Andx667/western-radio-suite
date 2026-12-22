@@ -6,7 +6,7 @@ Arma 3 mod built on CBA and ACRE2 (ACE optional), packaged with HEMTT. It runs i
 - **ACRE2 radio classnames** start with `ACRE_WRS_` (e.g. `ACRE_WRS_PRC119F`): ACRE2 only recognises inventory radios whose classname starts with `ACRE`. Everything else keeps `wrs_`.
 - **Docs**: `docs/` (MkDocs, published to <https://andx667.github.io/western-radio-suite/>); real-radio specs in `docs/research.md`, open work in GitHub issues
 - **Hard dependencies**: CBA_A3, ACRE2
-- **Scope**: western military radios that ACRE2 doesn't have, on ACRE2's own feature set; no gameplay features beyond what ACRE2's radios do. Values follow the real radio (`docs/research.md`) where ACRE2 has a parameter for them; where ACRE2 can't model something (HF skywave), the radio is limited to what it can, and the docs say so.
+- **Scope**: western military radios that ACRE2 doesn't have, on ACRE2's own feature set; no gameplay features beyond what ACRE2's radios do, except optional batteries (off by default, added on players' request, ported from M3TR Radio Suite through Civilian Radio Suite). Values follow the real radio (`docs/research.md`) where ACRE2 has a parameter for them; where ACRE2 can't model something (HF skywave), the radio is limited to what it can, and the docs say so.
 - **Assets**: Sketchfab models, each credited wherever the mod is published (see `assets/README.md`):
   - AN/PRC-119F: "RT-1523 Military Radio" by skyline5gtr, CC BY 4.0 — SINCGARS receiver-transmitter
   - AN/PRC-150(C): "Harris Falcon 2 Military Radio" by Arbuzz747, CC BY 4.0 — Harris RF-5800H-MP

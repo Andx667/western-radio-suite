@@ -9,12 +9,14 @@ class CfgPatches {
         requiredVersion = REQUIRED_VERSION;
         requiredAddons[] = {"wrs_common", "A3_Weapons_F"};
         units[] = {QGVAR(item), QGVAR(station), QGVAR(station_1radio), QGVAR(station_2radios)};
+        magazines[] = {QGVAR(battery)};
         weapons[] = {QUOTE(RADIO_CLASS)};
         VERSION_CONFIG;
     };
 };
 
 #include "CfgAcreComponents.hpp"
+#include "CfgMagazines.hpp"
 #include "CfgVehicles.hpp"
 #include "CfgWeapons.hpp"
 #include "RscRadioDialog.hpp"

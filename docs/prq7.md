@@ -19,8 +19,9 @@ In the radio window:
 | BACK | Back to the home screen |
 | ENTER | On the AUDIO page: switch headset and loudspeaker |
 | VOL + / VOL - (right side) | Volume up / down, not below the lowest step: switch off with PWR |
+| Battery (under the radio) | With [batteries](index.md#batteries) on: take it out, or click the empty slot to put in your fullest spare |
 
-The home screen shows the channel, the transmit power, RX or TX, the frequency and the modulation (always AM). After the volume is changed, it shows the level (VOL 1 to VOL 5) instead of the frequency for two seconds. The menu pages are AUDIO (headset or loudspeaker) and LINK (transmit power and signal strength).
+The home screen shows the channel, the transmit power, RX or TX, the frequency and the modulation (always AM). After the volume is changed, it shows the level (VOL 1 to VOL 5) instead of the frequency for two seconds. The menu pages are AUDIO (headset or loudspeaker), BATTERY (charge and time left, with batteries on) and LINK (transmit power and signal strength).
 
 The radio has no number keys, so frequencies can't be typed on it. HELP, the left and right arrows, IMM and ZEROIZE do nothing: the satellite messages, GPS and encryption keys they are for don't exist in ACRE2.
 
@@ -65,7 +66,7 @@ Missions can set other frequencies per channel with ACRE2's preset functions (`a
 | GPS receiver | Left out |
 | Encryption keys, erased with ZEROIZE | No encryption; the flap does nothing |
 | Channels loaded before the mission | From the preset |
-| Battery | No battery: it never runs empty |
+| Battery (over 450 hours, mostly idle) | With [batteries](index.md#batteries) on: a battery lasting 48 hours (setting, its maximum), shown under the radio in the window and swapped there or with ACE3; without, it never runs empty |
 
 The receiver's sensitivity isn't published; it uses the values of ACRE2's AN/PRC-152. Specs and sources: [Research](research.md).
 
@@ -74,6 +75,7 @@ The receiver's sensitivity isn't published; it uses the values of ACRE2's AN/PRC
 | Item | Classname | Use |
 | --- | --- | --- |
 | AN/PRQ-7 | `ACRE_WRS_PRQ7` | Inventory item, e.g. `player addItem "ACRE_WRS_PRQ7"` |
+| AN/PRQ-7 Battery | `wrs_prq7_battery` | Battery item (magazine, round count = charge in percent), e.g. `player addMagazine "wrs_prq7_battery"` |
 | AN/PRQ-7 (on the ground) | `wrs_prq7_item` | Eden and Zeus: *Equipment > Inventory Items*. The radio lying on the ground, to be picked up. |
 
 ## Model

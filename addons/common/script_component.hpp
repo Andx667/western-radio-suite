@@ -15,6 +15,14 @@
 #define PRESET_SPACING 2.5
 #define CHANNEL_SPACING 0.25
 
+// How often (seconds) a player's radios are checked for an empty battery, for the hint
+#define BATTERY_CHECK_INTERVAL 10
+
+// Battery swap animation in the radio dialog (changeBattery): seconds per slide off or on, and
+// the pause without battery between them
+#define BATTERY_SLIDE_TIME 0.6
+#define BATTERY_SWAP_PAUSE 0.3
+
 // How often (seconds) the open radio dialog's LCD is updated
 #define LCD_REFRESH_INTERVAL 0.25
 

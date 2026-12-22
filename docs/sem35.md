@@ -83,7 +83,7 @@ private _preset = switch (side group player) do {
 | 26.00-69.95 MHz in 50 kHz steps (880 channels), set with the MHz and kHz switches | 30,00-69,75 MHz in 250 kHz steps, set with the same two knobs; frequencies below 30 MHz are left out: ACRE2's antennas have no gain data there, so a signal reaches nobody |
 | 1 W (LEISTUNG GROSS) or 150 mW (KLEIN) | Always 1 W |
 | Range not published; about 6-7 km estimated | ACRE2 works out the range from power, antenna and terrain: less than ACRE2's AN/PRC-77, which it gives 3.5 W |
-| Battery box with twelve D cells, or vehicle supply | No battery: it never runs empty |
+| Battery box with twelve D cells, or vehicle supply | With [batteries](index.md#batteries) on: a battery box lasting 24 hours (setting, an estimate), swapped with the battery box under the panel or with ACE3; in the station or a rack it runs on vehicle power. Without, it never runs empty |
 | Vehicle installation kit with its own vehicle antenna, on vehicle power, without an amplifier | The radio station and the rack, used through ACE3's interaction menu, with ACRE2's 2.7 m vehicle whip, at 1 W |
 | Rebroadcast kit | Not included |
 
@@ -94,6 +94,7 @@ The receiver's sensitivity and squelch aren't published; it uses the values of A
 | Item | Classname | Use |
 | --- | --- | --- |
 | SEM 35 | `ACRE_WRS_SEM35` | Inventory item (backpack), e.g. `player addItemToBackpack "ACRE_WRS_SEM35"` |
+| SEM 35 Battery Box | `wrs_sem35_battery` | Battery item (magazine, round count = charge in percent), e.g. `player addMagazine "wrs_sem35_battery"` |
 | SEM 35 (on the ground) | `wrs_sem35_item` | Eden and Zeus: *Equipment > Inventory Items*. The radio lying on the ground, to be picked up. |
 | SEM 35 Backpack | `wrs_sem35_backpack` | Backpack, e.g. `player addBackpack "wrs_sem35_backpack"` |
 | SEM 35 Radio Station | `wrs_sem35_station` | Eden and Zeus: *Things > Electronics*. The station with its radio mounted. |

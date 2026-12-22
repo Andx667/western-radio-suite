@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="wrs">
     <Package name="prc119f">
+        <Key ID="STR_wrs_prc119f_Battery_DescriptionShort">
+            <English>Battery for the AN/PRC-119F</English>
+            <German>Batterie für das AN/PRC-119F</German>
+        </Key>
+        <Key ID="STR_wrs_prc119f_Battery_DisplayName">
+            <English>AN/PRC-119F Battery (BA-5590/U)</English>
+            <German>AN/PRC-119F-Batterie (BA-5590/U)</German>
+        </Key>
         <Key ID="STR_wrs_prc119f_DescriptionShort">
             <English>VHF manpack radio (SINCGARS)</English>
             <German>VHF-Tornisterfunkgerät (SINCGARS)</German>

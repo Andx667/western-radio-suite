@@ -46,6 +46,9 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | `sem35_backpack.blend` | the SEM 35's backpack without the radio, radio side +Y | 1 | 59,060 | 0.365 × 0.430 × 0.497 |
 | `prc2080_station.blend` | twin vehicle dock (two amplifier stacks on a shock mount, keypad handset), its two radio bays empty | 2 | 41,069 | 0.544 × 0.280 × 0.398 |
 | `prq7.blend` | AN/PRQ-7 (CSEL) with battery and antenna, standing upright | 24 | 3,257 | 0.091 × 0.042 × 0.200 |
+| `prc119f_battery.blend` | stand-in BA-5590/U battery for the AN/PRC-119F, made for the mod (boxes, plain colours, no textures) | 2 | 162 | 0.127 × 0.062 × 0.122 |
+| `prc150_battery.blend` | stand-in BB-590/U battery for the AN/PRC-150(C), made for the mod (as `prc119f_battery`) | 2 | 162 | 0.127 × 0.062 × 0.122 |
+| `sem35_battery.blend` | stand-in battery box for the SEM 35, made for the mod (boxes, plain colours, no textures) | 2 | 108 | 0.270 × 0.160 × 0.078 |
 
 ### AN/PRC-119F
 

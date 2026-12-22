@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project name="wrs">
     <Package name="prc2080">
+        <Key ID="STR_wrs_prc2080_Battery_DescriptionShort">
+            <English>Battery for the PRC-2080+</English>
+            <German>Akku für das PRC-2080+</German>
+        </Key>
+        <Key ID="STR_wrs_prc2080_Battery_DisplayName">
+            <English>PRC-2080+ Battery</English>
+            <German>PRC-2080+-Akku</German>
+        </Key>
         <Key ID="STR_wrs_prc2080_DescriptionShort">
             <English>VHF handheld radio</English>
             <German>UKW-Handfunkgerät</German>

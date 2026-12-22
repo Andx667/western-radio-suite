@@ -1,6 +1,6 @@
 # Western Radio Suite
 
-**Western Radio Suite** (WRS) adds western military radios to ACRE2 that ACRE2 doesn't have: the AN/PRC-119F SINCGARS, AN/PRC-150(C) Falcon II and Bundeswehr SEM 35 manpacks, the Barrett PRC-2080+ handheld and the AN/PRQ-7 CSEL survival radio. It works with ACRE2's own features and doesn't add new ones.
+**Western Radio Suite** (WRS) adds western military radios to ACRE2 that ACRE2 doesn't have: the AN/PRC-119F SINCGARS, AN/PRC-150(C) Falcon II and Bundeswehr SEM 35 manpacks, the Barrett PRC-2080+ handheld and the AN/PRQ-7 CSEL survival radio. It works with ACRE2's own features, plus optional [batteries](#batteries).
 
 Get it on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3852012677). The project is entirely open-source and any contributions are welcome.
 
@@ -18,7 +18,28 @@ Get it on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetail
 - Four presets on separate frequencies, so missions can give each side its own, as ACRE2 does for its radios
 - All radios except the AN/PRQ-7 connect to ACRE2's ground spike antenna and the [SATCOM antennas of other mods](#satcom-antennas-from-other-mods)
 - AN/PRC-119F, AN/PRC-150(C) and SEM 35 radio stations to place in Eden or Zeus: the radio standing on the ground, used from outside through ACE3's interaction menu like ACRE2's vehicle racks
+- Optional batteries that drain while a radio is on, swapped in the radio window or with ACE3, off by default: see [Batteries](#batteries)
 - PRC-2080+ twin vehicle dock to place in Eden or Zeus: players mount their own radios in its two docks, and the model shows which docks hold one
+
+## Batteries
+
+Batteries are off by default: radios then never run empty, as ACRE2's own radios. Turn them on in the CBA settings (*Addon Options > Western Radio Suite > Batteries*); the setting is global and needs a mission restart.
+
+With batteries on:
+
+- Each radio starts with a full battery that drains while it is switched on, five times as fast while transmitting. An empty radio switches off (you get a notification) and stays off until it gets a battery with charge left.
+- Each radio has its own battery item (see the radio's page). A battery keeps its charge in inventories and on the ground, so a half-empty battery stays half empty.
+- Swap batteries in the radio window: click the battery (AN/PRQ-7: click it to take it out, click the empty slot to put one in) or the battery button (the other radios, see their pages), which puts in your fullest spare. With ACE3, also *Self interaction > Radios > (the radio) > Battery*, which lists every charge level you carry.
+- The BAT menu page shows the charge and the time left (not on the SEM 35, which has no menu).
+- A radio in a rack (a radio station, the PRC-2080+ dock or a vehicle rack) runs on its power and charges its battery.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Batteries | off | Turns batteries on (mission restart) |
+| Charge time in a rack (hours) | 2 | How long a rack takes to charge an empty battery to full; 0: racks don't charge |
+| (radio) battery life (hours) | per radio, about the real one's | How long a full battery lasts switched on and only receiving |
+
+Battery life is counted in mission time. With accelerated time of day (`setTimeMultiplier`), batteries don't drain faster.
 
 ## SATCOM antennas from other mods
 
