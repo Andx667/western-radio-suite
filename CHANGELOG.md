@@ -13,6 +13,8 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-22
+
 ### Added
 
 * Common - Add optional radio batteries, off by default: they drain while a radio is on, an empty radio switches off, and they are swapped in the radio window (the AN/PRQ-7's battery slides off, the other radios have a battery button) or with ACE3; racks and radio stations power their radio and charge its battery (#31) by Andx
