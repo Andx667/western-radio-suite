@@ -50,9 +50,9 @@ if (_on) then {
 };
 {
     _x params ["_ctrl", "_page", "_field", "_format", "_segment", "_char"];
-    private _shown = _on && {_page == _layout};
+    private _shown = _on && _page == _layout;
     _ctrl ctrlShow _shown;
-    if (_shown && {_field != ""}) then {
+    if (_shown && _field != "") then {
         private _value = _fields getOrDefault [_field, ""];
         switch (true) do {
             case (_segment > 0): {_ctrl ctrlShow (_value >= _segment)};
@@ -84,7 +84,7 @@ if (!isNull _batteryButton) then {
     private _counts = ((magazinesAmmo acre_player) select {(_x select 0) == _battery}) apply {_x select 1};
     private _slot = getText (configFile >> getText (GVAR(currentGuiConfig) >> "wrs_dialog") >> "wrs_batteryButton") == "slot";
     _batteryButton ctrlSetTooltip (switch (true) do {
-        case (_slot && {_charge >= 0}): {format [LLSTRING(RemoveBattery), floor (_charge * 100), "%"]};
+        case (_slot && _charge >= 0): {format [LLSTRING(RemoveBattery), floor (_charge * 100), "%"]};
         case (_counts isEqualTo []): {LLSTRING(NoSpareBattery)};
         case (_charge >= 0): {format [LLSTRING(SwapBattery), selectMax _counts, "%"]};
         default {format [LLSTRING(InsertBattery), selectMax _counts, "%"]};

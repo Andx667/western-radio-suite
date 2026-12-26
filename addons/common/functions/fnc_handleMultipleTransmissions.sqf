@@ -62,7 +62,7 @@ if (acre_sys_core_interference && {count _eventData > 1}) then {
     {
         if ((_x select 1) != _txId) then {_others = _others + ((_x select 2) select 0)};
     } forEach _eventData;
-    if (_others > 0 && {_strength > 0}) then {
+    if (_others > 0 && _strength > 0) then {
         private _share = _strength / (_strength + _others);
         _dbm = _dbm + 10 * log _share;
         _best = [_unit, _txId, [_strength * _share, _dbm]];

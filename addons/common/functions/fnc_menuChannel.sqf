@@ -37,7 +37,7 @@ if (_event == "key") exitWith {
         case "enter": {
             if (GVAR(menuInput) == "") exitWith {false};
             private _channel = parseNumber GVAR(menuInput) - 1;
-            if (_channel < 0 || {_channel >= _count}) exitWith {
+            if (_channel < 0 || _channel >= _count) exitWith {
                 GVAR(menuMessage) = format ["CHANNELS 1-%1", _count];
                 GVAR(menuInput) = "";
                 true

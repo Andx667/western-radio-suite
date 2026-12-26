@@ -107,7 +107,7 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         class BatteryButton: EGVAR(common,Knob) {
             idc = IDC_BATTERY;
             REGION(GUI_BATTERY_VISIBLE_X,GUI_BATTERY_VISIBLE_Y,GUI_BATTERY_VISIBLE_W,GUI_BATTERY_VISIBLE_H);
-            onMouseButtonUp = QUOTE(_this call EFUNC(common,onBattery));
+            onMouseButtonUp = QUOTE(call EFUNC(common,onBattery));
         };
     };
 };

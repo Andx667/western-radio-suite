@@ -34,7 +34,7 @@ if (_action in ["volumeUp", "volumeDown"]) exitWith {
 };
 
 GVAR(menuMessage) = "";
-if (_action != "" && {_digit != ""} && {GVAR(menuInput) == ""}) then {_digit = ""};
+if (_action != "" && _digit != "" && GVAR(menuInput) == "") then {_digit = ""};
 if (_action == "menuClear") then {_action = ["menu", "clear"] select (GVAR(menuInput) != "")};
 if (["key", _action, _digit] call (GVAR(menuPages) get GVAR(menuPage))) exitWith {};
 

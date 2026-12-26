@@ -85,6 +85,6 @@ class GVAR(RadioDialog) {
     // without one puts the fullest spare in; "swap" puts the fullest spare in, swapping the
     // battery in it
     wrs_batteryButton = "";
-    onLoad = QUOTE(_this call FUNC(createKeys); _this call FUNC(renderGui));
+    onLoad = QUOTE(call FUNC(createKeys); call FUNC(renderGui));
     onUnload = "['closeGui'] call acre_sys_data_fnc_guiInteractEvent";
 };

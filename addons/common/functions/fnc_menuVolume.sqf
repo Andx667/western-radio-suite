@@ -41,7 +41,7 @@ if (_event == "key") exitWith {
             if (GVAR(menuInput) == "") exitWith {false};
             private _level = parseNumber GVAR(menuInput);
             GVAR(menuInput) = "";
-            if (_level < 1 || {_level > _levels}) exitWith {
+            if (_level < 1 || _level > _levels) exitWith {
                 GVAR(menuMessage) = format ["LEVELS 1-%1", _levels];
                 true
             };

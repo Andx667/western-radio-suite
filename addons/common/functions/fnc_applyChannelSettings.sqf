@@ -35,7 +35,7 @@ private _rackId = ((_radioData getVariable ["acre_radioConnectionData", []]) par
 private _power = [0, getNumber (([_rackId] call FUNC(getRadioConfig)) >> "wrs_transmitPower")] select (_rackId != "");
 private _frequency = ((_radioData getVariable ["frequencies", []]) select {_x select 0 == _index}) param [0, [0, 0]] select 1;
 private _tone = ((_radioData getVariable ["tones", []]) select {_x select 0 == _index}) param [0, [0, -1]] select 1;
-if (_power <= 0 && {_frequency <= 0} && {_tone < 0}) exitWith {_channel};
+if (_power <= 0 && _frequency <= 0 && _tone < 0) exitWith {_channel};
 
 private _cache = [_radioId, "changedChannels"] call acre_sys_data_fnc_getScratchData;
 if (isNil "_cache") then {
