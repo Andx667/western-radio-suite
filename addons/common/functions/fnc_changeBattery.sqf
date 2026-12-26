@@ -31,7 +31,7 @@ if (_frames < 2) exitWith {_args call _code};
 
 if (GVAR(currentRadioId) != _radioId) then {[_radioId] call acre_sys_radio_fnc_openRadio};
 private _picture = (findDisplay IDD_RADIO) displayCtrl IDC_BATTERY_PICTURE;
-if (isNull _picture || {GVAR(currentRadioId) != _radioId}) exitWith {_args call _code};
+if (isNull _picture || GVAR(currentRadioId) != _radioId) exitWith {_args call _code};
 
 // Without a battery in, there is nothing to slide off: change it now and slide the new one on
 private _phase = "out";
@@ -46,7 +46,7 @@ GVAR(batteryAnimating) = true;
     _state params ["_radioId", "_code", "_args", "_frames", "_images", "_phase", "_start"];
 
     private _picture = (findDisplay IDD_RADIO) displayCtrl IDC_BATTERY_PICTURE;
-    private _done = isNull _picture || {GVAR(currentRadioId) != _radioId};
+    private _done = isNull _picture || GVAR(currentRadioId) != _radioId;
     if (!_done) then {
         private _progress = ((diag_tickTime - _start) / BATTERY_SLIDE_TIME) min 1 max 0;
         // How far the battery is off: 0 in, 1 all the way down. It fades out over the second

@@ -125,7 +125,7 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
             y = QUOTE(WIDE_BOX_Y + 0.875 * WIDE_BOX_H);
             w = QUOTE(0.7 * WIDE_BOX_W);
             h = QUOTE(0.065 * WIDE_BOX_H);
-            onMouseButtonUp = QUOTE(_this call EFUNC(common,onBattery));
+            onMouseButtonUp = QUOTE(call EFUNC(common,onBattery));
         };
     };
 };

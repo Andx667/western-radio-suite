@@ -54,7 +54,7 @@ if (_event == "key") exitWith {
                 GVAR(menuMessage) = "25 KHZ STEPS";
                 true
             };
-            if (_frequency < _min || {_frequency > _max}) exitWith {
+            if (_frequency < _min || _frequency > _max) exitWith {
                 GVAR(menuMessage) = "OUT OF BAND";
                 true
             };

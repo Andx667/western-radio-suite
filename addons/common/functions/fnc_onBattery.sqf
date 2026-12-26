@@ -24,7 +24,7 @@
 params ["", "_button"];
 
 private _radioId = GVAR(currentRadioId);
-if (_button != 0 || {!GVAR(batteries)} || {GVAR(batteryAnimating)} || {!(_radioId in ([acre_player] call FUNC(getCarriedRadios)))}) exitWith {};
+if (_button != 0 || {!GVAR(batteries)} || GVAR(batteryAnimating) || {!(_radioId in ([acre_player] call FUNC(getCarriedRadios)))}) exitWith {};
 
 private _mode = getText (configFile >> getText (GVAR(currentGuiConfig) >> "wrs_dialog") >> "wrs_batteryButton");
 if (_mode == "slot" && {([_radioId, "getState", "batteryCharge"] call acre_sys_data_fnc_dataEvent) >= 0}) exitWith {
